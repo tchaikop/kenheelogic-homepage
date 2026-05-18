@@ -1,7 +1,7 @@
 export const contactInfo = {
   sectionId: 'contact',
   eyebrow: 'Contact',
-  title: 'IP R&D 및 협업 문의',
+  title: 'IP R&D 문의',
   description: '공식 연락 채널은 이 데이터 파일에서만 관리합니다.',
   email: '0037rose7471@gmail.com',
   emailLabel: 'KenheeLogic 공식 메일',

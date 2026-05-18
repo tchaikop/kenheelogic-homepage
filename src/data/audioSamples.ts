@@ -3,8 +3,8 @@ import type { AudioSample } from '../types/audio';
 export const audioBriefingIntro = {
   sectionId: 'audio',
   eyebrow: 'AI Audio Briefing',
-  title: '프리미엄 AI 오디오 브리핑 샘플',
-  description: '1차 버전에서는 무료 샘플 3개 카드와 placeholder UI를 유지하되, 향후 IP 리서치와 특허 전략을 압축해 전달하는 디지털 콘텐츠 서비스로 확장합니다.',
+  title: 'AI 오디오 IP 브리핑',
+  description: '무료 샘플 3개 카드와 placeholder UI를 유지하며, 향후 IP 리서치와 특허 전략을 압축 전달하는 디지털 브리핑 서비스로 확장합니다.',
 };
 
 export const audioSamples: AudioSample[] = [

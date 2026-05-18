@@ -4,15 +4,15 @@ import type { Book } from '../types/book';
 export const patentBooks = {
   sectionId: 'patent-books',
   eyebrow: 'Patent Intelligence Books',
-  title: '특허 전략과 저작 콘텐츠를 연결하는 핵심 IP 북 컬렉션',
-  description: '대표 도서는 단순 신간 진열이 아니라 발명 아이디어, 기술분석, 오디오 브리핑, 라이선싱 후보로 확장될 IP 시드 아카이브입니다.',
+  title: 'IP 콘텐츠 포트폴리오',
+  description: '전자출판 콘텐츠를 발명 아이디어, 기술분석, 오디오 브리핑, 라이선싱 후보로 확장하는 IP 시드 아카이브입니다.',
 };
 
 export const bookArchive = {
   sectionId: 'books',
   eyebrow: 'IP Content Archive',
-  title: 'IP 콘텐츠 아카이브',
-  description: '출간 예정 및 아카이브 도서를 지식재산 포트폴리오 관점에서 정리하고, 이후 특허·오디오·회원 리서치 데이터와 연결합니다.',
+  title: '전자출판 IP 아카이브',
+  description: '출간 예정 및 아카이브 콘텐츠를 지식재산 포트폴리오 관점에서 정리하고, 특허·오디오·회원 리서치 데이터와 연결합니다.',
 };
 
 export const books: Book[] = [
@@ -21,7 +21,7 @@ export const books: Book[] = [
     title: 'KenheeLogic IP 콘텐츠 북',
     subtitle: '공식 도서 정보 입력 예정',
     author: '조상철',
-    description: '캔히로직의 IP 콘텐츠 흐름, 특허 후보, 기술분석 관점을 연결할 기준 도서 자산입니다.',
+    description: '캔히로직의 IP 콘텐츠 흐름, 특허 후보, 기술분석 관점을 연결하는 기준 자산입니다.',
     coverImage: bookPlaceholder,
     status: 'coming-soon',
     tags: ['IP', 'R&D', '콘텐츠 자산'],

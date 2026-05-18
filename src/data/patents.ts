@@ -3,7 +3,7 @@ import type { Patent } from '../types/patent';
 export const patentsIntro = {
   sectionId: 'patents',
   eyebrow: 'Patent Pipeline',
-  title: '특허 및 지식재산 파이프라인',
+  title: '특허 자동화 파이프라인',
   description: '특허 정보는 실제 등록 자료가 확정되는 대로 이 데이터 파일에서만 갱신하며, 기술분석·문서화·사업화 단계의 IP 파이프라인으로 관리합니다.',
 };
 
