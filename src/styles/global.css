@@ -9,6 +9,10 @@ html {
 body {
   margin: 0;
   min-width: 320px;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  line-break: strict;
+  text-rendering: optimizeLegibility;
   background:
     radial-gradient(circle at 10% 0%, rgba(66, 215, 255, 0.22), transparent 28rem),
     radial-gradient(circle at 84% 10%, rgba(139, 92, 246, 0.2), transparent 30rem),
@@ -178,27 +182,44 @@ p {
   margin-top: 0;
 }
 
+.check-list li,
+.mini-card,
+.tag-list span,
+.phase,
+.placeholder-control,
+.button {
+  word-break: keep-all;
+  line-break: strict;
+}
+
 h1 {
-  max-width: 780px;
+  max-width: 680px;
   margin-bottom: 24px;
-  font-size: clamp(2.6rem, 6vw, 5.4rem);
-  line-height: 0.96;
-  letter-spacing: -0.075em;
+  font-size: clamp(2.75rem, 5.4vw, 5rem);
+  line-height: 1.08;
+  letter-spacing: -0.06em;
   text-wrap: balance;
 }
 
 h2 {
   margin-bottom: 18px;
-  font-size: clamp(2rem, 4vw, 3.45rem);
-  line-height: 1.06;
-  letter-spacing: -0.055em;
+  max-width: 760px;
+  font-size: clamp(2.05rem, 3.4vw, 3.25rem);
+  line-height: 1.16;
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
 
 h3 {
   margin-bottom: 12px;
-  font-size: 1.28rem;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.16rem, 1.3vw, 1.32rem);
+  line-height: 1.38;
+  letter-spacing: -0.025em;
+}
+
+.section-heading .eyebrow {
+  color: var(--color-accent);
+  line-height: 1.25;
 }
 
 .hero-description,
@@ -207,13 +228,14 @@ h3 {
 .card p,
 .site-footer p {
   color: var(--color-muted);
-  line-height: 1.75;
+  line-height: 1.82;
 }
 
 .hero-description {
-  max-width: 700px;
+  max-width: 640px;
   color: #c5d5e8;
-  font-size: 1.18rem;
+  font-size: clamp(1.06rem, 1.45vw, 1.18rem);
+  letter-spacing: -0.012em;
 }
 
 .hero-actions {
@@ -303,9 +325,11 @@ h3 {
 }
 
 .hero-panel strong {
-  max-width: 380px;
-  font-size: clamp(2rem, 4vw, 3.2rem);
-  line-height: 1.05;
+  max-width: 420px;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  line-height: 1.16;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
 }
 
 .orbital-list {
@@ -332,8 +356,8 @@ h3 {
 }
 
 .section-heading {
-  max-width: 800px;
-  margin-bottom: 30px;
+  max-width: 740px;
+  margin-bottom: 34px;
 }
 
 .check-list {
@@ -348,6 +372,7 @@ h3 {
   position: relative;
   padding-left: 30px;
   color: var(--color-text);
+  line-height: 1.68;
 }
 
 .check-list li::before {
@@ -393,7 +418,7 @@ h3 {
   min-width: 0;
   overflow: hidden;
   flex-direction: column;
-  padding: 22px;
+  padding: 24px;
 }
 
 .card::before {
@@ -413,7 +438,7 @@ h3 {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding-top: 18px;
+  padding-top: 20px;
 }
 
 .card-meta {
@@ -421,7 +446,7 @@ h3 {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   color: var(--color-accent);
   font-size: 0.82rem;
   font-weight: 800;
@@ -431,6 +456,7 @@ h3 {
 .subtitle {
   color: #cdd9e8;
   font-weight: 700;
+  line-height: 1.62;
 }
 
 .book-cover {
@@ -456,7 +482,7 @@ h3 {
   flex-wrap: wrap;
   gap: 8px;
   margin-top: auto;
-  padding-top: 18px;
+  padding-top: 20px;
 }
 
 .tag-list span,
@@ -474,6 +500,7 @@ h3 {
 .roadmap-card {
   min-height: 240px;
   justify-content: space-between;
+  gap: 16px;
 }
 
 #ip-roadmap,
@@ -542,9 +569,11 @@ h3 {
 }
 
 .mini-card {
-  padding: 22px;
+  padding: 24px;
   color: #e9f7ff;
   font-weight: 800;
+  line-height: 1.58;
+  letter-spacing: -0.018em;
 }
 
 .representative-section {
@@ -647,7 +676,7 @@ h3 {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .chat-header p {
@@ -720,6 +749,25 @@ h3 {
   .section,
   .hero {
     padding-block: 62px;
+  }
+
+  h1 {
+    max-width: 560px;
+    font-size: clamp(2.45rem, 12vw, 4.1rem);
+    line-height: 1.12;
+  }
+
+  h2 {
+    font-size: clamp(1.85rem, 8vw, 2.75rem);
+    line-height: 1.2;
+  }
+
+  .hero-description,
+  .section-description,
+  .section-heading p,
+  .card p,
+  .site-footer p {
+    line-height: 1.78;
   }
 
   .site-nav {

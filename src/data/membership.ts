@@ -3,8 +3,8 @@ import type { MembershipPlan } from '../types/membership';
 export const membershipIntro = {
   sectionId: 'membership',
   eyebrow: 'Membership Preview',
-  title: '회원 서비스는 IP 리서치 멤버십 구조로 준비합니다.',
-  description: '회원가입, 로그인, 결제, 관리자 페이지는 1차 버전에서 실제 구현하지 않고 안내 UI만 제공하며, 향후 특허 분석·오디오 브리핑·상담형 콘텐츠로 확장합니다.',
+  title: 'IP 리서치 멤버십',
+  description: '1차 버전은 안내 UI만 제공하며, 향후 회원 전용 특허 분석, 오디오 브리핑, 상담형 IP 콘텐츠로 확장합니다.',
 };
 
 export const membershipPlans: MembershipPlan[] = [
