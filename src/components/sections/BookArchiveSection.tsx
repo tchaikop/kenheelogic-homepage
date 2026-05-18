@@ -1,0 +1,19 @@
+import { BookCard } from '../cards/BookCard';
+import { bookArchive, books } from '../../data/books';
+
+export function BookArchiveSection() {
+  return (
+    <section className="section" id={bookArchive.sectionId} aria-labelledby="books-title">
+      <div className="section-heading">
+        <p className="eyebrow">{bookArchive.eyebrow}</p>
+        <h2 id="books-title">{bookArchive.title}</h2>
+        <p>{bookArchive.description}</p>
+      </div>
+      <div className="card-grid">
+        {books.map((book) => (
+          <BookCard key={book.id} book={book} />
+        ))}
+      </div>
+    </section>
+  );
+}
