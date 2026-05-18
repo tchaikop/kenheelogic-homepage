@@ -1,5 +1,5 @@
 import { BookCard } from '../cards/BookCard';
-import { bookArchive, books } from '../../data/books';
+import { bookArchive, latestBooks } from '../../data/books';
 
 export function BookArchiveSection() {
   return (
@@ -8,9 +8,10 @@ export function BookArchiveSection() {
         <p className="eyebrow">{bookArchive.eyebrow}</p>
         <h2 id="books-title">{bookArchive.title}</h2>
         <p>{bookArchive.description}</p>
+        <p className="section-note">{bookArchive.note}</p>
       </div>
       <div className="card-grid">
-        {books.map((book) => (
+        {latestBooks.map((book) => (
           <BookCard key={book.id} book={book} />
         ))}
       </div>

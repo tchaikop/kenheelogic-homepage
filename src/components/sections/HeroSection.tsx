@@ -22,7 +22,7 @@ export function HeroSection() {
         <div className="orbital-list">
           <span>AI R&D</span>
           <span>Patent Automation</span>
-          <span>IP Maps</span>
+          <span>Patent Maps</span>
         </div>
       </div>
     </section>

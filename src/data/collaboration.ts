@@ -1,11 +1,11 @@
 export const collaboration = {
   sectionId: 'collaboration',
   eyebrow: 'Collaboration',
-  title: 'IP R&D 파트너십',
-  description: '전자출판 콘텐츠, AI 낭독 샘플, 특허 기반 기술분석, 라이선싱 전략 협업을 단계적으로 검토합니다.',
+  title: '디지털 콘텐츠 협업',
+  description: '캔히로직은 전자책 출간, AI 오디오 브리핑, 오디오북 제작, 홈페이지 구축, 기술 콘텐츠 제작 등 디지털 콘텐츠 기반 협업 상담을 받습니다.',
   items: [
-    '전자출판 콘텐츠의 IP 자산화 협업',
+    '전자책 출간 및 기술 콘텐츠 제작 협업',
     'AI 오디오 브리핑 제작 협업',
-    '특허 기반 기술분석·라이선싱 제휴',
+    '홈페이지 구축·라이선싱·협업 상담',
   ],
 };
