@@ -1,8 +1,8 @@
 export const siteInfo = {
   brandNameKo: '캔히로직',
   brandNameEn: 'KenheeLogic',
-  tagline: '지식재산과 AI 콘텐츠를 연결하는 IP 플랫폼',
-  description: 'KenheeLogic 공식 랜딩페이지 및 IP 콘텐츠 플랫폼 프로토타입입니다.',
+  tagline: 'AI와 특허로 지식재산을 설계하는 Future IP Lab',
+  description: 'KenheeLogic 공식 랜딩페이지 및 AI·특허 기반 IP R&D 플랫폼 프로토타입입니다.',
   navigation: [
     { label: '회사 소개', href: '#company' },
     { label: 'IP 로드맵', href: '#ip-roadmap' },
@@ -11,11 +11,11 @@ export const siteInfo = {
     { label: '문의', href: '#contact' },
   ],
   hero: {
-    eyebrow: 'KenheeLogic Official Landing',
-    title: '지식재산, 도서, 오디오 브리핑을 하나의 콘텐츠 흐름으로 연결합니다.',
+    eyebrow: 'AI · Patent · IP R&D Studio',
+    title: '콘텐츠를 넘어, 특허 가능한 지식재산을 설계합니다.',
     description:
-      '캔히로직은 보유 IP와 작가 콘텐츠를 기반으로 독자, 회원, 협업 파트너가 함께 확장할 수 있는 플랫폼을 준비합니다.',
-    primaryCta: '콘텐츠 둘러보기',
-    secondaryCta: '회원 서비스 준비 중',
+      'KenheeLogic은 전자책 출판을 콘텐츠 자산 축적의 기반으로 삼고, AI 분석·특허 자동화·기술 인사이트를 결합해 라이선싱 가능한 IP 사업화 모델로 확장하는 미래형 지식재산 기술기업입니다.',
+    primaryCta: 'IP 아카이브 탐색',
+    secondaryCta: 'R&D 로드맵 보기',
   },
 };

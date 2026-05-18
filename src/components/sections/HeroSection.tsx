@@ -11,7 +11,7 @@ export function HeroSection() {
           <a className="button primary" href="#books">
             {siteInfo.hero.primaryCta}
           </a>
-          <a className="button secondary" href="#membership">
+          <a className="button secondary" href="#ip-roadmap">
             {siteInfo.hero.secondaryCta}
           </a>
         </div>
@@ -20,9 +20,9 @@ export function HeroSection() {
         <span>{siteInfo.brandNameEn}</span>
         <strong>{siteInfo.tagline}</strong>
         <div className="orbital-list">
-          <span>Books</span>
-          <span>Patents</span>
-          <span>Audio</span>
+          <span>AI R&D</span>
+          <span>Patent Automation</span>
+          <span>IP Maps</span>
         </div>
       </div>
     </section>
