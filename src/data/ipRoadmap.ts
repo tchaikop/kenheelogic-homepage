@@ -1,22 +1,22 @@
 export const ipRoadmap = {
   sectionId: 'ip-roadmap',
   eyebrow: 'IP Roadmap',
-  title: '단계별로 확장하는 KenheeLogic IP 로드맵',
+  title: '콘텐츠 축적에서 특허 자동화와 IP 사업화로 확장하는 로드맵',
   steps: [
     {
       phase: 'Phase 1',
-      title: '공식 랜딩페이지 구축',
-      description: '회사 소개, 대표 인사말, 도서와 특허, 오디오 샘플, 문의 위젯 UI를 먼저 정리합니다.',
+      title: 'IP 콘텐츠 아카이브 구축',
+      description: '전자책, 특허 후보, AI 낭독 샘플, 문의 채널을 정리해 IP 자산의 원천 데이터를 축적합니다.',
     },
     {
       phase: 'Phase 2',
-      title: '회원 전용 콘텐츠 확장',
-      description: '회원가입, 로그인, 결제는 추후 별도 단계에서 실제 기능으로 연결합니다.',
+      title: 'AI 기술분석·특허 설계',
+      description: '회원형 리서치와 분석 흐름을 기반으로 기술 키워드, 발명 포인트, 특허 문서화 후보를 구조화합니다.',
     },
     {
       phase: 'Phase 3',
-      title: '관리 및 협업 기능 고도화',
-      description: '관리자 페이지와 파트너 협업 프로세스는 데이터 구조 검증 후 단계적으로 구축합니다.',
+      title: '라이선싱 가능한 IP 사업화',
+      description: '관리자 페이지와 파트너 협업 프로세스를 연결해 특허 기반 콘텐츠, 오디오, 기술 제휴 모델로 확장합니다.',
     },
   ],
 };
