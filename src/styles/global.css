@@ -186,7 +186,7 @@ p {
 .mini-card,
 .tag-list span,
 .phase,
-.placeholder-control,
+.gated-control,
 .button {
   word-break: keep-all;
   line-break: strict;
@@ -512,7 +512,7 @@ h3 {
 
 .tag-list span,
 .phase,
-.placeholder-control {
+.gated-control {
   border: 1px solid rgba(66, 215, 255, 0.2);
   border-radius: 999px;
   padding: 8px 12px;
@@ -577,7 +577,7 @@ h3 {
   min-height: 280px;
 }
 
-.placeholder-control {
+.gated-control {
   display: inline-flex;
   margin-top: auto;
   align-self: flex-start;

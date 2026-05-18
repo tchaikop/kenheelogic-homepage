@@ -13,7 +13,7 @@ export function MembershipPreviewSection() {
           <article className="card membership-card" key={plan.id}>
             <div className="card-meta">
               <span>{plan.priceLabel}</span>
-              <span>{plan.status === 'available' ? '무료회원 이상' : '유료회원 안내'}</span>
+              <span>{plan.status === 'available' ? '공개 안내' : '유료회원 안내'}</span>
             </div>
             <h3>{plan.name}</h3>
             <p>{plan.description}</p>

@@ -1,21 +1,21 @@
 export const siteInfo = {
   brandNameKo: '캔히로직',
   brandNameEn: 'KenheeLogic',
-  tagline: 'AI 기반 지식재산 R&D와 특허 자동화 Future Lab',
-  description: 'KenheeLogic 공식 랜딩페이지 및 AI·특허 기반 지식재산 플랫폼 프로토타입입니다.',
+  tagline: '전자책 출간과 지식재산 콘텐츠 확장',
+  description: 'KenheeLogic 공식 홈페이지입니다.',
   navigation: [
     { label: '회사 소개', href: '#company' },
-    { label: 'R&D 로드맵', href: '#ip-roadmap' },
+    { label: '특허 자동화', href: '#ip-roadmap' },
     { label: '최신 출간 현황', href: '#books' },
     { label: '오디오 브리핑', href: '#audio' },
     { label: '문의', href: '#contact' },
   ],
   hero: {
-    eyebrow: 'AI · Patent · Digital Content Studio',
-    title: 'AI로 지식재산을 설계합니다.',
+    eyebrow: 'eBook · Patent · Digital Content',
+    title: '전자책 출간에서 시작해, 지식재산 콘텐츠 기업으로 확장합니다.',
     description:
-      'KenheeLogic은 AI 기반 R&D, 특허 자동화, 전자출판 콘텐츠, 라이선싱 전략을 하나의 지식재산 운영 체계로 연결하는 기술기업입니다.',
+      'KenheeLogic은 전자책 출간, 특허출원, AI 오디오 브리핑, 기술 콘텐츠 제작을 연결해 지식재산 콘텐츠 사업으로 확장합니다.',
     primaryCta: '최신 출간 현황 보기',
-    secondaryCta: 'R&D 로드맵 보기',
+    secondaryCta: '특허 자동화 보기',
   },
 };

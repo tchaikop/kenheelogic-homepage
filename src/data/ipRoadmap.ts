@@ -1,12 +1,12 @@
 export const ipRoadmap = {
   sectionId: 'ip-roadmap',
-  eyebrow: 'R&D Roadmap',
-  title: '지식재산 R&D 자동화 로드맵',
+  eyebrow: 'Patent Automation',
+  title: '특허망 분석 기반 명세서 자동화 엔진',
   steps: [
     {
       phase: 'Phase 1',
       title: '데이터 아카이브',
-      description: '전자출판 콘텐츠, 특허 후보, AI 브리핑 샘플, 문의 채널을 정리해 지식재산 원천 데이터를 축적합니다.',
+      description: '전자출판 콘텐츠, 특허출원 후보, AI 브리핑 콘텐츠, 문의 채널을 정리해 지식재산 원천 데이터를 축적합니다.',
     },
     {
       phase: 'Phase 2',

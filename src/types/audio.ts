@@ -5,5 +5,5 @@ export type AudioSample = {
   audioSrc: string;
   duration: string;
   isFree: boolean;
-  isPlaceholder: boolean;
+  isLocked: boolean;
 };

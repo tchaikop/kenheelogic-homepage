@@ -1,9 +1,8 @@
 import type { Patent } from '../../types/patent';
 
 const statusLabel: Record<Patent['status'], string> = {
-  registered: '등록',
   pending: '출원',
-  preparing: '준비 중',
+  drafting: '작성 단계',
 };
 
 export function PatentCard({ patent }: { patent: Patent }) {
@@ -14,7 +13,7 @@ export function PatentCard({ patent }: { patent: Patent }) {
         <span>{statusLabel[patent.status]}</span>
       </div>
       <h3>{patent.title}</h3>
-      <p className="subtitle">{patent.registrationNumber}</p>
+      <p className="subtitle">{patent.applicationInfo}</p>
       <p>{patent.summary}</p>
     </article>
   );
