@@ -1,19 +1,10 @@
-import { siteInfo } from '../../data/site';
-
 export function HeroSection() {
-  const [firstLine, secondLine] = siteInfo.hero.title.split(', ');
-
   return (
-    <section className="hero section hero-minimal hero-image-hero" aria-labelledby="hero-title">
-      <div className="hero-image-layer" aria-hidden="true" />
-      <div className="hero-image-glow hero-image-glow--one" aria-hidden="true" />
-      <div className="hero-image-glow hero-image-glow--two" aria-hidden="true" />
-      <div className="hero-image-particles" aria-hidden="true" />
-      <div className="hero-title-card">
-        <h1 id="hero-title">
-          <span>{firstLine},</span>
-          <span>{secondLine}</span>
-        </h1>
+    <section className="hero section hero-minimal hero-final-video" aria-label="캔히로직 Hero 영상">
+      <div className="hero-video-frame">
+        <video autoPlay muted loop playsInline preload="auto">
+          <source src="/videos/hero-final.mp4" type="video/mp4" />
+        </video>
       </div>
     </section>
   );
