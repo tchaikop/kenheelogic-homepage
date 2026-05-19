@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react';
+
 import { ipRoadmap } from '../../data/ipRoadmap';
 
 export function IPRoadmapSection() {
@@ -14,7 +16,7 @@ export function IPRoadmapSection() {
         <div className="engine-panorama__beam" aria-hidden="true" />
         <div className="engine-panorama__nodes">
           {ipRoadmap.flow.map((label, index) => (
-            <div className="engine-node" key={label} style={{ '--node-index': index } as React.CSSProperties}>
+            <div className="engine-node" key={label} style={{ '--node-index': index } as CSSProperties}>
               <span className="engine-node__pulse" aria-hidden="true" />
               <span className="engine-node__label">{label}</span>
             </div>
