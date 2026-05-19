@@ -7,9 +7,14 @@
 .hero.hero-final-video {
   position: relative;
   display: grid;
-  overflow: hidden;
+  grid-template-columns: 1fr;
+  overflow: visible;
   align-items: center;
   justify-items: center;
+}
+
+.hero.hero-final-video::before {
+  display: none;
 }
 
 .hero-video-frame {
@@ -17,7 +22,7 @@
   width: min(100%, 1160px);
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border: 1px solid rgba(66, 215, 255, 0.22);
+  border: 1px solid rgba(66, 215, 255, 0.24);
   border-radius: 44px;
   background: rgba(3, 8, 18, 0.72);
   box-shadow:
