@@ -109,7 +109,9 @@
 }
 
 .patent-portfolio-card {
-  min-height: 220px;
+  display: flex;
+  min-height: 245px;
+  flex-direction: column;
 }
 
 .patent-portfolio-card:hover {
@@ -156,14 +158,26 @@
 
 .patent-portfolio-cta {
   display: inline-flex;
-  margin-top: 18px;
-  border: 1px solid rgba(66, 215, 255, 0.28);
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  margin-top: auto;
+  border: 1px solid rgba(228, 189, 106, 0.48);
   border-radius: 999px;
-  padding: 9px 12px;
-  background: rgba(66, 215, 255, 0.1);
-  color: #c9f6ff;
-  font-size: 0.84rem;
-  font-weight: 900;
+  padding: 11px 15px;
+  background: linear-gradient(135deg, rgba(66, 215, 255, 0.16), rgba(228, 189, 106, 0.16));
+  color: #fff0bd;
+  font-size: 0.86rem;
+  font-weight: 950;
+  box-shadow: 0 0 22px rgba(228, 189, 106, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.patent-portfolio-card:hover .patent-portfolio-cta {
+  transform: translateY(-2px);
+  border-color: rgba(228, 189, 106, 0.72);
+  background: linear-gradient(135deg, rgba(66, 215, 255, 0.28), rgba(228, 189, 106, 0.3));
+  box-shadow: 0 0 30px rgba(228, 189, 106, 0.18), 0 0 24px rgba(66, 215, 255, 0.12);
 }
 
 @media (max-width: 1080px) {
