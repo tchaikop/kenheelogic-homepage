@@ -1,15 +1,15 @@
-import representativeDefault from '../assets/images/representative-default.svg';
-
 export const representativeGreeting = {
   sectionId: 'representative',
   eyebrow: 'Representative Message',
   representativeName: '김근희',
   representativeTitle: '대표',
-  image: representativeDefault,
-  imageAlt: '김근희 대표 사진',
-  title: '전자출판에서 시작해 지식재산 콘텐츠 기업으로 성장하겠습니다.',
+  video: '/videos/final.mp4',
+  videoAlt: '김근희 대표 인사말 영상',
+  listenLabel: '대표 인사말 듣기',
+  title: '미래의 길목을 먼저 찾겠습니다.',
   message: [
-    '캔히로직은 전자출판 콘텐츠에서 출발해, 이를 특허 가능한 아이디어와 라이선싱 가능한 지식재산으로 정교하게 전환하고자 합니다.',
-    '도서, 특허출원, AI 오디오 브리핑, 회원 리서치 구조를 안정적으로 연결해 미래형 지식재산 콘텐츠 기업으로 단계적으로 확장하겠습니다.',
+    '캔히로직은 전자출판과 디지털 콘텐츠에서 출발했지만, 머무를 곳은 콘텐츠 회사가 아닙니다.',
+    'AI로 기술 흐름과 특허망을 읽고, 아직 비어 있는 미래의 길목을 출원 자산으로 선점하겠습니다.',
+    '그 자산이 라이선싱과 기술이전으로 이어지는 전략 IP 기업으로 나아가겠습니다.',
   ],
 };
