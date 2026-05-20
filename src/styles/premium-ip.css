@@ -1,0 +1,150 @@
+.premium-ip-page {
+  background: linear-gradient(180deg, #03050a 0%, #07101c 48%, #0c111b 100%);
+}
+
+.premium-ip-hero {
+  position: relative;
+  padding-top: 110px;
+}
+
+.premium-ip-hero h1 {
+  max-width: 860px;
+}
+
+.premium-ip-lead {
+  max-width: 860px;
+  color: #c5d5e8;
+  font-size: clamp(1.05rem, 1.5vw, 1.18rem);
+  line-height: 1.86;
+}
+
+.premium-ip-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.premium-ip-metrics span {
+  border: 1px solid rgba(66, 215, 255, 0.18);
+  border-radius: 22px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #dff7ff;
+  font-weight: 850;
+  line-height: 1.5;
+}
+
+.premium-ip-metrics strong {
+  color: #fff0bd;
+  font-size: 1.8rem;
+}
+
+.premium-ip-strategy {
+  border: 1px solid rgba(66, 215, 255, 0.14);
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.premium-patent-grid,
+.patent-portfolio-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.premium-patent-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.patent-portfolio-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.premium-patent-card,
+.patent-portfolio-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(66, 215, 255, 0.18);
+  border-radius: 26px;
+  padding: 24px;
+  background: rgba(7, 13, 24, 0.82);
+  box-shadow: 0 18px 54px rgba(0, 0, 0, 0.28);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.premium-patent-card {
+  min-height: 300px;
+}
+
+.patent-portfolio-card {
+  min-height: 220px;
+}
+
+.patent-portfolio-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(66, 215, 255, 0.38);
+  box-shadow: 0 24px 74px rgba(0, 0, 0, 0.38), 0 0 28px rgba(66, 215, 255, 0.14);
+}
+
+.premium-patent-topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+  color: #fff0bd;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.premium-patent-card h3,
+.patent-portfolio-card h3 {
+  color: #f5fbff;
+  line-height: 1.5;
+}
+
+.premium-patent-info,
+.patent-portfolio-label {
+  color: #c9f6ff;
+  font-weight: 900;
+}
+
+.premium-patent-card p,
+.patent-portfolio-card p {
+  color: #b8c9da;
+  line-height: 1.76;
+}
+
+.patent-portfolio-label {
+  display: inline-flex;
+  margin-bottom: 18px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.patent-portfolio-cta {
+  display: inline-flex;
+  margin-top: 18px;
+  border: 1px solid rgba(66, 215, 255, 0.28);
+  border-radius: 999px;
+  padding: 9px 12px;
+  background: rgba(66, 215, 255, 0.1);
+  color: #c9f6ff;
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+@media (max-width: 1080px) {
+  .premium-patent-grid,
+  .patent-portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .premium-ip-metrics,
+  .premium-patent-grid,
+  .patent-portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+}
