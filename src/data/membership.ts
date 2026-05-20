@@ -5,7 +5,7 @@ export const membershipCheckoutPath = '/membership/checkout';
 export const membershipIntro = {
   sectionId: 'membership',
   eyebrow: 'Premium Membership',
-  title: '프리미엄 지식재산 멤버십',
+  title: '프리미엄 멤버십',
   description:
     '캔히로직의 출원 자산, 프리미엄 오디오북, 특허 전략 콘텐츠를 단계적으로 열람하는 유료 멤버십입니다.',
   cta: '요금제와 가입 안내 보기',
