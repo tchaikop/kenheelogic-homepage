@@ -8,20 +8,24 @@ export function MembershipPreviewSection() {
         <h2 id="membership-title">{membershipIntro.title}</h2>
         <p>{membershipIntro.description}</p>
       </div>
-      <div className="card-grid two-column">
+      <div className="membership-pricing-grid">
         {membershipPlans.map((plan) => (
-          <article className="card membership-card" key={plan.id}>
-            <div className="card-meta">
-              <span>{plan.priceLabel}</span>
-              <span>{plan.status === 'available' ? '공개 안내' : '유료회원 안내'}</span>
+          <article className={`membership-pricing-card${plan.highlighted ? ' highlighted' : ''}`} key={plan.id}>
+            <div className="membership-plan-topline">
+              <span>{plan.badge}</span>
+              <strong>{plan.period}</strong>
             </div>
             <h3>{plan.name}</h3>
             <p>{plan.description}</p>
+            <div className="membership-price">{plan.price}</div>
             <ul className="check-list compact">
               {plan.features.map((feature) => (
                 <li key={feature}>{feature}</li>
               ))}
             </ul>
+            <a className="membership-plan-cta" href={plan.href}>
+              {plan.cta} →
+            </a>
           </article>
         ))}
       </div>
