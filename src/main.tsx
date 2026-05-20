@@ -10,6 +10,7 @@ import './styles/premium-ip.css';
 import './styles/audiobook.css';
 import './styles/membership.css';
 import './styles/collaboration.css';
+import './styles/representative.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
