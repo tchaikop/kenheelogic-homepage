@@ -1,31 +1,24 @@
-import { membershipIntro, membershipPlans } from '../../data/membership';
+import { membershipBenefits, membershipCheckoutPath, membershipIntro } from '../../data/membership';
 
 export function MembershipPreviewSection() {
   return (
     <section className="section" id={membershipIntro.sectionId} aria-labelledby="membership-title">
-      <div className="section-heading">
-        <p className="eyebrow">{membershipIntro.eyebrow}</p>
-        <h2 id="membership-title">{membershipIntro.title}</h2>
-        <p>{membershipIntro.description}</p>
+      <div className="section-heading membership-heading-row">
+        <div>
+          <p className="eyebrow">{membershipIntro.eyebrow}</p>
+          <h2 id="membership-title">{membershipIntro.title}</h2>
+          <p>{membershipIntro.description}</p>
+        </div>
+        <a className="membership-main-cta" href={membershipCheckoutPath}>
+          {membershipIntro.cta} →
+        </a>
       </div>
-      <div className="membership-pricing-grid">
-        {membershipPlans.map((plan) => (
-          <article className={`membership-pricing-card${plan.highlighted ? ' highlighted' : ''}`} key={plan.id}>
-            <div className="membership-plan-topline">
-              <span>{plan.badge}</span>
-              <strong>{plan.period}</strong>
-            </div>
-            <h3>{plan.name}</h3>
-            <p>{plan.description}</p>
-            <div className="membership-price">{plan.price}</div>
-            <ul className="check-list compact">
-              {plan.features.map((feature) => (
-                <li key={feature}>{feature}</li>
-              ))}
-            </ul>
-            <a className="membership-plan-cta" href={plan.href}>
-              {plan.cta} →
-            </a>
+      <div className="membership-benefit-grid">
+        {membershipBenefits.map((benefit) => (
+          <article className="membership-benefit-card" key={benefit.id}>
+            <span>{benefit.label}</span>
+            <h3>{benefit.title}</h3>
+            <p>{benefit.description}</p>
           </article>
         ))}
       </div>
