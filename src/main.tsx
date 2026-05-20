@@ -7,6 +7,7 @@ import './styles/hero-minimal.css';
 import './styles/engine-panorama.css';
 import './styles/book-archive.css';
 import './styles/premium-ip.css';
+import './styles/audiobook.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
