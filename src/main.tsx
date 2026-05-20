@@ -12,6 +12,7 @@ import './styles/membership.css';
 import './styles/collaboration.css';
 import './styles/representative.css';
 import './styles/board.css';
+import './styles/auth.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
