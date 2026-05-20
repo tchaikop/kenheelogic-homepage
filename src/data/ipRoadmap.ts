@@ -13,4 +13,12 @@ export const ipRoadmap = {
     '라이선싱·매각 검토',
   ],
   caption: '구축 중인 플랫폼 비전',
+  demo: {
+    label: '초기 시연 데모',
+    title: '특허 자동화 플랫폼 시연 페이지',
+    description:
+      '현재 페이지는 캔히로직이 추진 중인 특허 자동화 플랫폼의 초기 시연용 데모입니다. 정식 서비스 구조와 기능은 순차적으로 갱신될 예정입니다.',
+    buttonText: '시연 페이지 열기',
+    url: 'https://tchaikop-aipatent.netlify.app/',
+  },
 };
