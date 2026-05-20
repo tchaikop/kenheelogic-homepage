@@ -11,6 +11,7 @@ import './styles/audiobook.css';
 import './styles/membership.css';
 import './styles/collaboration.css';
 import './styles/representative.css';
+import './styles/board.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
