@@ -7,7 +7,7 @@ export function SignupPage() {
     <div className="page-shell premium-ip-page auth-page" id="top">
       <Header />
       <main>
-        <section className="section auth-layout" aria-labelledby="signup-title">
+        <section className="section auth-single-layout" aria-labelledby="signup-title">
           <div className="auth-panel auth-primary-panel">
             <a className="premium-ip-back-link" href="/">
               ← 홈으로 돌아가기
@@ -18,27 +18,17 @@ export function SignupPage() {
 
             <div className="auth-button-stack">
               <button className="auth-action-button primary" type="button" disabled>
-                {authCopy.signup.freeLabel}
+                {authCopy.signup.googleLabel}
               </button>
-              <a className="auth-action-link" href="/membership/checkout">
-                {authCopy.signup.premiumLabel} →
+              <button className="auth-action-button" type="button" disabled>
+                {authCopy.signup.emailLabel}
+              </button>
+              <a className="auth-action-link secondary" href="/login">
+                {authCopy.signup.loginLabel} →
               </a>
             </div>
             <p className="auth-note">{authCopy.signup.note}</p>
           </div>
-
-          <aside className="auth-panel auth-side-panel" aria-label="회원 등급 구조">
-            <p className="eyebrow">Member Role</p>
-            <h2>회원 등급 구조</h2>
-            <div className="auth-role-list">
-              {authCopy.roles.map((role) => (
-                <article key={role.name}>
-                  <strong>{role.name}</strong>
-                  <span>{role.description}</span>
-                </article>
-              ))}
-            </div>
-          </aside>
         </section>
       </main>
       <Footer />
