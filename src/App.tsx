@@ -1,5 +1,6 @@
 import { PageShell } from './components/layout/PageShell';
 import { AlleyPatentStrategyPage } from './components/pages/AlleyPatentStrategyPage';
+import { PremiumAudiobookPage } from './components/pages/PremiumAudiobookPage';
 import { PremiumPatentPortfolioPage } from './components/pages/PremiumPatentPortfolioPage';
 import { AudioBriefingSection } from './components/sections/AudioBriefingSection';
 import { BookArchiveSection } from './components/sections/BookArchiveSection';
@@ -20,6 +21,10 @@ function App() {
 
   if (window.location.pathname === '/premium/alley-patent-strategy') {
     return <AlleyPatentStrategyPage />;
+  }
+
+  if (window.location.pathname === '/premium/audiobook') {
+    return <PremiumAudiobookPage />;
   }
 
   return (
