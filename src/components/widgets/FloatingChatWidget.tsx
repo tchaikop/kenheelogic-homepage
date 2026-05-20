@@ -28,7 +28,6 @@ export function FloatingChatWidget() {
             <textarea
               value={message}
               onChange={(event) => setMessage(event.target.value)}
-              placeholder={chatWidget.placeholder}
               rows={3}
             />
             <button className="button primary" type="submit">

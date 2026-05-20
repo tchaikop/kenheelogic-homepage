@@ -3,7 +3,9 @@ export type AudioSample = {
   title: string;
   description: string;
   audioSrc: string;
+  imageSrc: string;
   duration: string;
+  badge: string;
   isFree: boolean;
-  isPlaceholder: boolean;
+  isLocked: boolean;
 };

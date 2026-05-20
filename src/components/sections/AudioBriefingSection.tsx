@@ -1,5 +1,5 @@
 import { AudioSampleCard } from '../cards/AudioSampleCard';
-import { audioBriefingIntro, audioSamples } from '../../data/audioSamples';
+import { audioBriefingIntro, audioSamples, premiumAudiobookPath } from '../../data/audioSamples';
 
 export function AudioBriefingSection() {
   return (
@@ -8,6 +8,9 @@ export function AudioBriefingSection() {
         <p className="eyebrow">{audioBriefingIntro.eyebrow}</p>
         <h2 id="audio-title">{audioBriefingIntro.title}</h2>
         <p>{audioBriefingIntro.description}</p>
+        <a className="audiobook-archive-link" href={premiumAudiobookPath}>
+          {audioBriefingIntro.cta} →
+        </a>
       </div>
       <div className="card-grid">
         {audioSamples.map((sample) => (

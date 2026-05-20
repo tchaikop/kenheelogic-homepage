@@ -1,12 +1,34 @@
 export const companyIntro = {
   sectionId: 'company',
   eyebrow: 'Company Intro',
-  title: 'AI 기반 IP R&D 기업, 캔히로직',
+  title: '디지털 콘텐츠와 특허 전략을 함께 다룹니다',
   description:
-    '전자출판 콘텐츠와 리서치 데이터를 특허 후보, 기술분석, AI 브리핑, 라이선싱 전략으로 확장하는 지식재산 운영 기반을 구축합니다.',
-  highlights: [
-    '전자출판·특허·오디오 자산을 하나의 IP 포트폴리오로 정렬',
-    'AI 기반 기술분석과 특허 자동화 워크플로우 설계',
-    '회원 전용 리서치, 상담형 서비스, 라이선싱 협업 구조 준비',
+    '전자책 출간, 오디오·영상 콘텐츠, 홈페이지 구축, 특허망 분석과 명세서 자동화까지. 캔히로직은 콘텐츠 제작과 지식재산 전략을 함께 운영합니다.',
+  cards: [
+    {
+      number: '01',
+      icon: '▣',
+      title: '전자책 출간',
+      description: '기획 · 편집 · 유통',
+    },
+    {
+      number: '02',
+      icon: '▶',
+      title: '오디오·영상 콘텐츠',
+      description: '도서 오디오 · 숏폼 영상 · 홍보\u00a0콘텐츠',
+    },
+    {
+      number: '03',
+      icon: '◫',
+      title: '홈페이지 구축',
+      description: '회사 소개 · 서비스 안내 · 상담\u00a0연결',
+    },
+    {
+      number: '04',
+      icon: '⌬',
+      title: '특허 전략',
+      description: '특허망 분석 · 명세서 자동화 · 라이선싱 준비',
+      featured: true,
+    },
   ],
 };

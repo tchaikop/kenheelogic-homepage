@@ -1,22 +1,46 @@
+import { useRef, useState } from 'react';
 import type { AudioSample } from '../../types/audio';
 
 export function AudioSampleCard({ sample }: { sample: AudioSample }) {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  const handleTogglePlay = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (isPlaying) {
+      audio.pause();
+      setIsPlaying(false);
+      return;
+    }
+
+    document.querySelectorAll<HTMLAudioElement>('audio[data-audiobook-player]').forEach((player) => {
+      if (player !== audio) {
+        player.pause();
+        player.currentTime = 0;
+      }
+    });
+
+    void audio.play();
+    setIsPlaying(true);
+  };
+
+  const handleEnded = () => {
+    setIsPlaying(false);
+  };
+
   return (
-    <article className="card audio-card">
-      <div className="audio-icon" aria-hidden="true">♪</div>
-      <div className="card-meta">
-        <span>{sample.isFree ? '무료 샘플' : '회원 전용'}</span>
-        <span>{sample.duration}</span>
+    <article className="audiobook-card">
+      <button className={`audiobook-thumb-button${isPlaying ? ' is-playing' : ''}`} type="button" onClick={handleTogglePlay} aria-label={`${sample.title} ${isPlaying ? '정지' : '재생'}`}>
+        <img className="audiobook-image" src={sample.imageSrc} alt={`${sample.title} 이미지`} />
+        <span className="audiobook-play-chip">{isPlaying ? '재생 중' : '듣기'}</span>
+      </button>
+      <audio ref={audioRef} data-audiobook-player src={sample.audioSrc} preload="none" onEnded={handleEnded} onPause={() => setIsPlaying(false)} />
+      <div className="audiobook-caption">
+        <h3>{sample.title}</h3>
+        <p>{sample.description}</p>
       </div>
-      <h3>{sample.title}</h3>
-      <p>{sample.description}</p>
-      {sample.isPlaceholder ? (
-        <div className="placeholder-control">오디오 파일 연결 예정</div>
-      ) : (
-        <audio controls src={sample.audioSrc}>
-          <a href={sample.audioSrc}>오디오 다운로드</a>
-        </audio>
-      )}
     </article>
   );
 }

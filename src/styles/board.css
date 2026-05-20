@@ -1,0 +1,68 @@
+.board-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.board-write-button {
+  border: 1px solid rgba(228, 189, 106, 0.52);
+  border-radius: 999px;
+  padding: 13px 18px;
+  background: linear-gradient(135deg, rgba(66, 215, 255, 0.18), rgba(228, 189, 106, 0.22));
+  color: #fff0bd;
+  cursor: not-allowed;
+  font-weight: 950;
+  opacity: 0.86;
+}
+
+.board-action-row span {
+  color: #b8c9da;
+  font-weight: 850;
+}
+
+.board-list {
+  display: grid;
+  gap: 18px;
+}
+
+.board-post-card {
+  border: 1px solid rgba(66, 215, 255, 0.18);
+  border-radius: 26px;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(66, 215, 255, 0.12), transparent 15rem),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.018)),
+    rgba(7, 13, 24, 0.84);
+  box-shadow: 0 18px 54px rgba(0, 0, 0, 0.28), 0 0 22px rgba(66, 215, 255, 0.06);
+}
+
+.board-post-topline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.board-post-topline span,
+.board-post-topline strong {
+  color: #fff0bd;
+  font-size: 0.84rem;
+  font-weight: 950;
+}
+
+.board-post-card h3 {
+  color: #f5fbff;
+}
+
+.board-post-card p {
+  color: #b8c9da;
+  line-height: 1.72;
+}
+
+.board-post-card small {
+  color: #c9f6ff;
+  font-weight: 900;
+}
