@@ -15,13 +15,13 @@ export const companyIntro = {
       number: '02',
       icon: '▶',
       title: '오디오·영상 콘텐츠',
-      description: '도서 오디오 · 숏폼 영상 · 홍보 콘텐츠',
+      description: '도서 오디오 · 숏폼 영상 · 홍보\u00a0콘텐츠',
     },
     {
       number: '03',
       icon: '◫',
       title: '홈페이지 구축',
-      description: '회사 소개 · 서비스 안내 · 상담 연결',
+      description: '회사 소개 · 서비스 안내 · 상담\u00a0연결',
     },
     {
       number: '04',
