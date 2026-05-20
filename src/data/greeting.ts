@@ -3,7 +3,7 @@ export const representativeGreeting = {
   eyebrow: 'Representative Message',
   representativeName: '김근희',
   representativeTitle: '대표',
-  video: '/videos/final.mp4',
+  video: '/videos/real.mp4',
   videoAlt: '김근희 대표 인사말 영상',
   listenLabel: '대표 인사말 듣기',
   title: '미래의 길목을 먼저 찾겠습니다.',
