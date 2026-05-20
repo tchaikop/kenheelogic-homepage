@@ -8,6 +8,7 @@ import './styles/engine-panorama.css';
 import './styles/book-archive.css';
 import './styles/premium-ip.css';
 import './styles/audiobook.css';
+import './styles/membership.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
