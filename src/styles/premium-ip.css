@@ -7,6 +7,38 @@
   padding-top: 110px;
 }
 
+.premium-ip-back-link,
+.premium-ip-bottom-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(66, 215, 255, 0.28);
+  border-radius: 999px;
+  padding: 11px 15px;
+  background: rgba(66, 215, 255, 0.08);
+  color: #c9f6ff;
+  font-size: 0.92rem;
+  font-weight: 900;
+  box-shadow: 0 0 22px rgba(66, 215, 255, 0.1);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.premium-ip-back-link {
+  margin-bottom: 26px;
+}
+
+.premium-ip-bottom-link {
+  width: fit-content;
+  margin-top: 32px;
+}
+
+.premium-ip-back-link:hover,
+.premium-ip-bottom-link:hover {
+  transform: translateY(-2px);
+  border-color: rgba(66, 215, 255, 0.48);
+  box-shadow: 0 0 30px rgba(66, 215, 255, 0.18);
+}
+
 .premium-ip-hero h1 {
   max-width: 860px;
 }
