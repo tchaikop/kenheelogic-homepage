@@ -8,6 +8,9 @@ export function PremiumPatentPortfolioPage() {
       <Header />
       <main>
         <section className="section premium-ip-hero">
+          <a className="premium-ip-back-link" href="/">
+            ← 랜딩페이지로 돌아가기
+          </a>
           <p className="eyebrow">Premium IP Portfolio Preview</p>
           <h1>캔히로직 보유 특허출원 포트폴리오</h1>
           <p className="premium-ip-lead">
@@ -54,6 +57,10 @@ export function PremiumPatentPortfolioPage() {
               </article>
             ))}
           </div>
+
+          <a className="premium-ip-bottom-link" href="/">
+            랜딩페이지로 돌아가기 →
+          </a>
         </section>
       </main>
       <Footer />
