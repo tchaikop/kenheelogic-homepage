@@ -1,4 +1,5 @@
 import { PageShell } from './components/layout/PageShell';
+import { AlleyPatentStrategyPage } from './components/pages/AlleyPatentStrategyPage';
 import { PremiumPatentPortfolioPage } from './components/pages/PremiumPatentPortfolioPage';
 import { AudioBriefingSection } from './components/sections/AudioBriefingSection';
 import { BookArchiveSection } from './components/sections/BookArchiveSection';
@@ -15,6 +16,10 @@ import { FloatingChatWidget } from './components/widgets/FloatingChatWidget';
 function App() {
   if (window.location.pathname === '/premium/ip-portfolio') {
     return <PremiumPatentPortfolioPage />;
+  }
+
+  if (window.location.pathname === '/premium/alley-patent-strategy') {
+    return <AlleyPatentStrategyPage />;
   }
 
   return (
