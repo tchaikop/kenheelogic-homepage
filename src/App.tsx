@@ -1,9 +1,11 @@
 import { PageShell } from './components/layout/PageShell';
 import { AlleyPatentStrategyPage } from './components/pages/AlleyPatentStrategyPage';
 import { BoardPage } from './components/pages/BoardPage';
+import { LoginPage } from './components/pages/LoginPage';
 import { MembershipCheckoutPage } from './components/pages/MembershipCheckoutPage';
 import { PremiumAudiobookPage } from './components/pages/PremiumAudiobookPage';
 import { PremiumPatentPortfolioPage } from './components/pages/PremiumPatentPortfolioPage';
+import { SignupPage } from './components/pages/SignupPage';
 import { AudioBriefingSection } from './components/sections/AudioBriefingSection';
 import { BookArchiveSection } from './components/sections/BookArchiveSection';
 import { CollaborationSection } from './components/sections/CollaborationSection';
@@ -35,6 +37,14 @@ function App() {
 
   if (window.location.pathname === '/board') {
     return <BoardPage />;
+  }
+
+  if (window.location.pathname === '/login') {
+    return <LoginPage />;
+  }
+
+  if (window.location.pathname === '/signup') {
+    return <SignupPage />;
   }
 
   return (
