@@ -1,6 +1,7 @@
 import type { Patent } from '../types/patent';
 
 export const premiumPatentPortfolioPath = '/premium/ip-portfolio';
+export const alleyPatentStrategyPath = '/premium/alley-patent-strategy';
 
 export const patentsIntro = {
   sectionId: 'patents',
@@ -16,6 +17,8 @@ export const patentPortfolioCards = [
     label: 'Portfolio',
     title: '출원 포트폴리오',
     description: '특허 자동화 · 피지컬 AI · 보안 · 분석 장치 등',
+    href: alleyPatentStrategyPath,
+    cta: '미래 골목특허 공략',
   },
   {
     id: 'book',
