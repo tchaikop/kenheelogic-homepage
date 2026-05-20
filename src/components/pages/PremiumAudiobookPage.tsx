@@ -1,3 +1,4 @@
+import { AudioSampleCard } from '../cards/AudioSampleCard';
 import { audioSamples } from '../../data/audioSamples';
 import { Footer } from '../layout/Footer';
 import { Header } from '../layout/Header';
@@ -43,15 +44,12 @@ export function PremiumAudiobookPage() {
           <div className="section-heading">
             <p className="eyebrow">Preview Samples</p>
             <h2 id="audiobook-samples-title">공개 미리듣기</h2>
-            <p>아래 샘플은 누구나 들을 수 있습니다. 썸네일을 선택하면 음성 파일이 바로 열립니다.</p>
+            <p>아래 샘플은 누구나 들을 수 있습니다. 썸네일을 선택하면 그 자리에서 바로 재생됩니다.</p>
           </div>
 
           <div className="premium-audiobook-sample-grid">
             {audioSamples.map((sample) => (
-              <a className="premium-audiobook-sample" href={sample.audioSrc} target="_blank" rel="noreferrer" key={sample.id}>
-                <img src={sample.imageSrc} alt={`${sample.title} 이미지`} />
-                <span>{sample.title}</span>
-              </a>
+              <AudioSampleCard sample={sample} key={sample.id} />
             ))}
           </div>
 
