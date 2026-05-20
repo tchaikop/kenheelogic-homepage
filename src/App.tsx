@@ -1,4 +1,5 @@
 import { PageShell } from './components/layout/PageShell';
+import { PremiumPatentPortfolioPage } from './components/pages/PremiumPatentPortfolioPage';
 import { AudioBriefingSection } from './components/sections/AudioBriefingSection';
 import { BookArchiveSection } from './components/sections/BookArchiveSection';
 import { CollaborationSection } from './components/sections/CollaborationSection';
@@ -12,6 +13,10 @@ import { RepresentativeSection } from './components/sections/RepresentativeSecti
 import { FloatingChatWidget } from './components/widgets/FloatingChatWidget';
 
 function App() {
+  if (window.location.pathname === '/premium/ip-portfolio') {
+    return <PremiumPatentPortfolioPage />;
+  }
+
   return (
     <PageShell>
       <HeroSection />
