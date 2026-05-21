@@ -103,9 +103,10 @@ const executionHubCards = [
   {
     label: 'Contact',
     title: '회사 문의',
-    description: '외부 협업 문의는 이메일로도 가능하며, 홈페이지 안의 문의·게시판 구조는 회원 기반으로 확장됩니다.',
-    href: '/#contact',
-    cta: '연락처 보기',
+    description: '협업·제휴·기술사업화 문의는 회사 이메일로 보내실 수 있습니다.',
+    href: 'mailto:kenheelogic@gmail.com?subject=%EC%BA%94%ED%9E%88%EB%A1%9C%EC%A7%81%20%ED%98%91%EC%97%85%20%EB%AC%B8%EC%9D%98',
+    cta: '회사 이메일로 문의',
+    external: true,
   },
 ];
 
