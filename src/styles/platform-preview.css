@@ -24,8 +24,8 @@
 
 .platform-live-preview {
   position: relative;
-  overflow: hidden;
-  min-height: min(82vh, 900px);
+  overflow: visible;
+  min-height: 2200px;
   border: 1px solid rgba(66, 215, 255, 0.24);
   border-radius: 28px;
   background: rgba(3, 8, 18, 0.96);
@@ -35,9 +35,9 @@
 .platform-live-preview iframe {
   display: block;
   width: 100%;
-  height: min(82vh, 900px);
-  min-height: 720px;
+  height: 2200px;
   border: 0;
+  border-radius: 28px;
   background: #020711;
 }
 
@@ -50,12 +50,12 @@
 }
 
 .platform-center-lock {
-  position: absolute;
+  position: sticky;
   z-index: 7;
-  top: 50%;
+  top: 45vh;
   left: 50%;
   width: min(470px, calc(100% - 44px));
-  transform: translate(-50%, -50%);
+  margin: -126px auto 0;
   border: 2px solid rgba(255, 142, 60, 0.72);
   border-radius: 26px;
   padding: clamp(22px, 3vw, 30px);
@@ -94,7 +94,7 @@
 
   .platform-live-preview,
   .platform-live-preview iframe {
-    min-height: 660px;
-    height: 660px;
+    min-height: 1800px;
+    height: 1800px;
   }
 }
