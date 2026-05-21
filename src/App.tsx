@@ -3,6 +3,7 @@ import { AlleyPatentStrategyPage } from './components/pages/AlleyPatentStrategyP
 import { BoardPage } from './components/pages/BoardPage';
 import { LoginPage } from './components/pages/LoginPage';
 import { MembershipCheckoutPage } from './components/pages/MembershipCheckoutPage';
+import { PlatformDemoPreviewPage } from './components/pages/PlatformDemoPreviewPage';
 import { PremiumAudiobookPage } from './components/pages/PremiumAudiobookPage';
 import { PremiumPatentPortfolioPage } from './components/pages/PremiumPatentPortfolioPage';
 import { SignupPage } from './components/pages/SignupPage';
@@ -19,6 +20,10 @@ import { RepresentativeSection } from './components/sections/RepresentativeSecti
 import { FloatingChatWidget } from './components/widgets/FloatingChatWidget';
 
 function App() {
+  if (window.location.pathname === '/premium/platform-demo') {
+    return <PlatformDemoPreviewPage />;
+  }
+
   if (window.location.pathname === '/premium/ip-portfolio') {
     return <PremiumPatentPortfolioPage />;
   }
