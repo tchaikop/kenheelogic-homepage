@@ -15,13 +15,8 @@ export function PremiumPreviewFrame({
 
   return (
     <div className={`premium-preview-frame${clearPreview ? ' clear-preview' : ''}`}>
-      <div className="premium-preview-banner" role="note">
-        <div>
-          <p className="eyebrow">{copy.eyebrow}</p>
-          <h2>{copy.title}</h2>
-          <p>{copy.description}</p>
-          <span>{copy.status}</span>
-        </div>
+      <div className="premium-preview-floating-notice" role="note" aria-label={copy.status}>
+        <h2>프리미엄 회원 전용 공간</h2>
         <a href="/" className="premium-preview-home-link">
           홈으로 돌아가기
         </a>
