@@ -1,0 +1,96 @@
+.alley-master-logic::after,
+.alley-platform-cta::after {
+  content: none;
+}
+
+.alley-master-logic::before {
+  position: absolute;
+  right: clamp(24px, 5vw, 72px);
+  bottom: clamp(20px, 4vw, 52px);
+  width: clamp(140px, 18vw, 260px);
+  height: clamp(140px, 18vw, 260px);
+  border: 1px solid rgba(255, 142, 60, 0.13);
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+  background:
+    radial-gradient(circle, rgba(255, 142, 60, 0.16) 0 2px, transparent 3px),
+    radial-gradient(circle, transparent 0 38%, rgba(66, 215, 255, 0.08) 39% 40%, transparent 41% 62%, rgba(255, 142, 60, 0.08) 63% 64%, transparent 65%),
+    linear-gradient(38deg, transparent 0 48%, rgba(255, 142, 60, 0.15) 49% 50%, transparent 51% 100%);
+  box-shadow: 0 0 34px rgba(255, 142, 60, 0.08), inset 0 0 34px rgba(66, 215, 255, 0.05);
+  opacity: 0.72;
+}
+
+.alley-platform-cta::before {
+  position: absolute;
+  right: clamp(18px, 4vw, 58px);
+  bottom: clamp(18px, 4vw, 46px);
+  width: clamp(170px, 22vw, 320px);
+  height: clamp(110px, 15vw, 210px);
+  content: '';
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 16% 28%, rgba(66, 215, 255, 0.24) 0 3px, transparent 4px),
+    radial-gradient(circle at 48% 58%, rgba(255, 142, 60, 0.24) 0 3px, transparent 4px),
+    radial-gradient(circle at 82% 32%, rgba(228, 189, 106, 0.22) 0 3px, transparent 4px),
+    linear-gradient(24deg, transparent 0 31%, rgba(66, 215, 255, 0.14) 32% 33%, transparent 34% 100%),
+    linear-gradient(157deg, transparent 0 45%, rgba(255, 142, 60, 0.13) 46% 47%, transparent 48% 100%);
+  opacity: 0.65;
+  filter: drop-shadow(0 0 24px rgba(66, 215, 255, 0.08));
+}
+
+.alley-deep-section .section-heading {
+  position: relative;
+}
+
+.alley-deep-section .section-heading::before {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(66, 215, 255, 0.28);
+  border-radius: 50%;
+  content: '';
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.65) 0 2px, transparent 3px),
+    radial-gradient(circle, transparent 0 38%, rgba(66, 215, 255, 0.22) 39% 42%, transparent 43%);
+  box-shadow: 0 0 22px rgba(66, 215, 255, 0.14);
+}
+
+#application-engine .section-heading::before,
+#negotiation-ready .section-heading::before {
+  border-color: rgba(228, 189, 106, 0.38);
+  background:
+    radial-gradient(circle, rgba(255, 240, 189, 0.72) 0 2px, transparent 3px),
+    radial-gradient(circle, transparent 0 38%, rgba(228, 189, 106, 0.26) 39% 42%, transparent 43%);
+  box-shadow: 0 0 22px rgba(228, 189, 106, 0.13);
+}
+
+#valuation-enterprise .section-heading::before,
+#licensing-content .section-heading::before {
+  border-color: rgba(255, 142, 60, 0.42);
+  background:
+    radial-gradient(circle, rgba(255, 216, 166, 0.72) 0 2px, transparent 3px),
+    radial-gradient(circle, transparent 0 38%, rgba(255, 142, 60, 0.28) 39% 42%, transparent 43%);
+  box-shadow: 0 0 22px rgba(255, 142, 60, 0.14);
+}
+
+.alley-master-logic,
+.alley-platform-cta {
+  isolation: isolate;
+}
+
+.alley-master-logic > *,
+.alley-platform-cta > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 720px) {
+  .alley-master-logic::before,
+  .alley-platform-cta::before {
+    display: none;
+  }
+}
