@@ -5,27 +5,27 @@ import { PremiumPreviewFrame } from '../premium/PremiumPreviewFrame';
 
 const ipClusters = [
   {
-    label: 'IP Automation',
+    label: 'Archive A',
     title: '특허 자동화·권리화 엔진',
     categories: ['특허 자동화'],
   },
   {
-    label: 'Physical AI',
+    label: 'Archive B',
     title: '피지컬 AI·에너지·안전 제어',
     categories: ['피지컬 AI'],
   },
   {
-    label: 'Edge Security',
+    label: 'Archive C',
     title: 'AI 보안·엣지 영상 분석',
     categories: ['AI 보안', '엣지 영상 분석'],
   },
   {
-    label: 'Sensing & Health',
+    label: 'Archive D',
     title: '소재 판별·헬스케어 센싱',
     categories: ['분석 장치', '헬스케어 분석'],
   },
   {
-    label: 'Finance & Daily AX',
+    label: 'Archive E',
     title: '디지털 금융·생활 자동화',
     categories: ['디지털 금융', '생활 자동화'],
   },
@@ -33,38 +33,38 @@ const ipClusters = [
 
 const futurePatentFields = [
   {
-    group: '정책 데이터 연동형 IP 자동화',
-    signal: 'AX 정책·예산·해외특허망·국내 권리화 공백',
-    candidates: ['기술골목 탐색', '공백 스코어링', '명세서 구조화'],
+    group: 'AI 컴퓨팅 인프라·AI 반도체',
+    signal: '국가 AI 경쟁력, 고성능 컴퓨팅, AI 반도체, 데이터센터 투자 흐름',
+    candidates: ['추론 최적화', '전력 효율', '온디바이스 연산'],
   },
   {
-    group: '피지컬 AI 안전·에너지 제어',
-    signal: '로봇·드론·자율장치의 안전성·에너지·책임 기록 수요',
-    candidates: ['위험도 제어', '정밀도 최적화', '책임 증명'],
+    group: '제조 AX·스마트팩토리',
+    signal: '제조업 생산성, 품질검사, 설비 예지보전, 공정 자동화 수요',
+    candidates: ['불량 예측', '공정 최적화', '설비 진단'],
   },
   {
-    group: '온디바이스 AI·반도체 보안',
-    signal: 'AI 반도체·엣지 AI 모듈·온디바이스 추론 보안 확대',
-    candidates: ['자가 진단', '버스 보안', '무결성 검증'],
+    group: '공공 AX·안전·행정 자동화',
+    signal: '공공서비스 AI 전환, 재난안전, 민원·행정 자동화, 도시 인프라 관리',
+    candidates: ['위험 예측', '행정 자동화', '시설 관리'],
   },
   {
-    group: '공공안전·생활센싱 AX',
-    signal: '재난안전·보건·생활환경·공공시설 관리의 AI 전환',
-    candidates: ['공공위험 예측', '생활질환 신호', '이상징후 경고'],
+    group: '의료·바이오 AI',
+    signal: '디지털 헬스케어, 진단 보조, 개인 맞춤형 예측, 병원 업무 자동화',
+    candidates: ['조기진단', '진료 보조', '건강 예측'],
   },
   {
-    group: '소재·진품 판별·산업검사',
-    signal: '소재 신뢰성·진품 판별·스마트검사·산업현장 자동화',
-    candidates: ['진품 판별', '순도 진단', '불량 탐지'],
+    group: '에너지·전력망·배터리 AX',
+    signal: '전력 수요 예측, 에너지 효율, 배터리 관리, 분산전원 운영',
+    candidates: ['수요 예측', '배터리 진단', '에너지 최적화'],
   },
   {
-    group: '디지털 금융·대안평가',
-    signal: '비정형 자산·담보 유동성·자동화된 리스크 판단 확대',
-    candidates: ['대안 평가', '담보유동성', '리스크 조정'],
+    group: '모빌리티·로봇·물류 AX',
+    signal: '자율이동, 로봇 운영, 물류 자동화, 현장 장비 지능화',
+    candidates: ['경로 최적화', '로봇 운영', '물류 예측'],
   },
 ];
 
-const radarSignals = ['AX 정책 신호', '해외특허 밀도', '국내 권리화 공백', '4년 내 진입 가능성', '기업 수요 가능성'];
+const radarSignals = ['정부 정책', '예산 집중', '기업 투자', '해외 특허 지형', '국내 권리화 공백'];
 
 export function PremiumPatentPortfolioPage() {
   return (
@@ -82,8 +82,8 @@ export function PremiumPatentPortfolioPage() {
           </p>
           <div className='ip-terrain-metrics' aria-label='프리미엄 IP 지형 요약'>
             <span>계속 확장되는 출원자산</span>
-            <span>AX 정책 흐름 기반 예상 지형</span>
-            <span>현재 자산과 미래 사냥터 분리 운영</span>
+            <span>정책·예산 기반 미래 지형</span>
+            <span>기업 추진 방향 기반 사냥터</span>
             <span>프리미엄 회원 전용 세부 열람</span>
           </div>
         </section>
@@ -93,16 +93,16 @@ export function PremiumPatentPortfolioPage() {
             <div className='ip-terrain-command' id='premium-ip-terrain-title'>
               <div>
                 <p className='eyebrow'>Strategic Archive</p>
-                <h2>현재 자산은 발자취로, 미래 후보는 별도 사냥터로 본다</h2>
+                <h2>현재 자산은 발자취로, 미래 후보는 정책·시장 신호로 본다</h2>
                 <p>
-                  현재 보유 IP는 캔히로직이 축적한 출원 발자취입니다. 향후 골목특허 후보는 과거 출원과 억지로 연결하지 않고, AX 정책 흐름·해외 특허 지형·국내 권리화 공백을 기준으로 별도 시뮬레이션합니다.
+                  현재 보유 IP는 캔히로직이 축적한 출원 발자취입니다. 향후 골목특허 후보는 현재 보유 IP에서 억지로 확장하지 않고, 정부 정책·예산 흐름·기업 사업 추진 방향·해외 특허 지형·국내 권리화 공백을 기준으로 별도 시뮬레이션합니다.
                 </p>
               </div>
               <div className='ip-terrain-radar' aria-label='미래 골목특허 탐색 레이더'>
-                <span>AX 정책</span>
-                <span>해외 특허</span>
-                <span>국내 공백</span>
-                <span>미래 후보</span>
+                <span>정책</span>
+                <span>예산</span>
+                <span>기업</span>
+                <span>공백</span>
               </div>
             </div>
 
@@ -110,7 +110,7 @@ export function PremiumPatentPortfolioPage() {
               <div className='section-heading compact-heading'>
                 <p className='eyebrow'>Current IP Archive</p>
                 <h2>현재 보유 IP 아카이브</h2>
-                <p>현재 출원자산은 기술 분야별 클러스터로 정리되며, 신규 출원이 추가될 때마다 같은 아카이브 안에 계속 누적됩니다.</p>
+                <p>현재 출원자산은 캔히로직의 IP 발자취입니다. 신규 출원이 추가될 때마다 이 아카이브 안에 계속 누적됩니다.</p>
               </div>
               <div className='ip-cluster-map' aria-label='현재 보유 IP 클러스터 맵'>
                 <div className='ip-cluster-center'>CURRENT IP</div>
@@ -134,13 +134,13 @@ export function PremiumPatentPortfolioPage() {
             <section className='ip-terrain-section'>
               <div className='section-heading compact-heading'>
                 <p className='eyebrow'>Future Alley Patent Radar</p>
-                <h2>향후 골목특허 예상 지형</h2>
+                <h2>정책·자금·기업 추진 방향 기반 미래 특허 지형</h2>
                 <p>
-                  이 지형은 확정 출원명이 아니라, 정부 AX 추진 방향, 산업별 AI 전환 압력, 해외 선도 특허 흐름, 국내 권리화 공백을 함께 고려해 우선 탐색할 수 있는 기술골목입니다.
+                  아래 지형은 현재 보유 특허와의 연결성이 아니라, 향후 정부 정책과 예산이 몰리는 방향, 기업의 AX 사업 추진 방향, 해외 특허 밀도, 국내 권리화 공백을 기준으로 AI가 우선 탐색할 사냥터입니다.
                 </p>
               </div>
-              <div className='future-terrain-orbit' aria-label='향후 골목특허 예상 지형 레이더'>
-                <div className='future-terrain-core'>AI SIMULATION</div>
+              <div className='future-terrain-orbit' aria-label='정책·자금·기업 추진 방향 기반 미래 특허 지형 레이더'>
+                <div className='future-terrain-core'>POLICY<br />MONEY<br />MARKET</div>
                 {futurePatentFields.map((field, index) => (
                   <article className='future-orbit-node' key={field.group}>
                     <strong>{String(index + 1).padStart(2, '0')}</strong>
@@ -156,17 +156,18 @@ export function PremiumPatentPortfolioPage() {
               </div>
             </section>
 
-            <section className='ip-terrain-section'>
+            <section className='ip-terrain-section ip-strategy-link-section'>
               <div className='section-heading compact-heading'>
-                <p className='eyebrow'>Simulation Criteria</p>
-                <h2>미래 후보 산정 기준</h2>
-                <p>향후 골목특허 후보는 현재 보유 IP와의 연결성이 아니라, 정책 신호와 권리화 공백을 기준으로 별도 산정됩니다.</p>
+                <p className='eyebrow'>Strategy Basis</p>
+                <h2>미래 후보 산정 기준은 7단계 전략에서 확인합니다</h2>
+                <p>이 페이지는 자산과 미래 사냥터를 보여주는 프리미엄 아카이브입니다. 후보 산정 방식과 수익화 로직은 공개 전략 페이지에서 확인할 수 있습니다.</p>
               </div>
               <div className='simulation-signal-grid'>
                 {radarSignals.map((signal) => (
                   <span key={signal}>{signal}</span>
                 ))}
               </div>
+              <a className='ip-terrain-strategy-link' href='/premium/alley-patent-strategy'>7단계 골목특허 수익화 방안 보기 →</a>
             </section>
           </PremiumPreviewFrame>
         </section>
