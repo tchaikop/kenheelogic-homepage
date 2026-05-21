@@ -2,13 +2,6 @@ import { PremiumPreviewFrame } from '../premium/PremiumPreviewFrame';
 import { Footer } from '../layout/Footer';
 import { Header } from '../layout/Header';
 
-const demoSteps = [
-  '아이디어 입력',
-  '기술문제 분해',
-  '청구항 방향 생성',
-  '명세서 초안 정리',
-];
-
 export function PlatformDemoPreviewPage() {
   return (
     <div className="page-shell premium-ip-page platform-demo-preview-page" id="top">
@@ -21,44 +14,29 @@ export function PlatformDemoPreviewPage() {
           <p className="eyebrow">Patent Automation Platform</p>
           <h1>특허 자동화 플랫폼 시연페이지</h1>
           <p className="premium-ip-lead">
-            자연어 아이디어를 특허 가능한 권리 구조, 청구항 방향, 명세서 초안, 사업화 자료로 정리하는 프리미엄 플랫폼의 시연 공간입니다.
+            캔히로직이 실제로 구축한 특허 자동화 플랫폼 화면을 프리미엄 전용 시연 형태로 보여주는 공간입니다. 화면은 확인할 수 있지만 입력·버튼 실행·결과 생성은 비활성화되어 있습니다.
           </p>
         </section>
 
         <section className="section" aria-labelledby="platform-preview-title">
-          <PremiumPreviewFrame previewKey="platformDemo">
-            <div className="platform-console-preview" id="platform-preview-title">
-              <div className="platform-console-sidebar">
-                {demoSteps.map((step, index) => (
-                  <div className="platform-console-step" key={step}>
-                    <span>{String(index + 1).padStart(2, '0')}</span>
-                    <strong>{step}</strong>
-                  </div>
-                ))}
+          <PremiumPreviewFrame previewKey="platformDemo" clearPreview>
+            <div className="platform-live-preview" id="platform-preview-title">
+              <div className="platform-live-address-mask">
+                <span>Premium Protected Preview</span>
+                <strong>플랫폼 원본 주소는 프리미엄 회원 전용으로 보호됩니다</strong>
               </div>
-              <div className="platform-console-main">
-                <div className="platform-console-input">
-                  <span>기술 아이디어 입력</span>
-                  <p>예: 생활형 장치, 피지컬 AI, 보안 게이트웨이, 센서 기반 분석 장치...</p>
-                </div>
-                <div className="platform-console-output-grid">
-                  <article>
-                    <strong>기술문제</strong>
-                    <p>기존 방식의 한계와 해결해야 할 공백을 자동 분해합니다.</p>
-                  </article>
-                  <article>
-                    <strong>해결수단</strong>
-                    <p>구성요소, 제어 흐름, 데이터 처리 구조를 정리합니다.</p>
-                  </article>
-                  <article>
-                    <strong>청구항 방향</strong>
-                    <p>독립항과 종속항의 권리 범위를 설계합니다.</p>
-                  </article>
-                  <article>
-                    <strong>명세서 초안</strong>
-                    <p>발명의 효과, 실시예, 도면 설명 흐름을 생성합니다.</p>
-                  </article>
-                </div>
+              <iframe
+                src="https://tchaikop-aipatent.netlify.app/"
+                title="캔히로직 특허 자동화 플랫폼 시연 화면"
+                loading="lazy"
+              />
+              <div className="platform-interaction-shield" aria-hidden="true" />
+              <div className="platform-center-lock" role="note">
+                <p className="eyebrow">Premium Demo</p>
+                <h2>프리미엄 회원 전용 시연 화면</h2>
+                <p>
+                  실제 플랫폼 화면은 공개하되, 입력·버튼 클릭·결과 생성은 비활성화되어 있습니다.
+                </p>
               </div>
             </div>
           </PremiumPreviewFrame>
