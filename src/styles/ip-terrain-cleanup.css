@@ -1,0 +1,48 @@
+.ip-terrain-command > div:first-child > p:not(.eyebrow),
+.ip-terrain-command + .ip-terrain-section + .ip-terrain-section .section-heading.compact-heading > p:not(.eyebrow) {
+  display: none;
+}
+
+.ip-strategy-link-section {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(228, 189, 106, 0.32);
+  background:
+    radial-gradient(circle at 15% 0%, rgba(228, 189, 106, 0.13), transparent 20rem),
+    radial-gradient(circle at 100% 100%, rgba(66, 215, 255, 0.1), transparent 24rem),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02)),
+    rgba(4, 10, 20, 0.86);
+}
+
+.ip-strategy-link-section::after {
+  position: absolute;
+  right: 24px;
+  bottom: 18px;
+  width: 220px;
+  height: 220px;
+  border: 1px solid rgba(228, 189, 106, 0.13);
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(228, 189, 106, 0.1), transparent 60%);
+}
+
+.ip-strategy-link-section .section-heading,
+.ip-strategy-link-section .simulation-signal-grid,
+.ip-strategy-link-section .ip-terrain-strategy-link {
+  position: relative;
+  z-index: 1;
+}
+
+.ip-terrain-strategy-link {
+  display: inline-flex;
+  width: fit-content;
+  margin-top: 24px;
+  border: 1px solid rgba(66, 215, 255, 0.34);
+  border-radius: 999px;
+  padding: 13px 17px;
+  background: rgba(66, 215, 255, 0.08);
+  color: #c9f6ff;
+  font-weight: 950;
+  box-shadow: 0 0 24px rgba(66, 215, 255, 0.1);
+}
