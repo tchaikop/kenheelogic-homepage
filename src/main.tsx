@@ -7,6 +7,7 @@ import './styles/hero-minimal.css';
 import './styles/engine-panorama.css';
 import './styles/book-archive.css';
 import './styles/premium-ip.css';
+import './styles/alley-core-engine.css';
 import './styles/premium-preview.css';
 import './styles/platform-preview.css';
 import './styles/audiobook.css';
