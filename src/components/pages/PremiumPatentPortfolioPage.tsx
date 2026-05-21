@@ -3,6 +3,20 @@ import { Header } from '../layout/Header';
 import { Footer } from '../layout/Footer';
 import { PremiumPreviewFrame } from '../premium/PremiumPreviewFrame';
 
+const patentDisplayTitles: Record<string, string> = {
+  'patent-001': '피지컬 AI 사고회피·책임증명',
+  'patent-002': '지능형 특허 명세서 자동 생성',
+  'patent-003': 'AI 반도체 보안 게이트웨이',
+  'patent-004': '피지컬 AI 에너지 최적화',
+  'patent-005': '휴대용 금속 순도 판별 장치',
+  'patent-006': 'AI 구취 분석 장치·시스템',
+  'patent-007': '자동 오일 도포 장치',
+  'patent-008': '익명 수배자 식별 시스템',
+  'patent-009': '신용평가 배제형 주식담보대출',
+};
+
+const getApplicationNumber = (applicationInfo: string) => applicationInfo.split('·')[0]?.trim() ?? applicationInfo;
+
 const ipClusters = [
   {
     label: 'Archive A',
@@ -113,16 +127,26 @@ export function PremiumPatentPortfolioPage() {
                 <p>현재 출원자산은 캔히로직의 IP 발자취입니다. 신규 출원이 추가될 때마다 이 아카이브 안에 계속 누적됩니다.</p>
               </div>
               <div className='ip-cluster-map' aria-label='현재 보유 IP 클러스터 맵'>
-                <div className='ip-cluster-center'>CURRENT IP</div>
+                <div className='ip-cluster-center'>
+                  <span>CURRENT IP</span>
+                  <strong>{String(patents.length).padStart(2, '0')}</strong>
+                  <em>누적 출원자산</em>
+                </div>
                 {ipClusters.map((cluster) => {
                   const clusterPatents = patents.filter((patent) => cluster.categories.includes(patent.category));
                   return (
                     <article className='ip-cluster-node' key={cluster.title}>
-                      <span>{cluster.label}</span>
+                      <div className='ip-cluster-node-topline'>
+                        <span>{cluster.label}</span>
+                        <strong>{clusterPatents.length}</strong>
+                      </div>
                       <h3>{cluster.title}</h3>
                       <div className='ip-mini-asset-stack'>
                         {clusterPatents.map((patent) => (
-                          <em key={patent.id}>{patent.category}</em>
+                          <em key={patent.id}>
+                            <b>{patentDisplayTitles[patent.id] ?? patent.title}</b>
+                            <small>{getApplicationNumber(patent.applicationInfo)}</small>
+                          </em>
                         ))}
                       </div>
                     </article>
