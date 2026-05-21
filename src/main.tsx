@@ -9,6 +9,7 @@ import './styles/book-archive.css';
 import './styles/premium-ip.css';
 import './styles/alley-core-engine.css';
 import './styles/alley-visual-overrides.css';
+import './styles/ip-terrain.css';
 import './styles/premium-preview.css';
 import './styles/platform-preview.css';
 import './styles/audiobook.css';
