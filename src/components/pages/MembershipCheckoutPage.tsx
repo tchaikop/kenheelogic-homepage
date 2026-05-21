@@ -1,4 +1,5 @@
 import { membershipPlans } from '../../data/membership';
+import { setMemberSession } from '../../lib/memberSession';
 import { Footer } from '../layout/Footer';
 import { Header } from '../layout/Header';
 
@@ -40,8 +41,8 @@ export function MembershipCheckoutPage() {
                     <li key={feature}>{feature}</li>
                   ))}
                 </ul>
-                <button className="membership-disabled-button" type="button" disabled>
-                  결제 준비 중
+                <button className="membership-disabled-button demo-active" type="button" onClick={() => setMemberSession('premium')}>
+                  임시 유료회원으로 전환
                 </button>
               </article>
             ))}

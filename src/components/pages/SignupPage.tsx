@@ -1,4 +1,5 @@
 import { authCopy } from '../../data/auth';
+import { setMemberSession } from '../../lib/memberSession';
 import { Footer } from '../layout/Footer';
 import { Header } from '../layout/Header';
 
@@ -22,6 +23,9 @@ export function SignupPage() {
               </button>
               <button className="auth-action-button" type="button" disabled>
                 {authCopy.signup.emailLabel}
+              </button>
+              <button className="auth-action-button demo-active" type="button" onClick={() => setMemberSession('free')}>
+                임시 무료회원으로 가입하기
               </button>
               <a className="auth-action-link secondary" href="/login">
                 {authCopy.signup.loginLabel} →
