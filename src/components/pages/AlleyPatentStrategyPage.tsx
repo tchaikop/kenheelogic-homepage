@@ -64,11 +64,50 @@ const contentCards = [
 ];
 
 const executionHubCards = [
-  ['Platform', '특허 자동화 플랫폼', '7단계 수익화 엔진에서 도출한 기술골목을 명세서 초안과 출원 자료로 바꾸는 실행 도구입니다.', '/premium/platform-demo', '플랫폼 시연 보기'],
-  ['Membership', '프리미엄 멤버십', '보유 출원 내역, 골목특허 전략, 프리미엄 오디오북, 기술 해설을 단계적으로 열람하는 유료 멤버십입니다.', '/membership/checkout', '멤버십 안내 보기'],
-  ['Archive', '출간 아카이브', '특허 기술과 연계될 수 있는 전자책 콘텐츠를 확인하고, 각 도서의 외부 유통 페이지로 이동합니다.', '/#books', '출간 도서 보기'],
-  ['Collaboration', '협업 구조', '전자책 출간, 오디오 콘텐츠, 홈페이지 구축, 특허 기반 사업화 협업 가능성을 확인합니다.', '/#collaboration', '협업 보기'],
-  ['Contact', '회사 문의', '외부 협업 문의는 이메일로도 가능하며, 홈페이지 안의 문의·게시판 구조는 회원 기반으로 확장됩니다.', '/#contact', '연락처 보기'],
+  {
+    label: 'Platform',
+    title: '특허 자동화 플랫폼',
+    description: '7단계 수익화 엔진에서 도출한 기술골목을 명세서 초안과 출원 자료로 바꾸는 실행 도구입니다.',
+    href: '/premium/platform-demo',
+    cta: '플랫폼 시연 보기',
+  },
+  {
+    label: 'Premium Asset',
+    title: '보유 출원 내역',
+    description: '현재 정리된 특허출원 자산과 기술 요약을 확인하는 프리미엄 포트폴리오 공간입니다.',
+    href: '/premium/ip-portfolio',
+    cta: '출원 내역 보기',
+  },
+  {
+    label: 'Public Book',
+    title: '가짜금 감별 특허연계 도서',
+    description: '가짜금 감별 장치 출원 기술을 전자책 콘텐츠로 확장한 공개 대표 도서입니다.',
+    href: 'https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000012697367',
+    cta: '교보문고 도서 보기',
+    external: true,
+  },
+  {
+    label: 'Public Video',
+    title: '가짜금 감별 홍보영상',
+    description: '출원 기술의 핵심 개념과 활용 가능성을 짧은 영상으로 소개하는 공개 홍보영상입니다.',
+    href: 'https://youtube.com/shorts/Ua_xEFxQvFE?si=t9QbYuQRLtqGJsI2',
+    cta: '유튜브 영상 보기',
+    external: true,
+  },
+  {
+    label: 'Membership',
+    title: '프리미엄 멤버십',
+    description: '보유 출원 내역, 골목특허 전략, 프리미엄 오디오북, 기술 해설을 단계적으로 열람하는 유료 멤버십입니다.',
+    href: '/membership/checkout',
+    cta: '멤버십 안내 보기',
+  },
+  {
+    label: 'Contact',
+    title: '회사 문의',
+    description: '외부 협업 문의는 이메일로도 가능하며, 홈페이지 안의 문의·게시판 구조는 회원 기반으로 확장됩니다.',
+    href: '/#contact',
+    cta: '연락처 보기',
+  },
 ];
 
 export function AlleyPatentStrategyPage() {
@@ -277,16 +316,22 @@ export function AlleyPatentStrategyPage() {
               <p className='eyebrow'>Execution Hub</p>
               <h2>7단계 수익화 엔진은 실행 허브로 연결됩니다</h2>
               <p>
-                이 페이지는 골목특허를 찾는 전략 지도입니다. 실제 실행은 플랫폼, 멤버십, 출간 아카이브, 협업 상담, 회사 문의 동선으로 이어집니다.
+                이 페이지는 골목특허를 찾는 전략 지도입니다. 실제 실행은 플랫폼, 출원 포트폴리오, 특허연계 도서, 홍보영상, 멤버십, 회사 문의 동선으로 이어집니다.
               </p>
             </div>
             <div className='alley-execution-hub'>
-              {executionHubCards.map(([label, title, description, href, cta]) => (
-                <a className='alley-execution-card' href={href} key={title}>
-                  <span>{label}</span>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                  <strong>{cta} →</strong>
+              {executionHubCards.map((card) => (
+                <a
+                  className='alley-execution-card'
+                  href={card.href}
+                  key={card.title}
+                  rel={card.external ? 'noreferrer' : undefined}
+                  target={card.external ? '_blank' : undefined}
+                >
+                  <span>{card.label}</span>
+                  <h3>{card.title}</h3>
+                  <p>{card.description}</p>
+                  <strong>{card.cta} →</strong>
                 </a>
               ))}
             </div>
