@@ -1,0 +1,246 @@
+.ip-terrain-hero {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(228, 189, 106, 0.28);
+  border-radius: 42px;
+  margin-top: 34px;
+  background:
+    radial-gradient(circle at 14% 20%, rgba(228, 189, 106, 0.18), transparent 22rem),
+    radial-gradient(circle at 76% 10%, rgba(66, 215, 255, 0.17), transparent 24rem),
+    linear-gradient(135deg, rgba(4, 8, 18, 0.98), rgba(13, 18, 30, 0.95));
+  box-shadow: 0 42px 120px rgba(0, 0, 0, 0.46), 0 0 54px rgba(228, 189, 106, 0.1);
+}
+
+.ip-terrain-hero::before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 78% 42%, transparent 0 5rem, rgba(228, 189, 106, 0.09) 5.08rem 5.18rem, transparent 5.28rem 9rem, rgba(66, 215, 255, 0.08) 9.1rem 9.22rem, transparent 9.32rem 14rem),
+    linear-gradient(90deg, rgba(66, 215, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(66, 215, 255, 0.05) 1px, transparent 1px);
+  background-size: auto, 52px 52px, 52px 52px;
+  opacity: 0.62;
+}
+
+.ip-terrain-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.ip-terrain-hero h1 {
+  max-width: 1100px;
+  color: #fff9ef;
+  font-size: clamp(2.7rem, 5vw, 6.1rem);
+  line-height: 0.98;
+  letter-spacing: -0.085em;
+}
+
+.ip-terrain-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.ip-terrain-metrics span {
+  border: 1px solid rgba(228, 189, 106, 0.24);
+  border-radius: 22px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.055);
+  color: #fff0bd;
+  font-weight: 950;
+  line-height: 1.45;
+}
+
+.ip-terrain-command,
+.ip-terrain-section {
+  border: 1px solid rgba(66, 215, 255, 0.16);
+  border-radius: 30px;
+  padding: clamp(24px, 3vw, 34px);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(228, 189, 106, 0.1), transparent 22rem),
+    radial-gradient(circle at 100% 0%, rgba(66, 215, 255, 0.09), transparent 18rem),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.018)),
+    rgba(7, 13, 24, 0.78);
+  box-shadow: 0 20px 64px rgba(0, 0, 0, 0.32);
+}
+
+.ip-terrain-command {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(320px, 1.14fr);
+  gap: 26px;
+  align-items: center;
+  border-color: rgba(228, 189, 106, 0.32);
+}
+
+.ip-terrain-command h2,
+.ip-terrain-section h2 {
+  color: #f5fbff;
+  font-size: clamp(1.7rem, 2.6vw, 2.7rem);
+  letter-spacing: -0.06em;
+}
+
+.ip-terrain-command p,
+.ip-terrain-section p {
+  color: #c8d7e6;
+  line-height: 1.82;
+}
+
+.ip-terrain-radar {
+  position: relative;
+  display: grid;
+  min-height: 320px;
+  place-items: center;
+  border: 1px solid rgba(228, 189, 106, 0.18);
+  border-radius: 30px;
+  background:
+    radial-gradient(circle, rgba(228, 189, 106, 0.12), transparent 8rem),
+    radial-gradient(circle, transparent 0 30%, rgba(66, 215, 255, 0.08) 31% 32%, transparent 33% 52%, rgba(228, 189, 106, 0.08) 53% 54%, transparent 55%);
+}
+
+.ip-terrain-radar span {
+  position: absolute;
+  border: 1px solid rgba(66, 215, 255, 0.24);
+  border-radius: 999px;
+  padding: 9px 12px;
+  background: rgba(5, 10, 20, 0.82);
+  color: #e8f8ff;
+  font-size: 0.84rem;
+  font-weight: 950;
+}
+
+.ip-terrain-radar span:nth-child(1) { top: 38px; left: 50%; transform: translateX(-50%); }
+.ip-terrain-radar span:nth-child(2) { top: 50%; right: 32px; transform: translateY(-50%); }
+.ip-terrain-radar span:nth-child(3) { bottom: 42px; left: 50%; transform: translateX(-50%); }
+.ip-terrain-radar span:nth-child(4) { top: 50%; left: 32px; transform: translateY(-50%); }
+
+.ip-terrain-section {
+  margin-top: 28px;
+}
+
+.ip-cluster-grid,
+.future-terrain-grid {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.ip-cluster-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.future-terrain-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ip-cluster-card,
+.future-terrain-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(66, 215, 255, 0.18);
+  border-radius: 26px;
+  padding: 22px;
+  background:
+    linear-gradient(155deg, rgba(66, 215, 255, 0.055), rgba(228, 189, 106, 0.04)),
+    rgba(7, 13, 24, 0.84);
+  box-shadow: 0 18px 54px rgba(0, 0, 0, 0.28);
+}
+
+.ip-cluster-card > span,
+.future-terrain-topline span {
+  color: #fff0bd;
+  font-size: 0.8rem;
+  font-weight: 1000;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ip-cluster-card h3,
+.future-terrain-card h3,
+.future-terrain-topline strong {
+  color: #f5fbff;
+  line-height: 1.45;
+}
+
+.ip-cluster-list {
+  display: grid;
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.ip-cluster-list strong,
+.future-candidate-stack em {
+  display: block;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.045);
+  color: #dcecf8;
+  font-size: 0.82rem;
+  font-style: normal;
+  line-height: 1.55;
+}
+
+.future-terrain-topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.future-candidate-stack {
+  display: grid;
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.ip-expansion-map {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.ip-expansion-map span {
+  display: grid;
+  min-height: 110px;
+  place-items: center;
+  border: 1px solid rgba(228, 189, 106, 0.25);
+  border-radius: 22px;
+  padding: 14px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(228, 189, 106, 0.12), transparent 7rem),
+    rgba(255, 255, 255, 0.04);
+  color: #fff0bd;
+  font-weight: 950;
+  text-align: center;
+}
+
+@media (max-width: 1180px) {
+  .ip-cluster-grid,
+  .future-terrain-grid,
+  .ip-expansion-map {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ip-terrain-command,
+  .ip-terrain-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .ip-cluster-grid,
+  .future-terrain-grid,
+  .ip-expansion-map,
+  .ip-terrain-command,
+  .ip-terrain-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .ip-terrain-radar {
+    min-height: 250px;
+  }
+}
