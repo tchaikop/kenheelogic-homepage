@@ -1,6 +1,6 @@
 .premium-preview-frame {
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   border: 1px solid rgba(228, 189, 106, 0.24);
   border-radius: 34px;
   padding: clamp(20px, 3vw, 34px);
@@ -19,75 +19,55 @@
   pointer-events: none;
   content: '';
   background:
-    linear-gradient(115deg, rgba(5, 10, 20, 0.1), rgba(5, 10, 20, 0.64) 48%, rgba(5, 10, 20, 0.12)),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 72px);
+    linear-gradient(115deg, rgba(5, 10, 20, 0.04), rgba(5, 10, 20, 0.34) 48%, rgba(5, 10, 20, 0.08)),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 72px);
 }
 
-.premium-preview-banner {
-  position: relative;
-  z-index: 4;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 24px;
-  align-items: center;
-  margin-bottom: 26px;
-  border: 1px solid rgba(228, 189, 106, 0.38);
-  border-radius: 28px;
-  padding: clamp(20px, 3vw, 28px);
-  background:
-    linear-gradient(135deg, rgba(228, 189, 106, 0.16), rgba(66, 215, 255, 0.1)),
-    rgba(9, 16, 30, 0.92);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(18px);
+.premium-preview-floating-notice {
+  position: fixed;
+  z-index: 20;
+  top: 52%;
+  right: clamp(18px, 3vw, 46px);
+  width: min(300px, calc(100vw - 36px));
+  transform: translateY(-50%);
+  border: 2px solid rgba(255, 142, 60, 0.72);
+  border-radius: 24px;
+  padding: 22px;
+  background: linear-gradient(145deg, rgba(40, 16, 8, 0.94), rgba(88, 37, 12, 0.9));
+  box-shadow: 0 34px 95px rgba(0, 0, 0, 0.52), 0 0 38px rgba(255, 142, 60, 0.24);
+  text-align: center;
+  backdrop-filter: blur(12px);
 }
 
-.premium-preview-banner h2 {
-  margin: 6px 0 10px;
-  color: #f5fbff;
-  font-size: clamp(1.7rem, 3vw, 3rem);
-  letter-spacing: -0.06em;
-}
-
-.premium-preview-banner p:not(.eyebrow) {
-  max-width: 760px;
+.premium-preview-floating-notice h2 {
   margin: 0;
-  color: #d3e3ef;
-  line-height: 1.76;
-}
-
-.premium-preview-banner span {
-  display: inline-flex;
-  width: fit-content;
-  margin-top: 16px;
-  border: 1px solid rgba(66, 215, 255, 0.24);
-  border-radius: 999px;
-  padding: 9px 13px;
-  background: rgba(66, 215, 255, 0.08);
-  color: #c9f6ff;
-  font-size: 0.86rem;
-  font-weight: 950;
+  color: #fff7e8;
+  font-size: clamp(1.28rem, 1.8vw, 1.72rem);
+  line-height: 1.16;
+  letter-spacing: -0.055em;
 }
 
 .premium-preview-home-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 170px;
-  border: 1px solid rgba(228, 189, 106, 0.52);
+  margin-top: 18px;
+  border: 1px solid rgba(255, 239, 210, 0.72);
   border-radius: 999px;
-  padding: 14px 18px;
-  background: linear-gradient(135deg, rgba(228, 189, 106, 0.28), rgba(66, 215, 255, 0.16));
-  color: #fff0bd;
+  padding: 11px 16px;
+  background: rgba(255, 239, 210, 0.14);
+  color: #fff7e8;
+  font-size: 0.92rem;
   font-weight: 950;
-  box-shadow: 0 0 28px rgba(228, 189, 106, 0.14);
+  box-shadow: 0 0 28px rgba(255, 142, 60, 0.18);
 }
 
 .premium-preview-content {
   position: relative;
   z-index: 1;
   user-select: none;
-  filter: blur(4px) saturate(0.78) brightness(0.76);
-  opacity: 0.56;
+  filter: blur(2.8px) saturate(0.88) brightness(0.86);
+  opacity: 0.74;
   pointer-events: none;
 }
 
@@ -96,8 +76,8 @@
   inset: -8px;
   content: '';
   background:
-    radial-gradient(circle at 50% 30%, transparent, rgba(5, 10, 20, 0.55) 72%),
-    linear-gradient(180deg, transparent, rgba(5, 10, 20, 0.44));
+    radial-gradient(circle at 52% 28%, transparent, rgba(5, 10, 20, 0.38) 76%),
+    linear-gradient(180deg, transparent, rgba(5, 10, 20, 0.28));
 }
 
 .platform-console-preview {
@@ -182,13 +162,16 @@
 }
 
 @media (max-width: 960px) {
-  .premium-preview-banner,
   .platform-console-preview,
   .platform-console-output-grid {
     grid-template-columns: 1fr;
   }
 
-  .premium-preview-home-link {
-    width: fit-content;
+  .premium-preview-floating-notice {
+    top: auto;
+    right: 50%;
+    bottom: 18px;
+    width: min(320px, calc(100vw - 28px));
+    transform: translateX(50%);
   }
 }
