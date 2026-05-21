@@ -1,3 +1,4 @@
+import { AccessGate } from './components/auth/AccessGate';
 import { PageShell } from './components/layout/PageShell';
 import { AlleyPatentStrategyPage } from './components/pages/AlleyPatentStrategyPage';
 import { BoardPage } from './components/pages/BoardPage';
@@ -20,15 +21,33 @@ import { FloatingChatWidget } from './components/widgets/FloatingChatWidget';
 
 function App() {
   if (window.location.pathname === '/premium/ip-portfolio') {
-    return <PremiumPatentPortfolioPage />;
+    return (
+      <PageShell>
+        <AccessGate area="premiumIpPortfolio">
+          <PremiumPatentPortfolioPage />
+        </AccessGate>
+      </PageShell>
+    );
   }
 
   if (window.location.pathname === '/premium/alley-patent-strategy') {
-    return <AlleyPatentStrategyPage />;
+    return (
+      <PageShell>
+        <AccessGate area="alleyPatentStrategy">
+          <AlleyPatentStrategyPage />
+        </AccessGate>
+      </PageShell>
+    );
   }
 
   if (window.location.pathname === '/premium/audiobook') {
-    return <PremiumAudiobookPage />;
+    return (
+      <PageShell>
+        <AccessGate area="premiumAudiobook">
+          <PremiumAudiobookPage />
+        </AccessGate>
+      </PageShell>
+    );
   }
 
   if (window.location.pathname === '/membership/checkout') {
@@ -36,7 +55,13 @@ function App() {
   }
 
   if (window.location.pathname === '/board') {
-    return <BoardPage />;
+    return (
+      <PageShell>
+        <AccessGate area="board">
+          <BoardPage />
+        </AccessGate>
+      </PageShell>
+    );
   }
 
   if (window.location.pathname === '/login') {
