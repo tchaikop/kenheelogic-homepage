@@ -89,25 +89,25 @@
 }
 
 .alley-execution-cta {
-  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  grid-template-columns: minmax(280px, 0.62fr) minmax(0, 1.38fr);
   align-items: stretch;
 }
 
 .alley-execution-hub {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
 }
 
 .alley-execution-card {
   position: relative;
   display: flex;
-  min-height: 230px;
+  min-height: 168px;
   flex-direction: column;
   overflow: hidden;
   border: 1px solid rgba(66, 215, 255, 0.18);
-  border-radius: 24px;
-  padding: 18px;
+  border-radius: 22px;
+  padding: 18px 19px;
   background:
     radial-gradient(circle at 10% 0%, rgba(66, 215, 255, 0.11), transparent 9rem),
     linear-gradient(155deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.02)),
@@ -149,16 +149,16 @@
 }
 
 .alley-execution-card h3 {
-  margin: 16px 0 8px;
+  margin: 14px 0 7px;
   color: #fff9ef;
-  font-size: clamp(1rem, 1.2vw, 1.18rem);
-  line-height: 1.35;
+  font-size: clamp(1.04rem, 1.15vw, 1.22rem);
+  line-height: 1.32;
 }
 
 .alley-execution-card p {
   color: #b8c9da;
-  font-size: 0.9rem;
-  line-height: 1.68;
+  font-size: 0.88rem;
+  line-height: 1.58;
 }
 
 .alley-execution-card strong {
@@ -168,9 +168,12 @@
 }
 
 @media (max-width: 1320px) {
-  .alley-execution-cta,
-  .alley-execution-hub {
+  .alley-execution-cta {
     grid-template-columns: 1fr;
+  }
+
+  .alley-execution-hub {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
