@@ -10,7 +10,9 @@
   gap: 10px;
 }
 
-.auth-nav a {
+.auth-nav a,
+.auth-nav button,
+.auth-nav-status {
   border: 1px solid rgba(66, 215, 255, 0.18);
   border-radius: 999px;
   padding: 9px 12px;
@@ -20,7 +22,12 @@
   font-weight: 900;
 }
 
-.auth-nav .auth-nav-primary {
+.auth-nav button {
+  cursor: pointer;
+}
+
+.auth-nav .auth-nav-primary,
+.auth-nav-status {
   border-color: rgba(228, 189, 106, 0.44);
   background: rgba(228, 189, 106, 0.12);
   color: #fff0bd;
