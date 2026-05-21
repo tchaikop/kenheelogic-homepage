@@ -22,31 +22,25 @@ import { FloatingChatWidget } from './components/widgets/FloatingChatWidget';
 function App() {
   if (window.location.pathname === '/premium/ip-portfolio') {
     return (
-      <PageShell>
-        <AccessGate area="premiumIpPortfolio">
-          <PremiumPatentPortfolioPage />
-        </AccessGate>
-      </PageShell>
+      <AccessGate area="premiumIpPortfolio">
+        <PremiumPatentPortfolioPage />
+      </AccessGate>
     );
   }
 
   if (window.location.pathname === '/premium/alley-patent-strategy') {
     return (
-      <PageShell>
-        <AccessGate area="alleyPatentStrategy">
-          <AlleyPatentStrategyPage />
-        </AccessGate>
-      </PageShell>
+      <AccessGate area="alleyPatentStrategy">
+        <AlleyPatentStrategyPage />
+      </AccessGate>
     );
   }
 
   if (window.location.pathname === '/premium/audiobook') {
     return (
-      <PageShell>
-        <AccessGate area="premiumAudiobook">
-          <PremiumAudiobookPage />
-        </AccessGate>
-      </PageShell>
+      <AccessGate area="premiumAudiobook">
+        <PremiumAudiobookPage />
+      </AccessGate>
     );
   }
 
@@ -56,11 +50,9 @@ function App() {
 
   if (window.location.pathname === '/board') {
     return (
-      <PageShell>
-        <AccessGate area="board">
-          <BoardPage />
-        </AccessGate>
-      </PageShell>
+      <AccessGate area="board">
+        <BoardPage />
+      </AccessGate>
     );
   }
 
