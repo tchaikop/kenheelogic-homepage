@@ -63,6 +63,14 @@ const contentCards = [
   ['라이선싱 루트', '매각, 기술이전, 로열티, 공동사업화 중 기술과 상대 기업에 맞는 수익화 방식을 선택합니다.'],
 ];
 
+const executionHubCards = [
+  ['Platform', '특허 자동화 플랫폼', '7단계 수익화 엔진에서 도출한 기술골목을 명세서 초안과 출원 자료로 바꾸는 실행 도구입니다.', '/premium/platform-demo', '플랫폼 시연 보기'],
+  ['Membership', '프리미엄 멤버십', '보유 출원 내역, 골목특허 전략, 프리미엄 오디오북, 기술 해설을 단계적으로 열람하는 유료 멤버십입니다.', '/membership/checkout', '멤버십 안내 보기'],
+  ['Archive', '출간 아카이브', '특허 기술과 연계될 수 있는 전자책 콘텐츠를 확인하고, 각 도서의 외부 유통 페이지로 이동합니다.', '/#books', '출간 도서 보기'],
+  ['Collaboration', '협업 구조', '전자책 출간, 오디오 콘텐츠, 홈페이지 구축, 특허 기반 사업화 협업 가능성을 확인합니다.', '/#collaboration', '협업 보기'],
+  ['Contact', '회사 문의', '외부 협업 문의는 이메일로도 가능하며, 홈페이지 안의 문의·게시판 구조는 회원 기반으로 확장됩니다.', '/#contact', '연락처 보기'],
+];
+
 export function AlleyPatentStrategyPage() {
   return (
     <div className='page-shell premium-ip-page' id='top'>
@@ -264,15 +272,24 @@ export function AlleyPatentStrategyPage() {
             </section>
           </PremiumPreviewFrame>
 
-          <div className='alley-platform-cta' aria-label='특허 자동화 플랫폼 시연 연결'>
+          <div className='alley-platform-cta alley-execution-cta' aria-label='7단계 골목특허 수익화 실행 허브'>
             <div>
-              <p className='eyebrow'>Execution Platform</p>
-              <h2>7단계 수익화 엔진은 특허 자동화 플랫폼으로 연결됩니다</h2>
+              <p className='eyebrow'>Execution Hub</p>
+              <h2>7단계 수익화 엔진은 실행 허브로 연결됩니다</h2>
               <p>
-                이 페이지는 골목특허를 찾는 전략 지도이고, 특허 자동화 플랫폼은 그 결과를 명세서 초안과 출원 자료로 바꾸는 실행 도구입니다.
+                이 페이지는 골목특허를 찾는 전략 지도입니다. 실제 실행은 플랫폼, 멤버십, 출간 아카이브, 협업 상담, 회사 문의 동선으로 이어집니다.
               </p>
             </div>
-            <a href='/premium/platform-demo'>특허 자동화 플랫폼 시연 보기</a>
+            <div className='alley-execution-hub'>
+              {executionHubCards.map(([label, title, description, href, cta]) => (
+                <a className='alley-execution-card' href={href} key={title}>
+                  <span>{label}</span>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                  <strong>{cta} →</strong>
+                </a>
+              ))}
+            </div>
           </div>
         </section>
       </main>
