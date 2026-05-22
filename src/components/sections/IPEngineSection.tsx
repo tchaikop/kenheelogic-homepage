@@ -28,10 +28,8 @@ const ipEngineCards = [
     title: '특허 명세서 자동 생성 플랫폼',
     description:
       '엄격하게 선별된 IP 후보군을 기술분야 인식, 선행기술 검증, 법적 기재요건 평가, 회피 설계, 승인 절차를 거쳐 명세서 초안과 청구항 방향으로 구조화하는 플랫폼입니다.',
-    href: '/premium/platform-demo',
-    cta: '플랫폼 열기',
-    secondaryCta: '플랫폼 설계 개념',
-    conceptHref: '/premium/specification-platform-concept',
+    href: '/premium/specification-platform-concept',
+    cta: '플랫폼 설계 개념 보기',
     variant: 'platform',
     patentNumber: '10-2026-0020536',
   },
@@ -64,11 +62,6 @@ export function IPEngineSection() {
             ) : null}
 
             <div className='ip-engine-card-actions'>
-              {card.secondaryCta && card.conceptHref ? (
-                <a className='ip-engine-secondary-link' href={card.conceptHref}>
-                  {card.secondaryCta}
-                </a>
-              ) : null}
               <a className='ip-engine-card-link' href={card.href}>
                 {card.cta}
                 <span aria-hidden='true'>→</span>
