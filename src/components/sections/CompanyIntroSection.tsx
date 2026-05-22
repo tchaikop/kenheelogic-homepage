@@ -11,14 +11,15 @@ export function CompanyIntroSection() {
 
       <div className="company-card-grid" aria-label="캔히로직 주요 운영 영역">
         {companyIntro.cards.map((card) => (
-          <article className={`company-card${card.featured ? ' featured' : ''}`} key={card.title}>
+          <a className={`company-card company-card-link${card.featured ? ' featured' : ''}`} href={card.href} key={card.title}>
             <div className="company-card-topline">
               <span className="company-card-number">{card.number}</span>
               <span className="company-card-icon" aria-hidden="true">{card.icon}</span>
             </div>
             <h3>{card.title}</h3>
             <p>{card.description}</p>
-          </article>
+            <span className="company-card-arrow" aria-hidden="true">이동 →</span>
+          </a>
         ))}
       </div>
     </section>
