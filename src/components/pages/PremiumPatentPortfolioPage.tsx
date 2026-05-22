@@ -17,6 +17,15 @@ const patentDisplayTitles: Record<string, string> = {
 
 const getApplicationNumber = (applicationInfo: string) => applicationInfo.split('·')[0]?.trim() ?? applicationInfo;
 
+const heroSignals = [
+  '출원자산',
+  '글로벌 특허망',
+  '국내 권리화 공백',
+  '국가 정책·자금 방향',
+  '기업 추진 신호',
+  'AI 기술골목',
+];
+
 const ipClusters = [
   {
     label: 'Archive A',
@@ -45,221 +54,259 @@ const ipClusters = [
   },
 ];
 
-const futureTerrainStages = [
+const terrainBoards = [
   {
-    step: '01',
-    title: '글로벌 특허 레이더',
-    summary: '해외 특허의 출원 밀도, 주요 출원인, 피인용 흐름을 먼저 읽어 기술 숲의 방향을 잡습니다.',
-    markers: ['해외 출원 밀도', '주요 플레이어', '피인용 흐름'],
+    id: 'global',
+    eyebrow: 'GLOBAL PATENT RADAR',
+    title: '글로벌 특허망 레이더',
+    tools: ['KIPRIS', 'Google Patents', 'USPTO', 'EPO / Espacenet', 'CNIPA', 'The Lens'],
+    checks: ['출원인별 밀도', 'IPC / CPC 분포', '연도별 추이', '피인용 관계', 'Prior Art Finder', '중복 위험'],
   },
   {
-    step: '02',
-    title: 'KIPRIS 국내 공백 검증',
-    summary: '국내 키워드, 최근 5년 출원 흐름, 출원인 분포를 대조해 아직 비어 있는 권리화 틈을 찾습니다.',
-    markers: ['국내 출원 흐름', '키워드 공백', '권리화 틈'],
+    id: 'domestic',
+    eyebrow: 'KIPRIS GAP MAP',
+    title: '국내 권리화 공백',
+    tools: ['KIPRIS 상세검색', 'IPC / CPC 분류', '최근 5년 출원 흐름', '국내 주요 출원인'],
+    checks: ['미출원 응용영역', '권리화 공백', '개인·중소기업 진입성', '키워드 공백'],
   },
   {
-    step: '03',
-    title: 'AI 기술골목 시뮬레이션',
-    summary: 'AI에게 차별점, 구현수단, 청구항 방향을 반복 질의해 실제 출원 가능한 기술 골목으로 좁힙니다.',
-    markers: ['차별점 추출', '구현수단', '청구항 방향'],
+    id: 'policy',
+    eyebrow: 'NATIONAL SIGNAL BOARD',
+    title: '국가 정책·자금 방향',
+    tools: ['AI 3대 강국', 'AI 반도체', 'UAM', '드론·군집드론', '사법 AI', '의료 AI'],
+    checks: ['제조 AX', '공공 AI', '재난·안전 AI', '에너지·전력 AI'],
   },
   {
-    step: '04',
-    title: '정부 자금집행·국가 과제 신호판',
-    summary: 'AI, 제조 AX, 반도체, 디지털 전환, 공공서비스 혁신처럼 예산과 과제가 몰리는 지점을 겹쳐 봅니다.',
-    markers: ['정책 방향', '예산 신호', '국가 과제'],
-  },
-  {
-    step: '05',
-    title: '신규 골목특허 후보 20개 도출',
-    summary: '1~4단계의 교집합에서 기존 보유 IP와 겹치지 않는 신규 후보만 별도로 선별합니다.',
-    markers: ['교집합', '신규 후보', '우선순위'],
+    id: 'market',
+    eyebrow: 'MARKET / COMPANY MAP',
+    title: '기업 추진 신호',
+    tools: ['대기업 투자', '공공 실증', '산업 도입', '운영 병목'],
+    checks: ['조달 가능성', '라이선싱 가능성', '표준화 가능성', '구매 가능성'],
   },
 ];
 
-const futureRadarSignals = ['해외 선행흐름', '국내 공백', '정책 자금', '기업 추진', '출원 속도'];
+const aiAlleyCoreChips = ['교집합 후보', '차별점 압축', '신규성 위험 제거', '청구항 방향', '우선 검증 대상', '다음 IP 후보군'];
 
-const futurePatentCandidates = [
+const candidateClusters = [
   {
-    code: 'A01',
-    field: 'AI 인프라',
-    title: 'AI 데이터센터 폐열 회수·냉각 운영 최적화',
-    policySignal: 'AI 인프라와 고성능 컴퓨팅 투자 확대',
-    driveSignal: '데이터센터 전력비·냉각비 절감 수요',
-    gapSignal: '폐열 회수와 추론 부하 스케줄링을 함께 묶은 국내 권리화 틈',
-    hook: 'AI 서버가 쓰고 버린 열까지 수익화하는 운영 특허 후보',
+    axis: 'AI 인프라',
+    signal: 'AI INFRA / EDGE / POWER',
+    candidates: [
+      {
+        code: 'T-01',
+        title: '기관형 AI 서버 전력·발열 운영 스케줄러',
+        global: ['Google Patents', 'USPTO', 'EPO'],
+        domestic: ['KIPRIS', 'IPC/CPC', '서버 운영'],
+        signal: ['AI 인프라', '공공기관 AI', '전력비 절감'],
+        hook: 'AI 서버를 더 사는 것이 아니라, 있는 서버를 덜 뜨겁고 싸게 쓰는 후보',
+      },
+      {
+        code: 'T-02',
+        title: '온디바이스 AI 작업 선택·배터리 예측 시스템',
+        global: ['Google Patents', 'CNIPA', 'Edge AI'],
+        domestic: ['KIPRIS', '온디바이스', '배터리 예측'],
+        signal: ['AI 반도체', '모바일 AI', '현장 단말'],
+        hook: 'AI 기능을 켜기 전에 배터리와 처리 가능성을 먼저 판단하는 후보',
+      },
+    ],
   },
   {
-    code: 'A02',
-    field: '반도체 제조',
-    title: '첨단 패키징 미세결함 자동 판독·리포트 생성',
-    policySignal: 'AI 반도체와 첨단 패키징 경쟁 심화',
-    driveSignal: '반도체 검사 자동화와 수율 개선 투자',
-    gapSignal: '검사 이미지, 공정 로그, 리포트 생성을 결합한 공백 가능성',
-    hook: '수율 손실을 보고서 단계에서 바로 잡는 검사 특허 후보',
+    axis: 'UAM·저고도 항공교통',
+    signal: 'K-UAM / LOW ALTITUDE / VERTIPORT',
+    candidates: [
+      {
+        code: 'T-03',
+        title: '버티포트 혼잡·탑승 동선 예측 시스템',
+        global: ['USPTO', 'EPO', 'Vertiport'],
+        domestic: ['KIPRIS', 'UAM', '승객 동선'],
+        signal: ['K-UAM', '도심항공교통', '운영 병목'],
+        hook: '하늘길보다 먼저 막히는 지상 동선을 권리화하는 후보',
+      },
+      {
+        code: 'T-04',
+        title: '저고도 운항 지연·대체 이동 안내 시스템',
+        global: ['Google Patents', 'EPO', 'UAM Delay'],
+        domestic: ['KIPRIS', '저고도 교통', '대체 경로'],
+        signal: ['UAM 실증', '교통 연계', '승객 안내'],
+        hook: '항공관제 정보를 시민의 대기시간과 이동 선택으로 번역하는 후보',
+      },
+    ],
   },
   {
-    code: 'A03',
-    field: '제조 AX',
-    title: '합성데이터 기반 불량검사 모델 검증 시스템',
-    policySignal: '제조업 AI 전환과 스마트팩토리 고도화',
-    driveSignal: '불량 샘플 부족 문제를 해결하려는 기업 수요',
-    gapSignal: '합성데이터 신뢰도 평가와 현장 모델 배포 사이의 권리화 틈',
-    hook: '불량 데이터가 부족한 공장도 AI 검사를 시작하게 하는 후보',
+    axis: '드론·군집드론·안티드론',
+    signal: 'DRONE SAFETY / UTM / COMPLIANCE',
+    candidates: [
+      {
+        code: 'T-05',
+        title: '다중 드론 비행구역 충돌위험 시각화 시스템',
+        global: ['USPTO', 'CNIPA', 'UTM'],
+        domestic: ['KIPRIS', '드론 관제', '충돌위험'],
+        signal: ['드론 안전관리', '도심 운항', '시설 보호'],
+        hook: '여러 대의 드론이 같은 하늘을 쓸 때 위험한 길목을 먼저 보여주는 후보',
+      },
+      {
+        code: 'T-06',
+        title: '민간 드론 비행제한구역 사전 경고·로그 시스템',
+        global: ['Google Patents', 'EPO', 'No-fly zone'],
+        domestic: ['KIPRIS', '비행제한구역', '운항 기록'],
+        signal: ['민간 안전', '규정 준수', '공공시설 보호'],
+        hook: '드론을 띄우기 전에 그 하늘이 열려 있는지 알려주는 후보',
+      },
+    ],
   },
   {
-    code: 'A04',
-    field: '설비 예지보전',
-    title: '소리·진동·전류 패턴 결합 설비 이상 조기탐지',
-    policySignal: '제조 생산성 향상과 설비 자동진단 수요',
-    driveSignal: '중소 제조현장의 저비용 예지보전 필요',
-    gapSignal: '멀티센서 패턴을 경량 모델로 통합하는 현장형 공백',
-    hook: '고장 나기 전 소리와 전류의 작은 변화를 잡는 후보',
+    axis: '사법 AI',
+    signal: 'LEGAL DOCUMENT AI / DE-ID / CASE RECORD',
+    candidates: [
+      {
+        code: 'T-07',
+        title: '판결문 개인정보 잔존위험 검증 시스템',
+        global: ['Google Patents', 'Legal De-ID', 'PII'],
+        domestic: ['KIPRIS', '판결문', '비식별화'],
+        signal: ['사법 AI', '판결문 공개', '개인정보 보호'],
+        hook: '판결문 공개 전에 남아 있는 개인정보 흔적을 잡아내는 후보',
+      },
+      {
+        code: 'T-08',
+        title: '사건기록 쟁점·증거목록 자동 정렬 시스템',
+        global: ['USPTO', 'EPO', 'Case Record'],
+        domestic: ['KIPRIS', '증거목록', '문서 요약'],
+        signal: ['법원 문서 디지털화', '기록 검토', '검색 병목'],
+        hook: '수천 쪽 기록에서 쟁점과 증거의 길을 먼저 정리하는 후보',
+      },
+    ],
   },
   {
-    code: 'A05',
-    field: '공공 AX',
-    title: '공공문서 개인정보 마스킹·추적 워터마크 시스템',
-    policySignal: '공공서비스 AI 전환과 개인정보 보호 강화',
-    driveSignal: '행정문서 자동화와 데이터 공개 확대 수요',
-    gapSignal: '마스킹, 열람 추적, 워터마크를 한 흐름으로 묶는 틈',
-    hook: '공공데이터를 열어도 유출 경로는 남기는 후보',
+    axis: '의료 AI',
+    signal: 'MEDICAL WORKFLOW / PATIENT EXPLANATION',
+    candidates: [
+      {
+        code: 'T-09',
+        title: '진료 전 문진 답변 구조화·위험 키워드 요약 시스템',
+        global: ['Google Patents', 'Medical Intake', 'Clinical Summary'],
+        domestic: ['KIPRIS', '문진', '진료기록 요약'],
+        signal: ['의료 AI', '병원 업무 자동화', '대기 단축'],
+        hook: '환자가 말한 증상을 의사가 바로 볼 수 있는 진료 전 지도로 바꾸는 후보',
+      },
+      {
+        code: 'T-10',
+        title: '검사결과 쉬운 설명문·추가문의 생성 시스템',
+        global: ['USPTO', 'EPO', 'Patient Report'],
+        domestic: ['KIPRIS', '검사결과 설명', '환자 안내'],
+        signal: ['환자 설명', '상담 병목', '의료문서'],
+        hook: '어려운 검사표를 다음 행동이 보이는 문장으로 바꾸는 후보',
+      },
+    ],
   },
   {
-    code: 'A06',
-    field: '행정 자동화',
-    title: '민원 문장 의도분류·담당부서 자동 라우팅',
-    policySignal: '디지털플랫폼정부와 행정 효율화 흐름',
-    driveSignal: '반복 민원 처리시간 단축 수요',
-    gapSignal: '민원 의도, 법령 키워드, 담당 조직도를 함께 쓰는 공백',
-    hook: '민원이 들어오는 순간 담당 경로가 정리되는 후보',
+    axis: '제조 AX',
+    signal: 'SME FACTORY / QUALITY / WORKFLOW',
+    candidates: [
+      {
+        code: 'T-11',
+        title: '중소공장 작업순서 편차 감지·알림 시스템',
+        global: ['Google Patents', 'Workflow Deviation', 'Factory'],
+        domestic: ['KIPRIS', '작업순서', '공정 편차'],
+        signal: ['제조 AX', '스마트공장', '숙련자 의존 해소'],
+        hook: '숙련자의 감으로 하던 작업 순서를 데이터로 붙잡는 후보',
+      },
+      {
+        code: 'T-12',
+        title: '불량 원인 메모 자동 구조화·재발 패턴 추적 시스템',
+        global: ['USPTO', 'EPO', 'Defect Cause'],
+        domestic: ['KIPRIS', '불량 원인', '품질 메모'],
+        signal: ['품질관리', '중소 제조 데이터화', '재발 방지'],
+        hook: '공장 메모 한 줄을 품질 개선 데이터로 바꾸는 후보',
+      },
+    ],
   },
   {
-    code: 'A07',
-    field: '의료 행정',
-    title: '진료기록 요약·보험청구 코드 보조 검증',
-    policySignal: '병원 업무 자동화와 디지털 헬스케어 확산',
-    driveSignal: '의료기관의 행정비용 절감과 심사 오류 감소 수요',
-    gapSignal: '진단 보조가 아니라 기록·청구 검증에 집중한 권리화 틈',
-    hook: '의료진의 시간을 빼앗는 문서 업무를 줄이는 후보',
+    axis: '공공행정 AI',
+    signal: 'PUBLIC COMPLAINT / DOCUMENT VALIDATION',
+    candidates: [
+      {
+        code: 'T-13',
+        title: '민원 문장 담당부서·처리유형 추천 시스템',
+        global: ['Google Patents', 'Complaint Classification', 'RAG'],
+        domestic: ['KIPRIS', '민원 분류', '담당부서'],
+        signal: ['공공 AI', '민원 자동화', '행정 효율'],
+        hook: '민원이 들어오는 순간 어느 부서가 봐야 하는지 알려주는 후보',
+      },
+      {
+        code: 'T-14',
+        title: '제출서류 누락·오류 사전 점검 시스템',
+        global: ['USPTO', 'EPO', 'Document Validation'],
+        domestic: ['KIPRIS', '제출서류', '오류 점검'],
+        signal: ['디지털 정부', '반려 감소', '접수 자동화'],
+        hook: '접수 후 반려가 아니라 제출 전에 빠진 서류를 잡아내는 후보',
+      },
+    ],
   },
   {
-    code: 'A08',
-    field: '돌봄 기술',
-    title: '비접촉 생활패턴 기반 고령자 이상징후 알림',
-    policySignal: '고령화 대응과 지역 돌봄 디지털화',
-    driveSignal: '가정·요양기관의 비침습 모니터링 수요',
-    gapSignal: '영상 노출 없이 생활 리듬 변화만 포착하는 공백 가능성',
-    hook: '카메라 없이도 평소와 다른 하루를 감지하는 후보',
+    axis: '재난·안전 AI',
+    signal: 'CLIMATE RISK / LOCAL SAFETY',
+    candidates: [
+      {
+        code: 'T-15',
+        title: '폭염 취약가구 방문 우선순위 산정 시스템',
+        global: ['Google Patents', 'Heatwave Risk', 'Vulnerable'],
+        domestic: ['KIPRIS', '폭염', '취약가구'],
+        signal: ['재난안전', '고령화', '지자체 대응'],
+        hook: '폭염 문자를 보내는 데서 끝나지 않고 먼저 찾아갈 집을 정하는 후보',
+      },
+      {
+        code: 'T-16',
+        title: '침수 위험 골목길 회피·생활동선 안내 시스템',
+        global: ['USPTO', 'EPO', 'Flood Route'],
+        domestic: ['KIPRIS', '침수위험', '보행동선'],
+        signal: ['기후재난', '도시 안전', '생활 경로'],
+        hook: '비가 올 때 어느 골목을 피해야 하는지 알려주는 후보',
+      },
+    ],
   },
   {
-    code: 'A09',
-    field: '재난 안전',
-    title: '재난 신고·문자·SNS 통합 위험도 분류 엔진',
-    policySignal: '재난 대응 체계의 데이터 기반 전환',
-    driveSignal: '지자체와 공공기관의 실시간 상황 분류 수요',
-    gapSignal: '다중 채널 정보를 하나의 위험도 지도에 묶는 틈',
-    hook: '흩어진 신고를 하나의 현장 판단 화면으로 바꾸는 후보',
+    axis: '에너지·전력 AI',
+    signal: 'DEMAND RESPONSE / EV CHARGING',
+    candidates: [
+      {
+        code: 'T-17',
+        title: '전기요금제 기반 가전 사용순서 추천 시스템',
+        global: ['Google Patents', 'Demand Response', 'Appliance'],
+        domestic: ['KIPRIS', '전기요금제', '가전 사용'],
+        signal: ['에너지 절감', '전력 피크', '소상공인'],
+        hook: '전기를 덜 쓰라는 말 대신 언제 쓰면 싼지를 알려주는 후보',
+      },
+      {
+        code: 'T-18',
+        title: '전기차 충전소 대기·우회 예측 시스템',
+        global: ['USPTO', 'CNIPA', 'EV Queue'],
+        domestic: ['KIPRIS', '전기차 충전', '대기 예측'],
+        signal: ['충전 인프라', '전력 피크', '사용자 편의'],
+        hook: '충전소에 도착하기 전에 줄이 생길지 먼저 보여주는 후보',
+      },
+    ],
   },
   {
-    code: 'A10',
-    field: '도시 인프라',
-    title: '수도관 누수·관망 이상 예측 운영 시스템',
-    policySignal: '노후 인프라 관리와 스마트시티 투자 흐름',
-    driveSignal: '지자체의 유지보수 비용 절감 수요',
-    gapSignal: '수압, 사용량, 민원, 지형 데이터를 결합한 공백',
-    hook: '물이 새기 전에 관망의 이상 신호를 잡는 후보',
-  },
-  {
-    code: 'A11',
-    field: '에너지 운영',
-    title: '전기차 충전소 대기·부하 예측 배치 시스템',
-    policySignal: '전기차 인프라 확충과 전력망 부담 관리',
-    driveSignal: '충전사업자와 지자체의 피크 부하 제어 수요',
-    gapSignal: '충전 대기, 지역 행사, 날씨, 전력요금을 함께 쓰는 틈',
-    hook: '충전 대기줄과 전력 피크를 동시에 줄이는 후보',
-  },
-  {
-    code: 'A12',
-    field: '탄소 관리',
-    title: '사업장 탄소배출 증빙 자동 수집·감사 추적',
-    policySignal: '탄소중립과 ESG 공시 대응 강화',
-    driveSignal: '중소기업의 배출량 산정·증빙 자동화 수요',
-    gapSignal: '센서·영수증·운송기록을 감사 가능한 증빙으로 묶는 공백',
-    hook: '탄소 계산이 아니라 증빙까지 남기는 후보',
-  },
-  {
-    code: 'A13',
-    field: '순환경제',
-    title: '폐플라스틱 선별 품질 추적·등급화 시스템',
-    policySignal: '순환경제와 재활용 소재 고부가가치화',
-    driveSignal: '재활용 업체의 품질 균일화와 납품 신뢰 수요',
-    gapSignal: '선별 결과, 오염도, 납품 등급을 연결한 권리화 틈',
-    hook: '버려진 플라스틱을 거래 가능한 등급 데이터로 바꾸는 후보',
-  },
-  {
-    code: 'A14',
-    field: '농업 AX',
-    title: '기상·작물 이미지 기반 병해충 위험 예측',
-    policySignal: '스마트농업과 농업 데이터 전환',
-    driveSignal: '농가의 조기 대응과 수확 손실 감소 수요',
-    gapSignal: '지역 기상, 생육 이미지, 과거 발생 패턴을 묶는 틈',
-    hook: '작물이 아프기 전 위험도를 먼저 보여주는 후보',
-  },
-  {
-    code: 'A15',
-    field: '해양 물류',
-    title: '항만 체선·하역 지연 예측 스케줄러',
-    policySignal: '물류 디지털화와 공급망 안정화',
-    driveSignal: '항만 운영사와 운송사의 대기시간 절감 수요',
-    gapSignal: '선박 입항, 장비 가동, 날씨, 화물량을 통합하는 공백',
-    hook: '항구의 기다림을 비용이 아닌 예측 데이터로 바꾸는 후보',
-  },
-  {
-    code: 'A16',
-    field: '건설 AX',
-    title: '건설 현장 자재 손실·탄소비용 동시 산정',
-    policySignal: '건설 생산성 혁신과 탄소 관리 요구',
-    driveSignal: '현장 원가 절감과 공정 투명화 수요',
-    gapSignal: '자재 반입, 사용량, 폐기량, 탄소계수를 연결한 틈',
-    hook: '사라진 자재와 숨은 탄소비용을 같이 잡는 후보',
-  },
-  {
-    code: 'A17',
-    field: '소상공인 AX',
-    title: '소상공인 수요예측·발주량 자동 조절 시스템',
-    policySignal: '소상공인 디지털 전환과 지역상권 데이터 활용',
-    driveSignal: '재고 폐기와 품절을 줄이려는 현장 수요',
-    gapSignal: '날씨, 행사, 상권 유동, 과거 판매를 결합한 공백',
-    hook: '작은 가게도 데이터로 내일 팔릴 양을 보는 후보',
-  },
-  {
-    code: 'A18',
-    field: '교육 AX',
-    title: '학습 공백 진단·개인별 문항 경로 생성',
-    policySignal: 'AI 디지털교과서와 맞춤형 교육 흐름',
-    driveSignal: '학교·학원의 진단평가 자동화 수요',
-    gapSignal: '오답 원인, 선수개념, 다음 문항 경로를 묶는 틈',
-    hook: '틀린 문제 하나로 다음 학습 길을 여는 후보',
-  },
-  {
-    code: 'A19',
-    field: '콘텐츠 IP',
-    title: 'AI 생성 콘텐츠 출처·변형 이력 워터마크 추적',
-    policySignal: '생성형 AI 확산과 콘텐츠 권리 보호 요구',
-    driveSignal: '출판·영상·플랫폼의 저작권 분쟁 예방 수요',
-    gapSignal: '원본, 변형본, 배포 경로를 이어 붙이는 권리화 틈',
-    hook: '콘텐츠가 변형돼도 출처의 실마리를 남기는 후보',
-  },
-  {
-    code: 'A20',
-    field: '관광·상권',
-    title: '지역 관광 혼잡·상권 동선 예측 안내 시스템',
-    policySignal: '지역경제 활성화와 관광 데이터 활용',
-    driveSignal: '지자체·상권의 분산 유도와 매출 개선 수요',
-    gapSignal: '관광객 흐름, 교통, 날씨, 상권 매출 신호를 묶는 틈',
-    hook: '사람이 몰리는 길목을 지역 매출 지도로 바꾸는 후보',
+    axis: '콘텐츠 진위·AI 표시',
+    signal: 'PROVENANCE / WATERMARK / FALSE AD',
+    candidates: [
+      {
+        code: 'T-19',
+        title: 'AI 생성 콘텐츠 표시 유지·변형 이력 추적 시스템',
+        global: ['Google Patents', 'AI Watermark', 'Provenance'],
+        domestic: ['KIPRIS', 'AI 표시', '콘텐츠 이력'],
+        signal: ['AI 표시 의무', '저작권', '플랫폼 신뢰'],
+        hook: '콘텐츠가 바뀌어도 AI 생성 흔적과 출처를 남기는 후보',
+      },
+      {
+        code: 'T-20',
+        title: '허위 AI 광고 신고·증거 패키징 시스템',
+        global: ['USPTO', 'EPO', 'Synthetic Media'],
+        domestic: ['KIPRIS', '허위광고', '증거 보존'],
+        signal: ['소비자 보호', '플랫폼 규제', '신고 자동화'],
+        hook: '가짜 광고를 캡처에서 끝내지 않고 증거 묶음으로 바꾸는 후보',
+      },
+    ],
   },
 ];
 
@@ -270,50 +317,44 @@ export function PremiumPatentPortfolioPage() {
       <main>
         <section className='section premium-ip-hero ip-terrain-hero'>
           <a className='premium-ip-back-link' href='/'>
-            ← 랜딩페이지로 돌아가기
+            ← 홈으로 돌아가기
           </a>
-          <p className='eyebrow'>IP Terrain Archive</p>
-          <h1>현재 보유 IP와 향후 골목특허 예상 지형</h1>
-          <p className='premium-ip-lead'>
-            캔히로직이 이미 확보한 출원자산과, 정책·자금·기업 추진 방향에서 새로 포착한 향후 골목특허 후보 지형을 한 화면에 정리한 아카이브입니다.
-          </p>
-          <div className='ip-terrain-metrics' aria-label='IP 지형 요약'>
-            <span>확보한 출원자산</span>
-            <span>정책·예산 신호</span>
-            <span>기업 추진 방향</span>
-            <span>국내 권리화 공백</span>
+          <div className='ip-hero-grid'>
+            <div>
+              <p className='eyebrow'>IP Terrain Archive</p>
+              <h1>현재 보유 IP와 향후 골목특허 예상 지형</h1>
+              <p className='premium-ip-lead'>확보한 출원자산과 다음 IP 후보 지형을 보여주는 프리미엄 IP 아카이브</p>
+              <div className='ip-terrain-metrics ip-hero-signal-strip' aria-label='IP 지형 요약'>
+                {heroSignals.map((signal) => (
+                  <span key={signal}>{signal}</span>
+                ))}
+              </div>
+            </div>
+            <aside className='ip-hero-showcase' aria-label='프리미엄 IP 아카이브 요약'>
+              <span>IP ASSET BOARD</span>
+              <strong>확보 출원자산</strong>
+              <em>CURRENT RIGHTS DATA</em>
+              <span>FUTURE TERRAIN</span>
+              <strong>다음 후보 지형</strong>
+              <em>PATENT RADAR OUTPUT</em>
+            </aside>
           </div>
         </section>
 
         <section className='section' aria-labelledby='premium-ip-terrain-title'>
           <PremiumPreviewFrame previewKey='patentPortfolio'>
-            <div className='ip-terrain-command' id='premium-ip-terrain-title'>
-              <div>
-                <p className='eyebrow'>Strategic Archive</p>
-                <h2>현재 자산과 미래 후보를 분리해서 본다</h2>
-                <p>
-                  현재 보유 IP는 이미 확보한 출원자산입니다. 향후 골목특허 후보는 현재 보유 IP에서 뻗어 나가지 않고, 정부 정책·예산 흐름·기업 사업 추진 방향·해외 특허 지형·국내 권리화 공백의 교집합에서 새로 산출합니다.
-                </p>
-              </div>
-              <div className='ip-terrain-radar' aria-label='향후 골목특허 탐색 레이더'>
-                <span>해외</span>
-                <span>국내</span>
-                <span>정책</span>
-                <span>공백</span>
-              </div>
-            </div>
-
             <section className='ip-terrain-section'>
-              <div className='section-heading compact-heading'>
+              <div className='section-heading compact-heading' id='premium-ip-terrain-title'>
                 <p className='eyebrow'>Current IP Archive</p>
                 <h2>현재 보유 IP 아카이브</h2>
-                <p>현재 출원자산은 캔히로직이 이미 확보한 IP 발자취입니다. 신규 출원이 추가될 때마다 이 아카이브 안에 계속 누적됩니다.</p>
+                <p>확보한 출원자산을 기술군별로 정리하고, 현재 권리 이전·라이선싱 검토 자산으로 관리 중입니다.</p>
               </div>
               <div className='ip-cluster-map' aria-label='현재 보유 IP 클러스터 맵'>
                 <div className='ip-cluster-center'>
-                  <span>CURRENT IP</span>
-                  <strong>{String(patents.length).padStart(2, '0')}</strong>
-                  <em>누적 출원자산</em>
+                  <span>CURRENT IP CORE</span>
+                  <strong>{patents.length}</strong>
+                  <em>현재 정리된 출원자산</em>
+                  <small>권리화 검토 자산</small>
                 </div>
                 {ipClusters.map((cluster) => {
                   const clusterPatents = patents.filter((patent) => cluster.categories.includes(patent.category));
@@ -340,72 +381,104 @@ export function PremiumPatentPortfolioPage() {
 
             <section className='ip-terrain-section future-terrain-section'>
               <div className='section-heading compact-heading'>
-                <p className='eyebrow'>Future Alley Patent Terrain</p>
+                <p className='eyebrow'>Future Terrain Console</p>
                 <h2>향후 골목특허 예상 지형</h2>
-                <p>
-                  『AI특허사냥』의 특허망 분석, 국내 공백 확인, AI 기술골목 시뮬레이션에 정부 자금집행과 기업 추진 방향을 겹쳐 신규 후보만 선별합니다.
-                </p>
+                <p>해외 특허망, 국내 권리화 공백, 국가 정책·자금, 기업 추진 신호를 교차 검토해 다음 IP 후보군을 추적합니다.</p>
               </div>
 
-              <div className='future-engine-panel' aria-label='향후 골목특허 예상 지형 5단계 설계'>
-                <div className='future-engine-core'>
-                  <span>INTERSECTION</span>
-                  <strong>5</strong>
-                  <em>신호 교집합</em>
-                </div>
-                <div className='future-stage-grid'>
-                  {futureTerrainStages.map((stage) => (
-                    <article className='future-stage-card' key={stage.step}>
-                      <span>{stage.step}</span>
-                      <h3>{stage.title}</h3>
-                      <p>{stage.summary}</p>
-                      <div>
-                        {stage.markers.map((marker) => (
-                          <em key={marker}>{marker}</em>
+              <div className='future-console' aria-label='향후 골목특허 예상 지형 분석 콘솔'>
+                <div className='future-board-grid'>
+                  {terrainBoards.map((board) => (
+                    <article className={`future-signal-board future-signal-board-${board.id}`} key={board.id}>
+                      <span>{board.eyebrow}</span>
+                      <h3>{board.title}</h3>
+                      <div className='future-tool-chip-grid'>
+                        {board.tools.map((tool) => (
+                          <em key={tool}>{tool}</em>
+                        ))}
+                      </div>
+                      <div className='future-check-chip-grid'>
+                        {board.checks.map((check) => (
+                          <small key={check}>{check}</small>
                         ))}
                       </div>
                     </article>
                   ))}
                 </div>
-                <div className='future-signal-strip' aria-label='향후 후보 판별 신호'>
-                  {futureRadarSignals.map((signal) => (
-                    <span key={signal}>{signal}</span>
-                  ))}
+
+                <div className='ai-alley-core' aria-label='AI 기술골목 교집합 코어'>
+                  <span>AI ALLEY CORE</span>
+                  <strong>AI 기술골목</strong>
+                  <p>글로벌 특허망 · 국내 공백 · 정책 자금 · 기업 신호가 만나는 교차 검토 영역</p>
+                  <div>
+                    {aiAlleyCoreChips.map((chip) => (
+                      <em key={chip}>{chip}</em>
+                    ))}
+                  </div>
+                </div>
+
+                <div className='simulation-output-band'>
+                  <span>Simulation Output</span>
+                  <strong>신규 골목특허 후보군</strong>
+                  <em>검증 대상 후보 · 청구항 방향 · 우선 추적 지형</em>
                 </div>
               </div>
 
               <div className='future-candidate-heading'>
                 <div>
-                  <p className='eyebrow'>Candidate Map</p>
-                  <h3>신규 골목특허 후보 20선</h3>
+                  <p className='eyebrow'>Simulation Output</p>
+                  <h3>시뮬레이션 결과: 신규 골목특허 후보군</h3>
                 </div>
-                <p>아래 후보는 기존 보유 9개 출원자산과 겹치지 않도록 별도 선별한 미래 사냥터입니다.</p>
+                <p>글로벌 특허망, 국내 권리화 공백, 국가 정책·자금 방향, 기업 추진 신호를 교차 검토해 우선 추적할 후보 지형입니다.</p>
               </div>
 
-              <div className='future-candidate-map' aria-label='신규 골목특허 후보 20선'>
-                {futurePatentCandidates.map((candidate) => (
-                  <article className='future-candidate-card' key={candidate.code}>
-                    <div className='future-candidate-topline'>
-                      <span>{candidate.code}</span>
-                      <em>{candidate.field}</em>
+              <div className='future-candidate-cluster-map' aria-label='시뮬레이션 결과 신규 골목특허 후보군'>
+                {candidateClusters.map((cluster) => (
+                  <section className='future-candidate-cluster' key={cluster.axis}>
+                    <div className='future-cluster-heading'>
+                      <span>{cluster.signal}</span>
+                      <h4>{cluster.axis}</h4>
+                      <em>후보 {cluster.candidates.length}개</em>
                     </div>
-                    <h3>{candidate.title}</h3>
-                    <dl>
-                      <div>
-                        <dt>정책 신호</dt>
-                        <dd>{candidate.policySignal}</dd>
-                      </div>
-                      <div>
-                        <dt>예산·기업 신호</dt>
-                        <dd>{candidate.driveSignal}</dd>
-                      </div>
-                      <div>
-                        <dt>국내 공백 가능성</dt>
-                        <dd>{candidate.gapSignal}</dd>
-                      </div>
-                    </dl>
-                    <p>{candidate.hook}</p>
-                  </article>
+                    <div className='future-candidate-pair'>
+                      {cluster.candidates.map((candidate) => (
+                        <article className='future-candidate-card' key={candidate.code}>
+                          <div className='future-candidate-topline'>
+                            <span>{candidate.code}</span>
+                            <em>{cluster.axis}</em>
+                          </div>
+                          <h5>{candidate.title}</h5>
+                          <dl>
+                            <div>
+                              <dt>GLOBAL CHECK</dt>
+                              <dd>
+                                {candidate.global.map((item) => (
+                                  <span key={item}>{item}</span>
+                                ))}
+                              </dd>
+                            </div>
+                            <div>
+                              <dt>DOMESTIC GAP</dt>
+                              <dd>
+                                {candidate.domestic.map((item) => (
+                                  <span key={item}>{item}</span>
+                                ))}
+                              </dd>
+                            </div>
+                            <div>
+                              <dt>POLICY / MARKET</dt>
+                              <dd>
+                                {candidate.signal.map((item) => (
+                                  <span key={item}>{item}</span>
+                                ))}
+                              </dd>
+                            </div>
+                          </dl>
+                          <p>{candidate.hook}</p>
+                        </article>
+                      ))}
+                    </div>
+                  </section>
                 ))}
               </div>
             </section>
