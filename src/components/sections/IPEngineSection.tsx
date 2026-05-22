@@ -30,6 +30,7 @@ const ipEngineCards = [
     secondaryCta: '플랫폼 설계 개념',
     conceptHref: '/premium/specification-platform-concept',
     variant: 'platform',
+    patentNumber: '10-2026-0020536',
   },
 ];
 
@@ -51,6 +52,13 @@ export function IPEngineSection() {
             </div>
             <h3>{card.title}</h3>
             <p>{card.description}</p>
+
+            {card.patentNumber ? (
+              <div className='ip-engine-patent-badge' aria-label={`출원번호 ${card.patentNumber}`}>
+                <span>출원번호</span>
+                <strong>{card.patentNumber}</strong>
+              </div>
+            ) : null}
 
             <div className='ip-engine-card-actions'>
               {card.secondaryCta && card.conceptHref ? (
