@@ -24,16 +24,14 @@ const ipEngineCards = [
     badge: 'PREMIUM ACCESS',
     title: '특허 명세서 자동 생성 플랫폼',
     description:
-      '엄격하게 선별된 IP 후보군을 기술분야 인식, 선행기술 유사도 검증, 법적 기재요건 평가, 그래프 기반 회피 설계, 보안·승인 루프를 거쳐 명세서 초안과 청구항 방향으로 전환하는 자동화 플랫폼입니다.',
+      '엄격하게 선별된 IP 후보군을 기술분야 인식, 선행기술 검증, 법적 기재요건 평가, 회피 설계, 승인 절차를 거쳐 명세서 초안과 청구항 방향으로 구조화하는 플랫폼입니다.',
     href: '/premium/platform-demo',
     cta: '플랫폼 열기',
     secondaryCta: '플랫폼 설계 개념',
-    conceptHref: '#ip-automation-engine',
+    conceptHref: '/premium/specification-platform-concept',
     variant: 'platform',
   },
 ];
-
-const platformFlow = ['선별된 IP 후보군', 'IPC/CPC 기술분야 인식', '선행기술 유사도 검증', '법적 기재요건 평가', '그래프 기반 회피 설계', '보안·승인 루프', '명세서 초안·청구항 방향'];
 
 export function IPEngineSection() {
   return (
@@ -53,16 +51,6 @@ export function IPEngineSection() {
             </div>
             <h3>{card.title}</h3>
             <p>{card.description}</p>
-
-            {card.variant === 'platform' ? (
-              <div className='ip-platform-mini-console' aria-label='특허 명세서 자동 생성 플랫폼 설계 개념'>
-                {platformFlow.map((item, index) => (
-                  <span key={item} className={index === 0 || index === platformFlow.length - 1 ? 'is-terminal' : undefined}>
-                    {item}
-                  </span>
-                ))}
-              </div>
-            ) : null}
 
             <div className='ip-engine-card-actions'>
               {card.secondaryCta && card.conceptHref ? (
