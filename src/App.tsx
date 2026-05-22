@@ -14,7 +14,6 @@ import { CompanyIntroSection } from './components/sections/CompanyIntroSection';
 import { ContactSection } from './components/sections/ContactSection';
 import { HeroSection } from './components/sections/HeroSection';
 import { IPEngineSection } from './components/sections/IPEngineSection';
-import { IPRoadmapSection } from './components/sections/IPRoadmapSection';
 import { MembershipPreviewSection } from './components/sections/MembershipPreviewSection';
 import { PatentsSection } from './components/sections/PatentsSection';
 import { RepresentativeSection } from './components/sections/RepresentativeSection';
@@ -58,7 +57,6 @@ function App() {
       <HeroSection />
       <IPEngineSection />
       <CompanyIntroSection />
-      <IPRoadmapSection />
       <BookArchiveSection />
       <PatentsSection />
       <AudioBriefingSection />
