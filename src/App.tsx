@@ -13,6 +13,7 @@ import { CollaborationSection } from './components/sections/CollaborationSection
 import { CompanyIntroSection } from './components/sections/CompanyIntroSection';
 import { ContactSection } from './components/sections/ContactSection';
 import { HeroSection } from './components/sections/HeroSection';
+import { IPEngineSection } from './components/sections/IPEngineSection';
 import { IPRoadmapSection } from './components/sections/IPRoadmapSection';
 import { MembershipPreviewSection } from './components/sections/MembershipPreviewSection';
 import { PatentsSection } from './components/sections/PatentsSection';
@@ -55,6 +56,7 @@ function App() {
   return (
     <PageShell>
       <HeroSection />
+      <IPEngineSection />
       <CompanyIntroSection />
       <IPRoadmapSection />
       <BookArchiveSection />
