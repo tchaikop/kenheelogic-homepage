@@ -3,30 +3,19 @@ import { chatWidget } from '../../data/chatWidget';
 
 function BabyRobotIcon() {
   return (
-    <svg className="baby-robot-icon" viewBox="0 0 72 72" role="img" aria-label="문의 로봇">
-      <defs>
-        <linearGradient id="robotBodyGlow" x1="18" x2="56" y1="12" y2="62" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#ffffff" />
-          <stop offset="0.58" stopColor="#dfe8f2" />
-          <stop offset="1" stopColor="#aeb9c8" />
-        </linearGradient>
-        <radialGradient id="robotCoreGlow" cx="50%" cy="50%" r="50%">
-          <stop stopColor="#9cf3ff" />
-          <stop offset="1" stopColor="#42d7ff" stopOpacity="0.08" />
-        </radialGradient>
-      </defs>
-      <path className="baby-robot-antenna" d="M36 9v5" />
-      <circle className="baby-robot-antenna-dot" cx="36" cy="7" r="3" />
-      <rect className="baby-robot-head" x="18" y="14" width="36" height="28" rx="16" />
-      <circle className="baby-robot-eye" cx="30" cy="29" r="4.8" />
-      <circle className="baby-robot-eye" cx="43" cy="29" r="4.8" />
-      <path className="baby-robot-mouth" d="M33 36c2 1.2 4.8 1.2 6.8 0" />
-      <path className="baby-robot-ear" d="M17 27h-3m44 0h-3" />
-      <path className="baby-robot-arm" d="M19 47c-5 1-8 4-9 8" />
-      <path className="baby-robot-arm" d="M53 47c5 1 8 4 9 8" />
-      <rect className="baby-robot-body" x="23" y="43" width="27" height="19" rx="10" />
-      <circle className="baby-robot-core" cx="36.5" cy="52.5" r="6.5" />
-      <path className="baby-robot-leg" d="M29 62v4m15-4v4" />
+    <svg className="baby-robot-icon" viewBox="0 0 80 80" role="img" aria-label="문의 로봇">
+      <path className="baby-robot-antenna" d="M40 8v8" />
+      <circle className="baby-robot-antenna-dot" cx="40" cy="6" r="4" />
+      <rect className="baby-robot-ear left" x="8" y="31" width="8" height="16" rx="4" />
+      <rect className="baby-robot-ear right" x="64" y="31" width="8" height="16" rx="4" />
+      <rect className="baby-robot-head" x="14" y="16" width="52" height="46" rx="20" />
+      <circle className="baby-robot-eye" cx="31" cy="38" r="6" />
+      <circle className="baby-robot-eye" cx="49" cy="38" r="6" />
+      <circle className="baby-robot-eye-shine" cx="29" cy="36" r="1.6" />
+      <circle className="baby-robot-eye-shine" cx="47" cy="36" r="1.6" />
+      <path className="baby-robot-mouth" d="M34 50c3.2 2.4 8.8 2.4 12 0" />
+      <rect className="baby-robot-body" x="27" y="59" width="26" height="12" rx="6" />
+      <circle className="baby-robot-core" cx="40" cy="65" r="4" />
     </svg>
   );
 }
