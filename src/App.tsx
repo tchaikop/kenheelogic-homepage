@@ -7,6 +7,7 @@ import { PlatformDemoPreviewPage } from './components/pages/PlatformDemoPreviewP
 import { PremiumAudiobookPage } from './components/pages/PremiumAudiobookPage';
 import { PremiumPatentPortfolioPage } from './components/pages/PremiumPatentPortfolioPage';
 import { SignupPage } from './components/pages/SignupPage';
+import { SpecificationPlatformConceptPage } from './components/pages/SpecificationPlatformConceptPage';
 import { AudioBriefingSection } from './components/sections/AudioBriefingSection';
 import { BookArchiveSection } from './components/sections/BookArchiveSection';
 import { CollaborationSection } from './components/sections/CollaborationSection';
@@ -22,6 +23,10 @@ import { FloatingChatWidget } from './components/widgets/FloatingChatWidget';
 function App() {
   if (window.location.pathname === '/premium/platform-demo') {
     return <PlatformDemoPreviewPage />;
+  }
+
+  if (window.location.pathname === '/premium/specification-platform-concept') {
+    return <SpecificationPlatformConceptPage />;
   }
 
   if (window.location.pathname === '/premium/ip-portfolio') {
