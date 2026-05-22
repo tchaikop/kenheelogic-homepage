@@ -90,17 +90,11 @@ export function SpecificationPlatformConceptPage() {
               <span aria-hidden='true'>→</span>
             </a>
           </div>
-          <div className='platform-concept-hero-grid'>
-            <div>
-              <p className='eyebrow'>Specification Automation Platform</p>
-              <h1>특허 명세서 자동 생성 플랫폼</h1>
-              <p className='platform-concept-lead'>선별된 IP 후보군을 기술분야별 법적 구조에 맞춰 명세서 초안과 청구항 방향으로 전환하는 설계 개념입니다.</p>
-            </div>
-            <aside className='platform-patent-stamp' aria-label='특허 출원번호'>
-              <span>FILED PATENT BASIS</span>
-              <strong>출원번호</strong>
-              <em>{patentNumber}</em>
-            </aside>
+          <div className='platform-concept-hero-body'>
+            <p className='eyebrow'>Specification Automation Platform</p>
+            <h1>특허 명세서 자동 생성 플랫폼</h1>
+            <p className='platform-concept-lead'>선별된 IP 후보군을 기술분야별 법적 구조에 맞춰 명세서 초안과 청구항 방향으로 전환하는 설계 개념입니다.</p>
+            <p className='platform-hero-patent-line'>출원번호 <strong>{patentNumber}</strong></p>
           </div>
         </section>
 
