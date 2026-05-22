@@ -81,9 +81,15 @@ export function SpecificationPlatformConceptPage() {
       <Header />
       <main>
         <section className='section platform-concept-hero'>
-          <a className='premium-ip-back-link' href='/'>
-            ← 홈으로 돌아가기
-          </a>
+          <div className='platform-concept-hero-actions'>
+            <a className='premium-ip-back-link' href='/'>
+              ← 홈으로 돌아가기
+            </a>
+            <a className='platform-hero-platform-link' href='/premium/platform-demo'>
+              플랫폼으로 연결하기
+              <span aria-hidden='true'>→</span>
+            </a>
+          </div>
           <div className='platform-concept-hero-grid'>
             <div>
               <p className='eyebrow'>Specification Automation Platform</p>
