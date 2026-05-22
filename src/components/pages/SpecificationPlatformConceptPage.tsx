@@ -16,6 +16,24 @@ const engineFlow = [
   '출원 문서 구조',
 ];
 
+const processPanels = [
+  {
+    label: 'FIELD CONTROL',
+    title: '기술분야 인식',
+    body: '후보군의 기술 키워드를 IPC/CPC 관점으로 분류하고, 분야별 심사 기준에 맞는 가중치를 적용합니다.',
+  },
+  {
+    label: 'QUALITY LOOP',
+    title: '품질 평가와 보정',
+    body: '선행기술 거리와 법적 기재요건 충족도를 결합한 Qn 점수로 명세서 객체를 반복 보정합니다.',
+  },
+  {
+    label: 'CLAIM CONTROL',
+    title: '회피 설계와 승인',
+    body: '청구항 구성요소를 그래프 구조로 검토하고, 보안 처리와 최종 승인 절차를 통해 출원 문서 구조로 수렴시킵니다.',
+  },
+];
+
 const qualitySignals = ['기술분야별 가중치', '선행기술 거리', '법적 기재요건', '재귀적 수렴'];
 
 const coreModules = [
@@ -82,25 +100,20 @@ export function SpecificationPlatformConceptPage() {
 
         <section className='section platform-concept-premium-shell' aria-label='플랫폼 설계 개념'>
           <PremiumPreviewFrame previewKey='specificationPlatform'>
-            <section className='platform-concept-section platform-engine-stage'>
+            <section className='platform-concept-section platform-process-section'>
               <div className='section-heading compact-heading'>
-                <p className='eyebrow'>Dynamic Architecture</p>
-                <h2>명세서 자동화 엔진 흐름</h2>
-                <p>문장 생성이 아니라, 기술분야 인식·품질평가·회피설계·승인절차가 순환하며 출원 문서 구조로 수렴하는 시스템입니다.</p>
+                <p className='eyebrow'>Architecture Flow</p>
+                <h2>명세서 자동화 프로세스 보드</h2>
+                <p>기술분야 인식, 품질평가, 회피설계, 승인절차가 하나의 흐름으로 결합되어 출원 문서 구조로 수렴합니다.</p>
               </div>
 
-              <div className='platform-dynamic-engine' aria-label='특허 명세서 자동 생성 플랫폼 동적 흐름'>
-                <div className='platform-engine-grid' aria-hidden='true' />
-                <div className='platform-engine-beam' aria-hidden='true' />
-                <div className='platform-engine-core' aria-label='Qn 품질 평가 코어'>
-                  <span>Qn CORE</span>
-                  <strong>품질 평가 코어</strong>
-                  <em>Sim · Comp · α/β</em>
-                </div>
-                <div className='platform-engine-flow'>
+              <div className='platform-process-board' aria-label='특허 명세서 자동 생성 플랫폼 프로세스'>
+                <div className='platform-process-grid' aria-hidden='true' />
+                <div className='platform-process-rail' aria-hidden='true' />
+                <div className='platform-process-flow'>
                   {engineFlow.map((item, index) => (
                     <div
-                      className={`platform-engine-node${index === 0 || index === engineFlow.length - 1 ? ' is-terminal' : ''}`}
+                      className={`platform-process-node${index === 0 || index === engineFlow.length - 1 ? ' is-terminal' : ''}`}
                       key={item}
                       style={{ '--flow-index': index } as CSSProperties}
                     >
@@ -109,6 +122,16 @@ export function SpecificationPlatformConceptPage() {
                     </div>
                   ))}
                 </div>
+              </div>
+
+              <div className='platform-process-panels' aria-label='프로세스 해설'>
+                {processPanels.map((panel) => (
+                  <article className='platform-process-panel' key={panel.title}>
+                    <span>{panel.label}</span>
+                    <h3>{panel.title}</h3>
+                    <p>{panel.body}</p>
+                  </article>
+                ))}
               </div>
             </section>
 
@@ -131,29 +154,29 @@ export function SpecificationPlatformConceptPage() {
 
             <section className='platform-concept-section platform-module-system-section'>
               <div className='section-heading compact-heading'>
-                <p className='eyebrow'>Core Module System</p>
-                <h2>순환형 핵심 모듈 맵</h2>
-                <p>중앙 코어를 기준으로 여섯 개 모듈의 신호가 순차적으로 켜지며 명세서 생성·검증·보정 흐름을 이룹니다.</p>
+                <p className='eyebrow'>Core Module Matrix</p>
+                <h2>핵심 모듈 매트릭스</h2>
+                <p>각 모듈의 신호가 순차적으로 켜지며 기술분야 인식부터 출원 문서 구조화까지 이어지는 처리 흐름을 이룹니다.</p>
               </div>
 
-              <div className='platform-module-orbit' aria-label='순환형 핵심 모듈 맵'>
-                <div className='platform-module-orbit-ring' aria-hidden='true' />
-                <div className='platform-module-core'>
-                  <span>SPECIFICATION CORE</span>
-                  <strong>명세서 생성 코어</strong>
+              <div className='platform-module-matrix' aria-label='핵심 모듈 매트릭스'>
+                <div className='platform-module-bus' aria-hidden='true'>
+                  <span>SPECIFICATION CONTROL BUS</span>
                 </div>
-                {coreModules.map((module, index) => (
-                  <article
-                    className={`platform-orbit-module platform-orbit-module-${module.tone}`}
-                    key={module.title}
-                    style={{ '--module-index': index } as CSSProperties}
-                  >
-                    <i aria-hidden='true' />
-                    <span>{module.label}</span>
-                    <h3>{module.title}</h3>
-                    <p>{module.body}</p>
-                  </article>
-                ))}
+                <div className='platform-module-grid'>
+                  {coreModules.map((module, index) => (
+                    <article
+                      className={`platform-module-card platform-module-card-${module.tone}`}
+                      key={module.title}
+                      style={{ '--module-index': index } as CSSProperties}
+                    >
+                      <i aria-hidden='true' />
+                      <span>{module.label}</span>
+                      <h3>{module.title}</h3>
+                      <p>{module.body}</p>
+                    </article>
+                  ))}
+                </div>
               </div>
             </section>
 
