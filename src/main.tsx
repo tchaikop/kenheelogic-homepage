@@ -13,6 +13,7 @@ import './styles/ip-terrain.css';
 import './styles/ip-archive-visual.css';
 import './styles/ip-future-radar.css';
 import './styles/ip-terrain-cleanup.css';
+import './styles/ip-hero-refinement.css';
 import './styles/premium-preview.css';
 import './styles/platform-preview.css';
 import './styles/audiobook.css';
