@@ -16,7 +16,6 @@ import { ContactSection } from './components/sections/ContactSection';
 import { HeroSection } from './components/sections/HeroSection';
 import { IPEngineSection } from './components/sections/IPEngineSection';
 import { MembershipPreviewSection } from './components/sections/MembershipPreviewSection';
-import { PatentsSection } from './components/sections/PatentsSection';
 import { RepresentativeSection } from './components/sections/RepresentativeSection';
 import { FloatingChatWidget } from './components/widgets/FloatingChatWidget';
 
@@ -60,11 +59,10 @@ function App() {
   return (
     <PageShell>
       <HeroSection />
-      <IPEngineSection />
       <CompanyIntroSection />
       <BookArchiveSection />
-      <PatentsSection />
       <AudioBriefingSection />
+      <IPEngineSection />
       <MembershipPreviewSection />
       <CollaborationSection />
       <RepresentativeSection />
