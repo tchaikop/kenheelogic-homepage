@@ -1,0 +1,90 @@
+.ip-terrain-page .ip-terrain-hero h1 {
+  max-width: 9ch;
+  font-size: clamp(3.4rem, 6.2vw, 5.8rem) !important;
+  line-height: 0.96 !important;
+  letter-spacing: -0.082em !important;
+}
+
+.ip-terrain-page .ip-terrain-hero .premium-ip-lead {
+  max-width: 720px;
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.ip-terrain-page .ip-hero-signal-strip span {
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    background 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.ip-terrain-page .ip-hero-signal-strip span:hover {
+  transform: translateY(-2px);
+  border-color: rgba(66, 215, 255, 0.4);
+  background: rgba(18, 32, 54, 0.9);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+}
+
+.ip-terrain-page .ip-hero-signal-strip span:focus-visible {
+  outline: 2px solid rgba(66, 215, 255, 0.55);
+  outline-offset: 2px;
+}
+
+.ip-terrain-page .ip-hero-showcase {
+  grid-template-rows: auto auto auto auto auto auto;
+  align-content: center;
+  gap: 8px;
+}
+
+.ip-terrain-page .ip-hero-showcase em:first-of-type {
+  position: relative;
+  display: block;
+  margin-bottom: 18px;
+  padding-bottom: 22px;
+}
+
+.ip-terrain-page .ip-hero-showcase em:first-of-type::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  content: '';
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(228, 189, 106, 0.55),
+    rgba(66, 215, 255, 0.55),
+    transparent
+  );
+  box-shadow: 0 0 18px rgba(66, 215, 255, 0.18);
+}
+
+.ip-terrain-page .ip-hero-showcase span:nth-of-type(2) {
+  margin-top: 4px;
+  border-color: rgba(66, 215, 255, 0.34);
+  background: rgba(66, 215, 255, 0.09);
+}
+
+.ip-terrain-page .ip-hero-showcase strong:nth-of-type(2) {
+  color: #e9fbff;
+}
+
+.ip-terrain-page .ip-hero-showcase strong:first-of-type {
+  color: #fff0bd;
+}
+
+.ip-terrain-page .ip-terrain-section,
+.ip-terrain-page .future-signal-board,
+.ip-terrain-page .ai-alley-core {
+  scroll-margin-top: 120px;
+}
+
+@media (max-width: 860px) {
+  .ip-terrain-page .ip-terrain-hero h1 {
+    max-width: 100%;
+    font-size: clamp(2.6rem, 10vw, 4.2rem) !important;
+  }
+}
