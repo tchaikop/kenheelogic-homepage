@@ -2,6 +2,7 @@ const ipEngineCards = [
   {
     label: 'IP STRATEGY FRAMEWORK',
     badge: 'PUBLIC STRATEGY',
+    badgeTone: 'public',
     title: '7단계 골목특허 수익화 방안',
     description:
       'IP 후보 발굴, 선행흐름 분석, 국내 공백 검증, 출원, 콘텐츠화, 기술이전·라이선싱까지 이어지는 캔히로직의 공개 전략 체계입니다.',
@@ -12,6 +13,7 @@ const ipEngineCards = [
   {
     label: 'PREMIUM IP ARCHIVE',
     badge: 'PREMIUM ACCESS',
+    badgeTone: 'premium',
     title: '현재 보유 IP와 향후 골목특허 예상 지형',
     description:
       '확보한 출원자산과 글로벌 특허망·국내 권리화 공백·정책자금·기업 추진 신호를 교차한 다음 IP 후보 지형을 보여주는 프리미엄 아카이브입니다.',
@@ -22,6 +24,7 @@ const ipEngineCards = [
   {
     label: 'SPECIFICATION AUTOMATION PLATFORM',
     badge: 'PREMIUM ACCESS',
+    badgeTone: 'premium',
     title: '특허 명세서 자동 생성 플랫폼',
     description:
       '엄격하게 선별된 IP 후보군을 기술분야 인식, 선행기술 검증, 법적 기재요건 평가, 회피 설계, 승인 절차를 거쳐 명세서 초안과 청구항 방향으로 구조화하는 플랫폼입니다.',
@@ -48,7 +51,7 @@ export function IPEngineSection() {
           <article className={`ip-engine-card ip-engine-card-${card.variant}`} key={card.title}>
             <div className='ip-engine-card-topline'>
               <span>{card.label}</span>
-              <em>{card.badge}</em>
+              <em className={`ip-engine-access-badge ip-engine-access-badge-${card.badgeTone}`}>{card.badge}</em>
             </div>
             <h3>{card.title}</h3>
             <p>{card.description}</p>
