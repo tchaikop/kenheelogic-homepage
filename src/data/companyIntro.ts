@@ -3,7 +3,7 @@ export const companyIntro = {
   eyebrow: 'Company Intro',
   title: '디지털 콘텐츠와 특허 전략을 함께 다룹니다',
   description:
-    '전자책 출간, 오디오·영상 콘텐츠, 홈페이지 구축, 특허망 분석과 명세서 자동화까지. 캔히로직은 콘텐츠 제작과 지식재산 전략을 함께 운영합니다.',
+    '전자책 출간, 오디오·영상 콘텐츠, 홈페이지 제작 및 플랫폼 구축, 특허망 분석과 명세서 자동화까지. 캔히로직은 콘텐츠 제작과 지식재산 전략을 함께 운영합니다.',
   cards: [
     {
       number: '01',
@@ -20,8 +20,8 @@ export const companyIntro = {
     {
       number: '03',
       icon: '◫',
-      title: '홈페이지 구축',
-      description: '회사 소개 · 서비스 안내 · 상담\u00a0연결',
+      title: '홈페이지 제작 및 플랫폼 구축',
+      description: '회사 소개 · 서비스 안내 · 플랫폼\u00a0연결',
     },
     {
       number: '04',
