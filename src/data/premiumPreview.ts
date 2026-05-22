@@ -1,4 +1,4 @@
-export type PremiumPreviewKey = 'platformDemo' | 'patentPortfolio' | 'alleyPatentStrategy' | 'audioArchive';
+export type PremiumPreviewKey = 'platformDemo' | 'patentPortfolio' | 'alleyPatentStrategy' | 'audioArchive' | 'specificationPlatform';
 
 export const premiumPreviewCopy: Record<
   PremiumPreviewKey,
@@ -36,5 +36,12 @@ export const premiumPreviewCopy: Record<
     description:
       '프리미엄 오디오 아카이브는 목록 구조만 미리 보여줍니다. 전체 재생, 장별 청취, 다운로드 기능은 프리미엄 회원에게 제공됩니다.',
     status: '프리미엄 오디오 아카이브',
+  },
+  specificationPlatform: {
+    eyebrow: 'Premium Patent Platform',
+    title: '프리미엄 회원 전용 공간',
+    description:
+      '특허 명세서 자동 생성 플랫폼의 출원특허 기반 설계 개념은 프리미엄 회원에게 제공됩니다. 출원번호 10-2026-0020536 기반의 기술 구조와 플랫폼 흐름을 확인할 수 있습니다.',
+    status: '특허 명세서 자동 생성 플랫폼 설계 개념',
   },
 };
