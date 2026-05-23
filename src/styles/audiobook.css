@@ -23,6 +23,23 @@
   position: relative;
 }
 
+.audiobook-card::before {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  left: 14px;
+  border: 1px solid rgba(66, 215, 255, 0.42);
+  border-radius: 999px;
+  padding: 7px 10px;
+  content: '재생 가능';
+  background: rgba(5, 10, 20, 0.74);
+  color: #c9f6ff;
+  font-size: 0.74rem;
+  font-weight: 1000;
+  box-shadow: 0 0 20px rgba(66, 215, 255, 0.14);
+  backdrop-filter: blur(10px);
+}
+
 .audiobook-thumb-button {
   position: relative;
   display: block;
