@@ -1,5 +1,6 @@
 import { Header } from '../layout/Header';
 import { Footer } from '../layout/Footer';
+import { BackToPreviousLink } from '../navigation/BackToPreviousLink';
 
 const strategyNavItems = [
   { number: '01', label: '글로벌 특허 레이더', href: '#global-patent-map' },
@@ -69,6 +70,7 @@ const executionHubCards = [
     description: '7단계 수익화 엔진에서 도출한 기술골목을 명세서 초안과 출원 자료로 바꾸는 실행 도구입니다.',
     href: '/premium/platform-demo',
     cta: '플랫폼 시연 보기',
+    hint: '프리미엄 미리보기',
   },
   {
     label: 'Premium Asset',
@@ -76,6 +78,7 @@ const executionHubCards = [
     description: '현재 정리된 특허출원 자산과 향후 골목특허 후보 지형을 확인하는 프리미엄 포트폴리오 공간입니다.',
     href: '/premium/ip-portfolio',
     cta: '출원 포트폴리오 보기',
+    hint: '프리미엄 미리보기',
   },
   {
     label: 'Public Book',
@@ -83,6 +86,7 @@ const executionHubCards = [
     description: '출원 기술을 전자책 콘텐츠로 확장한 공개 대표 도서입니다. 실제 연결 대상은 대표 사례 기준으로 순차 교체될 수 있습니다.',
     href: 'https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000012697367',
     cta: '대표 도서 보기',
+    hint: '교보문고 새 창',
     external: true,
   },
   {
@@ -91,6 +95,7 @@ const executionHubCards = [
     description: '출원 기술의 핵심 개념과 활용 가능성을 짧은 영상으로 소개하는 공개 홍보영상입니다. 실제 연결 대상은 대표 사례 기준으로 갱신될 수 있습니다.',
     href: 'https://youtube.com/shorts/Ua_xEFxQvFE?si=t9QbYuQRLtqGJsI2',
     cta: '홍보영상 보기',
+    hint: '유튜브 새 창',
     external: true,
   },
   {
@@ -99,6 +104,7 @@ const executionHubCards = [
     description: '보유 출원 내역, 프리미엄 오디오북, 기술 해설, 향후 IP 포트폴리오 업데이트를 단계적으로 열람하는 유료 멤버십입니다.',
     href: '/membership/checkout',
     cta: '멤버십 안내 보기',
+    hint: '가입 안내 보기',
   },
   {
     label: 'Contact',
@@ -106,6 +112,7 @@ const executionHubCards = [
     description: '협업·제휴·기술사업화 문의는 회사 이메일로 보내실 수 있습니다.',
     href: 'mailto:kenheelogic@gmail.com?subject=%EC%BA%94%ED%9E%88%EB%A1%9C%EC%A7%81%20%ED%98%91%EC%97%85%20%EB%AC%B8%EC%9D%98',
     cta: '회사 이메일로 문의',
+    hint: '이메일 열기',
     external: true,
   },
 ];
@@ -116,9 +123,7 @@ export function AlleyPatentStrategyPage() {
       <Header />
       <main>
         <section className='section premium-ip-hero alley-strategy-hero'>
-          <a className='premium-ip-back-link' href='/'>
-            ← 홈으로 돌아가기
-          </a>
+          <BackToPreviousLink fallbackHref='/#ip-engine-core' className='premium-ip-back-link' />
           <p className='eyebrow'>Alley Patent Monetization Engine</p>
           <h1>7단계 골목특허 수익화 방안</h1>
           <p className='premium-ip-lead'>
@@ -316,6 +321,11 @@ export function AlleyPatentStrategyPage() {
               <p>
                 이 페이지는 골목특허를 찾는 전략 지도입니다. 실제 실행은 플랫폼, 출원 포트폴리오, 특허연계 도서, 홍보영상, 멤버십, 회사 문의 동선으로 이어집니다.
               </p>
+              <div className='alley-execution-guide' aria-label='실행 허브 카드 안내'>
+                <span>아래 카드는 모두 클릭 가능</span>
+                <span>도서·영상은 새 창</span>
+                <span>프리미엄은 잠금 안내</span>
+              </div>
             </div>
             <div className='alley-execution-hub'>
               {executionHubCards.map((card) => (
@@ -327,6 +337,7 @@ export function AlleyPatentStrategyPage() {
                   target={card.external ? '_blank' : undefined}
                 >
                   <span>{card.label}</span>
+                  <em>{card.hint}</em>
                   <h3>{card.title}</h3>
                   <p>{card.description}</p>
                   <strong>{card.cta} →</strong>
