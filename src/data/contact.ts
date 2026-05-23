@@ -1,6 +1,5 @@
 export const contactInfo = {
   sectionId: 'contact',
-  eyebrow: 'Contact',
-  title: 'Contact',
+  eyebrow: 'CONTACT',
   email: 'kenheelogic@gmail.com',
 };
