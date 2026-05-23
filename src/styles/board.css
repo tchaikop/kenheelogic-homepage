@@ -91,7 +91,7 @@
 
 .board-table {
   width: 100%;
-  min-width: 920px;
+  min-width: 980px;
   border-collapse: collapse;
   color: #c7d7e5;
   font-size: 0.92rem;
@@ -140,6 +140,14 @@
   text-decoration: none;
 }
 
+.board-title-cell a::after {
+  margin-left: 8px;
+  color: #fff0bd;
+  content: '열기';
+  font-size: 0.74rem;
+  font-weight: 950;
+}
+
 .board-title-cell a:hover {
   color: #c9f6ff;
   text-shadow: 0 0 14px rgba(66, 215, 255, 0.32);
@@ -163,7 +171,8 @@
   white-space: nowrap;
 }
 
-.board-table em {
+.board-table em,
+.board-read-link {
   display: inline-flex;
   border: 1px solid rgba(228, 189, 106, 0.28);
   border-radius: 999px;
@@ -174,6 +183,18 @@
   font-style: normal;
   font-weight: 900;
   white-space: nowrap;
+}
+
+.board-read-link {
+  border-color: rgba(66, 215, 255, 0.34);
+  background: rgba(66, 215, 255, 0.08);
+  color: #c9f6ff;
+  text-decoration: none;
+}
+
+.board-read-link:hover {
+  border-color: rgba(228, 189, 106, 0.56);
+  color: #fff0bd;
 }
 
 .board-rule-strip {
