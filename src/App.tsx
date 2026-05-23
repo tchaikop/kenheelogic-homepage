@@ -63,9 +63,9 @@ function App() {
       <BookArchiveSection />
       <AudioBriefingSection />
       <IPEngineSection />
-      <MembershipPreviewSection />
       <CollaborationSection />
       <RepresentativeSection />
+      <MembershipPreviewSection />
       <ContactSection />
       <FloatingChatWidget />
     </PageShell>
