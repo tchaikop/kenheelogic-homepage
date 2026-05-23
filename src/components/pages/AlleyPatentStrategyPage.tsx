@@ -70,7 +70,6 @@ const executionHubCards = [
     description: '7단계 수익화 엔진에서 도출한 기술골목을 명세서 초안과 출원 자료로 바꾸는 실행 도구입니다.',
     href: '/premium/platform-demo',
     cta: '플랫폼 시연 보기',
-    hint: '프리미엄 미리보기',
   },
   {
     label: 'Premium Asset',
@@ -78,7 +77,6 @@ const executionHubCards = [
     description: '현재 정리된 특허출원 자산과 향후 골목특허 후보 지형을 확인하는 프리미엄 포트폴리오 공간입니다.',
     href: '/premium/ip-portfolio',
     cta: '출원 포트폴리오 보기',
-    hint: '프리미엄 미리보기',
   },
   {
     label: 'Public Book',
@@ -86,7 +84,6 @@ const executionHubCards = [
     description: '출원 기술을 전자책 콘텐츠로 확장한 공개 대표 도서입니다. 실제 연결 대상은 대표 사례 기준으로 순차 교체될 수 있습니다.',
     href: 'https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000012697367',
     cta: '대표 도서 보기',
-    hint: '교보문고 새 창',
     external: true,
   },
   {
@@ -95,7 +92,6 @@ const executionHubCards = [
     description: '출원 기술의 핵심 개념과 활용 가능성을 짧은 영상으로 소개하는 공개 홍보영상입니다. 실제 연결 대상은 대표 사례 기준으로 갱신될 수 있습니다.',
     href: 'https://youtube.com/shorts/Ua_xEFxQvFE?si=t9QbYuQRLtqGJsI2',
     cta: '홍보영상 보기',
-    hint: '유튜브 새 창',
     external: true,
   },
   {
@@ -104,7 +100,6 @@ const executionHubCards = [
     description: '보유 출원 내역, 프리미엄 오디오북, 기술 해설, 향후 IP 포트폴리오 업데이트를 단계적으로 열람하는 유료 멤버십입니다.',
     href: '/membership/checkout',
     cta: '멤버십 안내 보기',
-    hint: '가입 안내 보기',
   },
   {
     label: 'Contact',
@@ -112,7 +107,6 @@ const executionHubCards = [
     description: '협업·제휴·기술사업화 문의는 회사 이메일로 보내실 수 있습니다.',
     href: 'mailto:kenheelogic@gmail.com?subject=%EC%BA%94%ED%9E%88%EB%A1%9C%EC%A7%81%20%ED%98%91%EC%97%85%20%EB%AC%B8%EC%9D%98',
     cta: '회사 이메일로 문의',
-    hint: '이메일 열기',
     external: true,
   },
 ];
@@ -139,20 +133,7 @@ export function AlleyPatentStrategyPage() {
           </div>
         </section>
 
-        <section className='section' aria-labelledby='alley-strategy-title'>
-          <div className='alley-master-logic' id='alley-strategy-title'>
-            <p className='eyebrow'>Core Logic</p>
-            <h2>해외 공개기술과 국내 권리화 공백 사이의 틈을 수익화한다</h2>
-            <p>
-              해외에 공개되었거나 등록된 기술은 그대로 국내 특허로 가져올 수 없습니다. 핵심은 그 기술 자체가 아니라, 해외 기술 흐름과 국내 권리화 상태 사이에 남아 있는 응용 방식, 결합 구조, 제어 로직, 사용 환경의 틈을 찾는 것입니다. 캔히로직은 이 틈을 기술골목으로 보고, AI 분석을 통해 출원 가능한 후보와 수익화 경로로 구조화합니다.
-            </p>
-            <div className='alley-logic-flow' aria-label='캔히로직 7단계 골목특허 수익화 흐름'>
-              {strategyNavItems.map((item) => (
-                <span key={item.number}>{item.label}</span>
-              ))}
-            </div>
-          </div>
-
+        <section className='section' aria-label='7단계 골목특허 수익화 상세 흐름'>
           <section className='alley-deep-section' id='global-patent-map'>
             <div className='section-heading compact-heading'>
               <p className='eyebrow'>01 Global Patent Radar</p>
@@ -321,11 +302,6 @@ export function AlleyPatentStrategyPage() {
               <p>
                 이 페이지는 골목특허를 찾는 전략 지도입니다. 실제 실행은 플랫폼, 출원 포트폴리오, 특허연계 도서, 홍보영상, 멤버십, 회사 문의 동선으로 이어집니다.
               </p>
-              <div className='alley-execution-guide' aria-label='실행 허브 카드 안내'>
-                <span>아래 카드는 모두 클릭 가능</span>
-                <span>도서·영상은 새 창</span>
-                <span>프리미엄은 잠금 안내</span>
-              </div>
             </div>
             <div className='alley-execution-hub'>
               {executionHubCards.map((card) => (
@@ -337,7 +313,6 @@ export function AlleyPatentStrategyPage() {
                   target={card.external ? '_blank' : undefined}
                 >
                   <span>{card.label}</span>
-                  <em>{card.hint}</em>
                   <h3>{card.title}</h3>
                   <p>{card.description}</p>
                   <strong>{card.cta} →</strong>
