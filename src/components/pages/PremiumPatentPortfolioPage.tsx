@@ -1,6 +1,7 @@
 import { patents } from '../../data/patents';
 import { Header } from '../layout/Header';
 import { Footer } from '../layout/Footer';
+import { BackToPreviousLink } from '../navigation/BackToPreviousLink';
 import { PremiumPreviewFrame } from '../premium/PremiumPreviewFrame';
 
 const patentDisplayTitles: Record<string, string> = {
@@ -140,9 +141,7 @@ export function PremiumPatentPortfolioPage() {
       <Header />
       <main>
         <section className='section premium-ip-hero ip-terrain-hero'>
-          <a className='premium-ip-back-link' href='/'>
-            ← 홈으로 돌아가기
-          </a>
+          <BackToPreviousLink fallbackHref='/#ip-engine-core' className='premium-ip-back-link' />
           <div className='ip-hero-grid'>
             <div>
               <p className='eyebrow'>IP Terrain Archive</p>
@@ -173,7 +172,7 @@ export function PremiumPatentPortfolioPage() {
         </section>
 
         <section className='section' aria-labelledby='premium-ip-terrain-title'>
-          <PremiumPreviewFrame previewKey='patentPortfolio'>
+          <PremiumPreviewFrame previewKey='patentPortfolio' fallbackHref='/#ip-engine-core'>
             <section className='ip-terrain-section' id='current-ip-archive'>
               <div className='section-heading compact-heading' id='premium-ip-terrain-title'>
                 <p className='eyebrow'>Current IP Archive</p>
