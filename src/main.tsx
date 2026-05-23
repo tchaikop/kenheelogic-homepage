@@ -19,6 +19,7 @@ import './styles/specification-platform-concept.css';
 import './styles/premium-preview.css';
 import './styles/platform-preview.css';
 import './styles/audiobook.css';
+import './styles/audio-cover-sprite.css';
 import './styles/membership.css';
 import './styles/collaboration.css';
 import './styles/company-card-links.css';
