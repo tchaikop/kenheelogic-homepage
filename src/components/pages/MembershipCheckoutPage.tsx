@@ -1,6 +1,7 @@
 import { membershipPlans } from '../../data/membership';
 import { Footer } from '../layout/Footer';
 import { Header } from '../layout/Header';
+import { BackToPreviousLink } from '../navigation/BackToPreviousLink';
 
 export function MembershipCheckoutPage() {
   return (
@@ -8,13 +9,11 @@ export function MembershipCheckoutPage() {
       <Header />
       <main>
         <section className="section premium-ip-hero membership-checkout-hero">
-          <a className="premium-ip-back-link" href="/">
-            ← 홈으로 돌아가기
-          </a>
+          <BackToPreviousLink fallbackHref="/#membership" className="premium-ip-back-link" />
           <p className="eyebrow">Membership</p>
-          <h1>프리미엄 멤버십</h1>
+          <h1>IP 수익화 동행 멤버십</h1>
           <p className="premium-ip-lead">
-            월간 또는 연간 멤버십을 선택하면 프리미엄 오디오북, 보유 특허출원 내역, 골목특허 전략, 기술 해설 콘텐츠를 순차적으로 이용할 수 있습니다.
+            월간 또는 연간 멤버십을 선택하면 캔히로직의 IP 자산, 신규 후보 지형, 명세서 자동화 흐름, 라이선싱·매각 검토 자료를 순차적으로 열람할 수 있습니다.
           </p>
         </section>
 
@@ -47,9 +46,9 @@ export function MembershipCheckoutPage() {
             ))}
           </div>
 
-          <a className="premium-ip-bottom-link" href="/">
-            홈으로 돌아가기 →
-          </a>
+          <BackToPreviousLink fallbackHref="/#membership" className="premium-ip-bottom-link">
+            이전 화면으로 돌아가기 →
+          </BackToPreviousLink>
         </section>
       </main>
       <Footer />
