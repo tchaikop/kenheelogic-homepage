@@ -1,6 +1,7 @@
 import { PageShell } from './components/layout/PageShell';
 import { AlleyPatentStrategyPage } from './components/pages/AlleyPatentStrategyPage';
 import { BoardPage } from './components/pages/BoardPage';
+import { BoardPostPage } from './components/pages/BoardPostPage';
 import { LoginPage } from './components/pages/LoginPage';
 import { MembershipCheckoutPage } from './components/pages/MembershipCheckoutPage';
 import { PlatformDemoPreviewPage } from './components/pages/PlatformDemoPreviewPage';
@@ -42,6 +43,10 @@ function App() {
 
   if (window.location.pathname === '/membership/checkout') {
     return <MembershipCheckoutPage />;
+  }
+
+  if (window.location.pathname.startsWith('/board/')) {
+    return <BoardPostPage />;
   }
 
   if (window.location.pathname === '/board') {
