@@ -93,6 +93,31 @@
   align-items: stretch;
 }
 
+.alley-execution-guide {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.alley-execution-guide span {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(66, 215, 255, 0.28);
+  border-radius: 999px;
+  padding: 8px 11px;
+  background: rgba(66, 215, 255, 0.08);
+  color: #c9f6ff;
+  font-size: 0.8rem;
+  font-weight: 950;
+}
+
+.alley-execution-guide span:first-child {
+  border-color: rgba(228, 189, 106, 0.46);
+  background: rgba(228, 189, 106, 0.1);
+  color: #fff0bd;
+}
+
 .alley-execution-hub {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -102,7 +127,7 @@
 .alley-execution-card {
   position: relative;
   display: flex;
-  min-height: 168px;
+  min-height: 188px;
   flex-direction: column;
   overflow: hidden;
   border: 1px solid rgba(66, 215, 255, 0.18);
@@ -135,17 +160,29 @@
   box-shadow: 0 26px 74px rgba(0, 0, 0, 0.42), 0 0 28px rgba(255, 142, 60, 0.12);
 }
 
-.alley-execution-card span {
+.alley-execution-card span,
+.alley-execution-card em {
   width: fit-content;
-  border: 1px solid rgba(255, 142, 60, 0.28);
   border-radius: 999px;
   padding: 6px 9px;
-  background: rgba(255, 142, 60, 0.08);
-  color: #ffd8a6;
   font-size: 0.68rem;
   font-weight: 1000;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.alley-execution-card span {
+  border: 1px solid rgba(255, 142, 60, 0.28);
+  background: rgba(255, 142, 60, 0.08);
+  color: #ffd8a6;
+}
+
+.alley-execution-card em {
+  margin-top: 8px;
+  border: 1px solid rgba(66, 215, 255, 0.28);
+  background: rgba(66, 215, 255, 0.08);
+  color: #c9f6ff;
+  font-style: normal;
 }
 
 .alley-execution-card h3 {
