@@ -59,8 +59,8 @@ export function PremiumAudiobookPage() {
                     <img src={item.coverSrc} alt={`${item.title} 표지`} />
                   ) : (
                     <div className="audio-archive-cover-placeholder" aria-hidden="true">
-                      <span>KenheeLogic</span>
-                      <strong>Audio</strong>
+                      <span>KenheeLogic Audio</span>
+                      <strong>{item.title}</strong>
                     </div>
                   )}
                   <span className="audio-archive-status">{item.statusLabel}</span>
