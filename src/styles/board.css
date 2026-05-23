@@ -1,5 +1,35 @@
+.board-page-compact-hero {
+  padding-top: 70px;
+  padding-bottom: 24px;
+}
+
+.board-page-compact-hero h1 {
+  margin-bottom: 18px;
+  font-size: clamp(2.35rem, 4.3vw, 4.1rem);
+}
+
+.board-page-compact-hero p:not(.eyebrow) {
+  max-width: 900px;
+  margin-bottom: 0;
+  color: #c7d7e5;
+  font-size: 1.02rem;
+  line-height: 1.78;
+}
+
 .board-table-section {
-  padding-top: 42px;
+  padding-top: 10px;
+  padding-bottom: 74px;
+}
+
+.board-panel {
+  border: 1px solid rgba(66, 215, 255, 0.2);
+  border-radius: 26px;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(66, 215, 255, 0.1), transparent 16rem),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.014)),
+    rgba(7, 13, 24, 0.88);
+  box-shadow: 0 22px 72px rgba(0, 0, 0, 0.34), 0 0 22px rgba(66, 215, 255, 0.055);
 }
 
 .board-table-top {
@@ -7,11 +37,12 @@
   align-items: end;
   justify-content: space-between;
   gap: 18px;
-  margin-bottom: 22px;
+  margin-bottom: 18px;
 }
 
 .board-table-top h2 {
   margin-bottom: 0;
+  font-size: clamp(1.6rem, 2.4vw, 2.35rem);
 }
 
 .board-write-button {
@@ -20,7 +51,7 @@
   justify-content: center;
   border: 1px solid rgba(228, 189, 106, 0.58);
   border-radius: 999px;
-  padding: 11px 18px;
+  padding: 10px 17px;
   background: linear-gradient(135deg, rgba(66, 215, 255, 0.16), rgba(228, 189, 106, 0.22));
   color: #fff0bd;
   font-weight: 950;
@@ -38,7 +69,7 @@
 .board-tab-row button {
   border: 1px solid rgba(66, 215, 255, 0.18);
   border-radius: 999px;
-  padding: 9px 13px;
+  padding: 8px 12px;
   background: rgba(66, 215, 255, 0.06);
   color: #c7d7e5;
   cursor: default;
@@ -53,12 +84,9 @@
 
 .board-table-wrap {
   overflow-x: auto;
-  border: 1px solid rgba(66, 215, 255, 0.2);
-  border-radius: 22px;
-  background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012)),
-    rgba(7, 13, 24, 0.88);
-  box-shadow: 0 18px 54px rgba(0, 0, 0, 0.3), 0 0 22px rgba(66, 215, 255, 0.05);
+  border: 1px solid rgba(66, 215, 255, 0.18);
+  border-radius: 18px;
+  background: rgba(4, 9, 18, 0.86);
 }
 
 .board-table {
@@ -66,13 +94,13 @@
   min-width: 920px;
   border-collapse: collapse;
   color: #c7d7e5;
-  font-size: 0.94rem;
+  font-size: 0.92rem;
 }
 
 .board-table th,
 .board-table td {
-  border-bottom: 1px solid rgba(66, 215, 255, 0.12);
-  padding: 14px 13px;
+  border-bottom: 1px solid rgba(66, 215, 255, 0.11);
+  padding: 12px 11px;
   text-align: center;
   vertical-align: middle;
 }
@@ -80,9 +108,9 @@
 .board-table th {
   background: rgba(66, 215, 255, 0.08);
   color: #fff0bd;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 950;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
 }
 
 .board-table tbody tr:hover {
@@ -99,8 +127,22 @@
 }
 
 .board-title-cell {
-  min-width: 360px;
+  min-width: 380px;
   text-align: left !important;
+}
+
+.board-title-cell a {
+  display: block;
+  color: #f5fbff;
+  font-size: 0.98rem;
+  font-weight: 950;
+  line-height: 1.42;
+  text-decoration: none;
+}
+
+.board-title-cell a:hover {
+  color: #c9f6ff;
+  text-shadow: 0 0 14px rgba(66, 215, 255, 0.32);
 }
 
 .board-title-cell strong {
@@ -115,7 +157,7 @@
   overflow: hidden;
   margin-top: 5px;
   color: #8fa1b4;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   line-height: 1.44;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -128,7 +170,7 @@
   padding: 5px 8px;
   background: rgba(228, 189, 106, 0.08);
   color: #fff0bd;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-style: normal;
   font-weight: 900;
   white-space: nowrap;
@@ -142,12 +184,12 @@
 }
 
 .board-rule-strip span {
-  border: 1px solid rgba(66, 215, 255, 0.16);
-  border-radius: 14px;
-  padding: 11px 12px;
-  background: rgba(66, 215, 255, 0.055);
+  border: 1px solid rgba(66, 215, 255, 0.14);
+  border-radius: 12px;
+  padding: 10px 11px;
+  background: rgba(66, 215, 255, 0.045);
   color: #aebed0;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   line-height: 1.5;
 }
 
@@ -157,7 +199,72 @@
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  margin-top: 24px;
+  margin-top: 22px;
+}
+
+.board-detail-section {
+  padding-top: 70px;
+}
+
+.board-detail-card,
+.board-detail-reply-note {
+  border: 1px solid rgba(66, 215, 255, 0.18);
+  border-radius: 24px;
+  padding: 28px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.014)),
+    rgba(7, 13, 24, 0.88);
+  box-shadow: 0 18px 54px rgba(0, 0, 0, 0.3);
+}
+
+.board-detail-card h1 {
+  max-width: none;
+  margin: 16px 0;
+  font-size: clamp(2rem, 3.4vw, 3.3rem);
+}
+
+.board-detail-topline,
+.board-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.board-detail-topline span,
+.board-detail-topline em,
+.board-detail-meta span {
+  border: 1px solid rgba(228, 189, 106, 0.24);
+  border-radius: 999px;
+  padding: 7px 10px;
+  color: #fff0bd;
+  font-size: 0.82rem;
+  font-style: normal;
+  font-weight: 900;
+}
+
+.board-detail-body {
+  margin-top: 28px;
+  border-top: 1px solid rgba(66, 215, 255, 0.14);
+  padding-top: 24px;
+}
+
+.board-detail-body p {
+  color: #c7d7e5;
+  font-size: 1.02rem;
+  line-height: 1.86;
+}
+
+.board-detail-reply-note {
+  margin-top: 18px;
+}
+
+.board-detail-reply-note strong {
+  color: #fff0bd;
+}
+
+.board-detail-reply-note p {
+  margin: 8px 0 0;
+  color: #aebed0;
 }
 
 @media (max-width: 920px) {
