@@ -1,4 +1,4 @@
-import { featuredAudioArchiveItem, upcomingAudioArchiveItems } from '../../data/audioArchive';
+import { featuredAudioArchiveItem } from '../../data/audioArchive';
 import { Footer } from '../layout/Footer';
 import { Header } from '../layout/Header';
 import { BackToPreviousLink } from '../navigation/BackToPreviousLink';
@@ -62,11 +62,6 @@ export function PremiumAudiobookPage() {
           <p className="premium-ip-lead">
             캔히로직 출간 도서를 낭독·요약·브리핑 영상으로 확장하는 공개 오디오 콘텐츠 공간입니다. 완성된 콘텐츠는 유튜브 재생으로 연결하고, 준비 중인 도서는 순차적으로 오디오 서비스를 추가합니다.
           </p>
-          <div className="premium-ip-metrics" aria-label="오디오 아카이브 요약">
-            <span><strong>01</strong> 공개 낭독 영상</span>
-            <span><strong>YouTube</strong> 재생 연결</span>
-            <span><strong>{upcomingAudioArchiveItems.length}</strong> 도서 오디오 예정</span>
-          </div>
         </section>
 
         <section className="section audiobook-public-section" aria-labelledby="audiobook-feature-title">
@@ -93,7 +88,7 @@ export function PremiumAudiobookPage() {
             <p className="eyebrow">Audio Library Roadmap</p>
             <h2>출간 도서 오디오 예정 목록</h2>
             <p>
-              아래 도서들은 순차적으로 요약 낭독·부분 낭독·오디오 브리핑으로 제작해 유튜브와 연결할 예정입니다.
+              출간된 도서를 기반으로 요약 낭독·부분 낭독·오디오 브리핑을 지속적으로 제작해 유튜브와 연결할 예정입니다.
             </p>
           </div>
 
