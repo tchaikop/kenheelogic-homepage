@@ -1,137 +1,150 @@
 .membership-compact-section {
-  padding-top: 28px;
-  padding-bottom: 44px;
+  display: flex;
+  justify-content: flex-end;
+  max-width: 1180px;
+  padding-top: 20px;
+  padding-bottom: 34px;
 }
 
 .membership-compact-shell {
   display: grid;
-  grid-template-columns: minmax(0, 1.18fr) minmax(220px, 0.62fr);
-  gap: 26px;
+  width: min(100%, 620px);
+  grid-template-columns: minmax(0, 1fr) 126px;
+  gap: 16px;
   align-items: center;
-  max-width: 1040px;
-  margin: 0 auto;
-  border: 1px solid rgba(255, 80, 96, 0.74);
-  border-radius: 30px;
-  padding: 30px;
+  margin-left: auto;
+  border: 1px solid rgba(255, 80, 96, 0.78);
+  border-radius: 26px;
+  padding: 20px;
   background:
-    radial-gradient(circle at 86% 8%, rgba(255, 55, 76, 0.46), transparent 17rem),
-    radial-gradient(circle at 0% 100%, rgba(255, 128, 82, 0.2), transparent 16rem),
-    linear-gradient(135deg, rgba(94, 8, 27, 0.96), rgba(38, 7, 18, 0.94) 44%, rgba(10, 11, 22, 0.94));
+    radial-gradient(circle at 92% 6%, rgba(255, 55, 76, 0.48), transparent 11rem),
+    radial-gradient(circle at 0% 100%, rgba(255, 128, 82, 0.18), transparent 11rem),
+    linear-gradient(135deg, rgba(105, 9, 31, 0.98), rgba(48, 7, 20, 0.96) 46%, rgba(12, 10, 20, 0.96));
   box-shadow:
-    0 24px 84px rgba(0, 0, 0, 0.46),
-    0 0 44px rgba(255, 55, 76, 0.22),
+    0 20px 70px rgba(0, 0, 0, 0.48),
+    0 0 36px rgba(255, 55, 76, 0.22),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .membership-compact-copy .eyebrow {
+  margin-bottom: 8px;
   color: #ffb0ad;
+  font-size: 0.74rem;
 }
 
 .membership-compact-copy h2 {
+  margin-bottom: 10px;
   color: #fff3ee;
-  font-size: clamp(2rem, 3.3vw, 3rem);
-  text-shadow: 0 0 24px rgba(255, 55, 76, 0.28);
+  font-size: clamp(1.48rem, 2.2vw, 2.05rem);
+  letter-spacing: -0.04em;
+  text-shadow: 0 0 24px rgba(255, 55, 76, 0.3);
 }
 
 .membership-compact-lead {
-  max-width: 760px;
+  max-width: 430px;
+  margin-bottom: 0;
   color: #ffd4cc;
-  line-height: 1.72;
+  font-size: 0.95rem;
+  line-height: 1.62;
 }
 
 .membership-compact-benefits {
   display: grid;
-  gap: 14px;
-  margin-top: 20px;
-  margin-bottom: 20px;
+  gap: 9px;
+  margin-top: 14px;
+  margin-bottom: 14px;
 }
 
 .membership-compact-benefit {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 14px;
+  gap: 10px;
   align-items: start;
-  border: 1px solid rgba(255, 107, 116, 0.52);
-  border-radius: 22px;
-  padding: 17px 19px;
+  border: 1px solid rgba(255, 107, 116, 0.48);
+  border-radius: 17px;
+  padding: 11px 12px;
   background:
-    radial-gradient(circle at 0% 0%, rgba(255, 112, 122, 0.24), transparent 12rem),
-    linear-gradient(135deg, rgba(122, 16, 38, 0.76), rgba(35, 10, 22, 0.88));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 22px rgba(255, 55, 76, 0.12);
+    radial-gradient(circle at 0% 0%, rgba(255, 112, 122, 0.22), transparent 8rem),
+    linear-gradient(135deg, rgba(126, 15, 39, 0.76), rgba(35, 10, 22, 0.88));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 18px rgba(255, 55, 76, 0.1);
 }
 
 .membership-compact-benefit span {
   display: inline-flex;
-  min-width: 44px;
-  height: 44px;
+  min-width: 34px;
+  height: 34px;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(255, 206, 160, 0.72);
-  border-radius: 14px;
+  border: 1px solid rgba(255, 206, 160, 0.7);
+  border-radius: 11px;
   background: linear-gradient(135deg, #b41535, #6f1029 58%, rgba(228, 189, 106, 0.26));
   color: #fff1d6;
-  font-size: 0.86rem;
+  font-size: 0.72rem;
   font-weight: 950;
-  box-shadow: 0 0 22px rgba(255, 55, 76, 0.28);
+  box-shadow: 0 0 18px rgba(255, 55, 76, 0.24);
 }
 
 .membership-compact-benefit h3 {
-  margin-bottom: 6px;
+  margin-bottom: 4px;
   color: #fff6f1;
-  font-size: clamp(1.05rem, 1.4vw, 1.22rem);
+  font-size: 0.98rem;
 }
 
 .membership-compact-benefit p {
   margin: 0;
   color: #ffd6cf;
-  line-height: 1.66;
+  font-size: 0.84rem;
+  line-height: 1.52;
 }
 
 .membership-main-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 230px;
-  border: 1px solid rgba(255, 210, 151, 0.72);
+  min-width: 190px;
+  border: 1px solid rgba(255, 210, 151, 0.74);
   border-radius: 999px;
-  padding: 14px 20px;
+  padding: 11px 16px;
   background: linear-gradient(135deg, #cf163e, #7f142e 58%, rgba(228, 189, 106, 0.28));
   color: #fff4d6;
+  font-size: 0.92rem;
   font-weight: 950;
   box-shadow:
-    0 0 34px rgba(255, 55, 76, 0.3),
+    0 0 30px rgba(255, 55, 76, 0.32),
     inset 0 1px 0 rgba(255, 255, 255, 0.14);
   transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .membership-main-cta:hover {
   transform: translateY(-2px);
-  border-color: rgba(255, 230, 190, 0.92);
-  box-shadow: 0 0 44px rgba(255, 55, 76, 0.42), 0 0 28px rgba(228, 189, 106, 0.18);
+  border-color: rgba(255, 230, 190, 0.94);
+  box-shadow: 0 0 40px rgba(255, 55, 76, 0.44), 0 0 28px rgba(228, 189, 106, 0.18);
 }
 
 .membership-compact-visual {
   display: grid;
-  gap: 14px;
+  gap: 9px;
   justify-items: center;
-  padding: 14px;
+  align-self: stretch;
+  align-content: center;
+  padding: 0;
 }
 
 .membership-ip-emblem {
   position: relative;
   display: grid;
-  width: 210px;
-  height: 210px;
+  width: 118px;
+  height: 118px;
   place-items: center;
-  border: 1px solid rgba(255, 118, 126, 0.66);
+  border: 1px solid rgba(255, 118, 126, 0.72);
   border-radius: 50%;
   background:
-    radial-gradient(circle, rgba(255, 55, 76, 0.44), transparent 58%),
+    radial-gradient(circle, rgba(255, 55, 76, 0.46), transparent 58%),
     radial-gradient(circle at 72% 24%, rgba(255, 205, 124, 0.24), transparent 30%),
-    linear-gradient(135deg, rgba(128, 12, 36, 0.86), rgba(18, 8, 20, 0.94));
+    linear-gradient(135deg, rgba(128, 12, 36, 0.88), rgba(18, 8, 20, 0.96));
   box-shadow:
-    inset 0 0 48px rgba(255, 55, 76, 0.18),
-    0 0 42px rgba(255, 55, 76, 0.24);
+    inset 0 0 34px rgba(255, 55, 76, 0.18),
+    0 0 36px rgba(255, 55, 76, 0.28);
 }
 
 .membership-ip-emblem::before,
@@ -143,88 +156,90 @@
 }
 
 .membership-ip-emblem::before {
-  inset: 22px;
+  inset: 13px;
 }
 
 .membership-ip-emblem::after {
-  inset: 46px;
+  inset: 27px;
   border-color: rgba(255, 214, 158, 0.34);
 }
 
 .emblem-core {
   z-index: 2;
   display: grid;
-  width: 78px;
-  height: 78px;
+  width: 48px;
+  height: 48px;
   place-items: center;
-  border: 1px solid rgba(255, 214, 158, 0.78);
-  border-radius: 24px;
+  border: 1px solid rgba(255, 214, 158, 0.8);
+  border-radius: 16px;
   background: linear-gradient(135deg, #c9143a, #6e1028 62%, #15111e);
   color: #fff4d6;
-  font-size: 1.55rem;
+  font-size: 1rem;
   font-weight: 950;
   letter-spacing: 0.04em;
-  box-shadow: 0 0 30px rgba(255, 55, 76, 0.36);
+  box-shadow: 0 0 24px rgba(255, 55, 76, 0.34);
 }
 
 .emblem-doc {
   position: absolute;
-  left: 44px;
-  top: 48px;
-  width: 44px;
-  height: 58px;
-  border: 2px solid rgba(255, 218, 182, 0.9);
-  border-radius: 10px;
+  left: 21px;
+  top: 27px;
+  width: 27px;
+  height: 35px;
+  border: 1.6px solid rgba(255, 218, 182, 0.9);
+  border-radius: 7px;
   background: rgba(120, 12, 34, 0.46);
 }
 
 .emblem-doc::before,
 .emblem-doc::after {
   position: absolute;
-  left: 10px;
-  width: 22px;
-  height: 2px;
+  left: 6px;
+  width: 14px;
+  height: 1.6px;
   border-radius: 999px;
   background: rgba(255, 218, 182, 0.9);
   content: '';
 }
 
 .emblem-doc::before {
-  top: 18px;
+  top: 11px;
 }
 
 .emblem-doc::after {
-  top: 31px;
+  top: 19px;
 }
 
 .emblem-rise {
   position: absolute;
-  right: 42px;
-  bottom: 52px;
-  width: 56px;
-  height: 44px;
-  border-right: 4px solid #ff455d;
-  border-top: 4px solid #ff455d;
+  right: 22px;
+  bottom: 29px;
+  width: 31px;
+  height: 25px;
+  border-right: 3px solid #ff455d;
+  border-top: 3px solid #ff455d;
   transform: rotate(-18deg);
-  filter: drop-shadow(0 0 15px rgba(255, 55, 76, 0.58));
+  filter: drop-shadow(0 0 12px rgba(255, 55, 76, 0.58));
 }
 
 .emblem-rise::after {
   position: absolute;
-  right: -8px;
-  top: -10px;
-  width: 14px;
-  height: 14px;
-  border-top: 4px solid #ff455d;
-  border-right: 4px solid #ff455d;
+  right: -6px;
+  top: -8px;
+  width: 10px;
+  height: 10px;
+  border-top: 3px solid #ff455d;
+  border-right: 3px solid #ff455d;
   content: '';
 }
 
 .membership-compact-visual strong {
+  max-width: 120px;
   text-align: center;
   color: #ffd8cf;
-  font-size: 0.96rem;
-  letter-spacing: 0.02em;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
   text-shadow: 0 0 18px rgba(255, 55, 76, 0.28);
 }
 
@@ -400,6 +415,7 @@
 
   .membership-compact-shell {
     grid-template-columns: 1fr;
+    width: min(100%, 680px);
   }
 
   .membership-compact-visual {
@@ -409,8 +425,13 @@
 }
 
 @media (max-width: 640px) {
+  .membership-compact-section {
+    justify-content: center;
+  }
+
   .membership-compact-shell {
-    padding: 22px;
+    grid-template-columns: 1fr;
+    padding: 20px;
     border-radius: 24px;
   }
 
