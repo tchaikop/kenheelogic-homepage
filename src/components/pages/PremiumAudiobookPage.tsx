@@ -93,18 +93,17 @@ export function PremiumAudiobookPage() {
             <p className="eyebrow">Audio Library Roadmap</p>
             <h2>출간 도서 오디오 예정 목록</h2>
             <p>
-              아래 도서들은 순차적으로 요약 낭독·부분 낭독·오디오 브리핑으로 제작해 유튜브와 연결할 예정입니다. 완성된 콘텐츠는 상태를 ‘재생’으로 바꾸고 유튜브 링크를 연결하면 됩니다.
+              아래 도서들은 순차적으로 요약 낭독·부분 낭독·오디오 브리핑으로 제작해 유튜브와 연결할 예정입니다.
             </p>
           </div>
 
           <div className="audio-archive-grid" aria-label="출간 도서 오디오 아카이브 목록">
-            {upcomingAudioArchiveItems.map((item, index) => (
-              <article className={`audio-archive-card audio-archive-card-${item.status}`} key={item.id}>
+            {coverFiles.map((fileName, index) => (
+              <article className="audio-archive-card audio-archive-card-preparing" key={fileName}>
                 <div className="audio-archive-cover">
-                  <img src={getCoverPath(index)} alt={`${item.title} 표지`} />
+                  <img src={getCoverPath(index)} alt="오디오 예정 도서 표지" />
                 </div>
-                <div className="audio-archive-card-copy">
-                  <h3>{item.title}</h3>
+                <div className="audio-archive-card-copy compact">
                   <span className="audio-archive-disabled-button">준비중</span>
                 </div>
               </article>
