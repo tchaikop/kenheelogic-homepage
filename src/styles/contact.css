@@ -1,10 +1,11 @@
 .contact-section {
+  padding-top: 132px !important;
   text-align: center;
 }
 
 .contact-heading {
   max-width: none !important;
-  margin: 0 auto 28px !important;
+  margin: 0 auto 44px !important;
   color: var(--color-accent) !important;
   font-size: clamp(1.35rem, 2.4vw, 2.35rem) !important;
   font-weight: 950 !important;
