@@ -2,6 +2,31 @@
   max-width: 880px;
 }
 
+.archive-action-guide {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.archive-action-guide span {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(66, 215, 255, 0.26);
+  border-radius: 999px;
+  padding: 8px 11px;
+  background: rgba(66, 215, 255, 0.08);
+  color: #c9f6ff;
+  font-size: 0.82rem;
+  font-weight: 950;
+}
+
+.archive-action-guide span:first-child {
+  border-color: rgba(228, 189, 106, 0.44);
+  background: rgba(228, 189, 106, 0.1);
+  color: #fff0bd;
+}
+
 #books .card-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
@@ -21,6 +46,23 @@
   background: rgba(7, 13, 24, 0.82);
   box-shadow: 0 20px 58px rgba(0, 0, 0, 0.34), 0 0 24px rgba(66, 215, 255, 0.08);
   transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.book-cover-link::before {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 2;
+  border: 1px solid rgba(228, 189, 106, 0.55);
+  border-radius: 999px;
+  padding: 7px 10px;
+  content: '클릭 가능';
+  background: rgba(5, 10, 20, 0.78);
+  color: #fff0bd;
+  font-size: 0.74rem;
+  font-weight: 1000;
+  box-shadow: 0 0 20px rgba(228, 189, 106, 0.16);
+  backdrop-filter: blur(10px);
 }
 
 .book-cover-link:hover {
@@ -50,14 +92,13 @@
   border-radius: 18px;
   padding: 18px;
   background: linear-gradient(180deg, transparent 0 44%, rgba(2, 7, 13, 0.42) 64%, rgba(2, 7, 13, 0.92) 100%);
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 180ms ease, transform 180ms ease;
+  opacity: 1;
+  transform: translateY(0);
+  transition: background 180ms ease;
 }
 
 .book-cover-link:hover .book-cover-overlay {
-  opacity: 1;
-  transform: translateY(0);
+  background: linear-gradient(180deg, transparent 0 34%, rgba(2, 7, 13, 0.5) 58%, rgba(2, 7, 13, 0.96) 100%);
 }
 
 .book-cover-author {
