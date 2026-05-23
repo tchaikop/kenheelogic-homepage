@@ -1,0 +1,48 @@
+.audio-feature-card {
+  align-items: center;
+}
+
+.audio-feature-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: min(100%, 280px);
+  margin: 0 auto;
+}
+
+.audio-feature-cover img {
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+}
+
+.audio-archive-cover-sprite {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  background: #050a12;
+}
+
+.audio-archive-cover-sprite img {
+  position: absolute;
+  width: 700%;
+  max-width: none;
+  height: 600%;
+  object-fit: fill;
+  transform: translate(
+    calc(var(--cover-col, 0) * -14.285714%),
+    calc(var(--cover-row, 0) * -16.666667%)
+  );
+  transform-origin: top left;
+  filter: saturate(0.96) brightness(0.9);
+}
+
+.audio-archive-cover-sprite::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: linear-gradient(180deg, transparent 50%, rgba(2, 7, 13, 0.38) 100%);
+  pointer-events: none;
+}
