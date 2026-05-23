@@ -4,6 +4,7 @@ export type AudioArchiveItem = {
   status: 'ready' | 'preparing';
   statusLabel: string;
   description: string;
+  coverSrc?: string;
   youtubeUrl?: string;
 };
 
@@ -14,15 +15,16 @@ export const audioArchiveItems: AudioArchiveItem[] = [
     status: 'ready',
     statusLabel: '재생',
     description: '장시간 부분 낭독 · 약 1시간 30분',
+    coverSrc: '/images/books/cho-fate-attitude.jpg',
     youtubeUrl: 'https://www.youtube.com/watch?v=LmSFicoTz0I&t=4s',
   },
   { id: 'audio-01', title: 'AI가 AI를 먹는다', status: 'preparing', statusLabel: '준비중', description: '오디오 브리핑 제작 예정' },
   { id: 'audio-02', title: 'AI는 지금 거짓말 중', status: 'preparing', statusLabel: '준비중', description: '오디오 브리핑 제작 예정' },
   { id: 'audio-03', title: 'AI라는 복수의 도구', status: 'preparing', statusLabel: '준비중', description: '오디오 브리핑 제작 예정' },
   { id: 'audio-04', title: 'AI를 꾸짖어라', status: 'preparing', statusLabel: '준비중', description: '오디오 브리핑 제작 예정' },
-  { id: 'audio-05', title: 'AI와 함께 특허사냥', status: 'preparing', statusLabel: '준비중', description: '오디오 브리핑 제작 예정' },
+  { id: 'audio-05', title: 'AI와 함께 특허 사냥을 시작하라', status: 'preparing', statusLabel: '준비중', description: '오디오 브리핑 제작 예정', coverSrc: '/images/books/cho-ai-patent-hunt.jpg' },
   { id: 'audio-06', title: '가짜 금의 종말', status: 'preparing', statusLabel: '준비중', description: '오디오 브리핑 제작 예정' },
-  { id: 'audio-07', title: '2026년 11월, 주식시장 대폭락', status: 'preparing', statusLabel: '준비중', description: '오디오 브리핑 제작 예정' },
+  { id: 'audio-07', title: '2026년 11월, 주식시장 대폭락', status: 'preparing', statusLabel: '준비중', description: '오디오 브리핑 제작 예정', coverSrc: '/images/books/cho-2026-market-crash.jpg' },
   { id: 'audio-08', title: '신용 등급의 종말', status: 'preparing', statusLabel: '준비중', description: '오디오 브리핑 제작 예정' },
   { id: 'audio-09', title: '무임승차라는 거짓말', status: 'preparing', statusLabel: '준비중', description: '오디오 브리핑 제작 예정' },
   { id: 'audio-10', title: '중년의 자살', status: 'preparing', statusLabel: '준비중', description: '오디오 브리핑 제작 예정' },
