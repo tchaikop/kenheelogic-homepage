@@ -2,6 +2,7 @@ import { AudioSampleCard } from '../cards/AudioSampleCard';
 import { audioSamples } from '../../data/audioSamples';
 import { Footer } from '../layout/Footer';
 import { Header } from '../layout/Header';
+import { BackToPreviousLink } from '../navigation/BackToPreviousLink';
 import { PremiumPreviewFrame } from '../premium/PremiumPreviewFrame';
 
 export function PremiumAudiobookPage() {
@@ -10,9 +11,7 @@ export function PremiumAudiobookPage() {
       <Header />
       <main>
         <section className="section premium-ip-hero premium-audiobook-hero">
-          <a className="premium-ip-back-link" href="/">
-            ← 홈으로 돌아가기
-          </a>
+          <BackToPreviousLink fallbackHref="/#audio" className="premium-ip-back-link" />
           <p className="eyebrow">Premium Audio Archive</p>
           <h1>프리미엄 오디오 아카이브</h1>
           <p className="premium-ip-lead">
@@ -26,7 +25,7 @@ export function PremiumAudiobookPage() {
         </section>
 
         <section className="section" aria-labelledby="audiobook-samples-title">
-          <PremiumPreviewFrame previewKey="audioArchive">
+          <PremiumPreviewFrame previewKey="audioArchive" fallbackHref="/#audio">
             <div className="premium-audiobook-feature" aria-labelledby="audiobook-feature-title">
               <div className="premium-audiobook-cover-wrap">
                 <img src="/images/books/cho-fate-attitude.jpg" alt="결정된 운명, 결정되지 않은 태도 표지" />
