@@ -1,5 +1,6 @@
 import { Footer } from '../layout/Footer';
 import { Header } from '../layout/Header';
+import { BackToPreviousLink } from '../navigation/BackToPreviousLink';
 
 export function PlatformDemoPreviewPage() {
   return (
@@ -16,9 +17,7 @@ export function PlatformDemoPreviewPage() {
             <div className="platform-interaction-shield" aria-hidden="true" />
             <div className="platform-center-lock" role="note">
               <h1>프리미엄 회원 전용 코너</h1>
-              <a href="/" className="platform-center-home-link">
-                홈으로 돌아가기
-              </a>
+              <BackToPreviousLink fallbackHref="/#ip-engine-core" className="platform-center-home-link" />
             </div>
           </div>
         </section>
