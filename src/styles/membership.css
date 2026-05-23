@@ -1,9 +1,82 @@
-.membership-heading-row {
+.membership-compact-section {
+  padding-top: 28px;
+  padding-bottom: 44px;
+}
+
+.membership-compact-shell {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 24px;
-  align-items: end;
-  max-width: none;
+  grid-template-columns: minmax(0, 1.18fr) minmax(220px, 0.62fr);
+  gap: 26px;
+  align-items: center;
+  max-width: 1040px;
+  margin: 0 auto;
+  border: 1px solid rgba(255, 91, 104, 0.34);
+  border-radius: 28px;
+  padding: 28px;
+  background:
+    radial-gradient(circle at 96% 8%, rgba(255, 77, 94, 0.2), transparent 17rem),
+    radial-gradient(circle at 0% 100%, rgba(228, 189, 106, 0.1), transparent 14rem),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.016)),
+    rgba(12, 8, 18, 0.9);
+  box-shadow: 0 22px 76px rgba(0, 0, 0, 0.34), 0 0 34px rgba(255, 77, 94, 0.1);
+}
+
+.membership-compact-copy h2 {
+  color: #f8fbff;
+  font-size: clamp(2rem, 3.3vw, 3rem);
+}
+
+.membership-compact-lead {
+  max-width: 760px;
+  color: #d7cbd0;
+  line-height: 1.72;
+}
+
+.membership-compact-benefits {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.membership-compact-benefit {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  border: 1px solid rgba(255, 91, 104, 0.18);
+  border-radius: 20px;
+  padding: 16px 18px;
+  background:
+    linear-gradient(135deg, rgba(255, 77, 94, 0.12), rgba(228, 189, 106, 0.045)),
+    rgba(10, 12, 24, 0.72);
+}
+
+.membership-compact-benefit span {
+  display: inline-flex;
+  min-width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 91, 104, 0.52);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(122, 18, 38, 0.95), rgba(228, 189, 106, 0.18));
+  color: #ffe0d6;
+  font-size: 0.84rem;
+  font-weight: 950;
+  box-shadow: 0 0 18px rgba(255, 77, 94, 0.14);
+}
+
+.membership-compact-benefit h3 {
+  margin-bottom: 6px;
+  color: #fff4ef;
+  font-size: clamp(1.05rem, 1.4vw, 1.22rem);
+}
+
+.membership-compact-benefit p {
+  margin: 0;
+  color: #c8bbc0;
+  line-height: 1.66;
 }
 
 .membership-main-cta {
@@ -21,69 +94,133 @@
   transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 
+.membership-red-cta {
+  border-color: rgba(255, 91, 104, 0.62);
+  background: linear-gradient(135deg, rgba(138, 24, 46, 0.9), rgba(228, 189, 106, 0.24));
+  color: #fff4d6;
+  box-shadow: 0 0 30px rgba(255, 77, 94, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
 .membership-main-cta:hover {
   transform: translateY(-2px);
-  border-color: rgba(228, 189, 106, 0.75);
-  box-shadow: 0 0 36px rgba(228, 189, 106, 0.22), 0 0 24px rgba(66, 215, 255, 0.12);
+  border-color: rgba(255, 130, 142, 0.86);
+  box-shadow: 0 0 38px rgba(255, 77, 94, 0.25), 0 0 24px rgba(228, 189, 106, 0.12);
 }
 
-.membership-benefit-grid {
+.membership-compact-visual {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: 14px;
+  justify-items: center;
+  padding: 14px;
 }
 
-.membership-benefit-card {
+.membership-ip-emblem {
   position: relative;
-  overflow: hidden;
-  min-height: 220px;
-  border: 1px solid rgba(66, 215, 255, 0.18);
-  border-radius: 26px;
-  padding: 24px;
+  display: grid;
+  width: 210px;
+  height: 210px;
+  place-items: center;
+  border: 1px solid rgba(255, 91, 104, 0.26);
+  border-radius: 50%;
   background:
-    radial-gradient(circle at 12% 0%, rgba(66, 215, 255, 0.12), transparent 15rem),
-    linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.018)),
-    rgba(7, 13, 24, 0.84);
-  box-shadow: 0 18px 54px rgba(0, 0, 0, 0.28), 0 0 22px rgba(66, 215, 255, 0.06);
-  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    radial-gradient(circle, rgba(255, 77, 94, 0.18), transparent 58%),
+    radial-gradient(circle at 72% 24%, rgba(228, 189, 106, 0.16), transparent 30%),
+    rgba(7, 10, 20, 0.78);
+  box-shadow: inset 0 0 42px rgba(255, 77, 94, 0.1), 0 0 36px rgba(255, 77, 94, 0.12);
 }
 
-.membership-benefit-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(66, 215, 255, 0.38);
-  box-shadow: 0 24px 74px rgba(0, 0, 0, 0.38), 0 0 28px rgba(66, 215, 255, 0.14);
-}
-
-.membership-benefit-card::after {
+.membership-ip-emblem::before,
+.membership-ip-emblem::after {
   position: absolute;
-  right: -58px;
-  bottom: -70px;
-  width: 150px;
-  height: 150px;
-  border: 1px solid rgba(228, 189, 106, 0.14);
+  border: 1px solid rgba(255, 130, 142, 0.18);
   border-radius: 50%;
   content: '';
-  background: radial-gradient(circle, rgba(228, 189, 106, 0.1), transparent 64%);
 }
 
-.membership-benefit-card span {
-  display: inline-flex;
-  margin-bottom: 18px;
-  color: #fff0bd;
-  font-size: 0.78rem;
+.membership-ip-emblem::before {
+  inset: 22px;
+}
+
+.membership-ip-emblem::after {
+  inset: 46px;
+  border-color: rgba(228, 189, 106, 0.2);
+}
+
+.emblem-core {
+  z-index: 2;
+  display: grid;
+  width: 76px;
+  height: 76px;
+  place-items: center;
+  border: 1px solid rgba(228, 189, 106, 0.58);
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(120, 15, 34, 0.94), rgba(9, 17, 30, 0.92));
+  color: #fff2cf;
+  font-size: 1.5rem;
   font-weight: 950;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  box-shadow: 0 0 26px rgba(255, 77, 94, 0.22);
 }
 
-.membership-benefit-card h3 {
-  color: #f5fbff;
-  font-size: clamp(1.2rem, 1.5vw, 1.42rem);
+.emblem-doc {
+  position: absolute;
+  left: 44px;
+  top: 48px;
+  width: 44px;
+  height: 58px;
+  border: 2px solid rgba(255, 226, 188, 0.72);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
 }
 
-.membership-benefit-card p {
-  color: #b8c9da;
-  line-height: 1.72;
+.emblem-doc::before,
+.emblem-doc::after {
+  position: absolute;
+  left: 10px;
+  width: 22px;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 226, 188, 0.72);
+  content: '';
+}
+
+.emblem-doc::before {
+  top: 18px;
+}
+
+.emblem-doc::after {
+  top: 31px;
+}
+
+.emblem-rise {
+  position: absolute;
+  right: 42px;
+  bottom: 52px;
+  width: 56px;
+  height: 44px;
+  border-right: 4px solid #ff7a86;
+  border-top: 4px solid #ff7a86;
+  transform: rotate(-18deg);
+  filter: drop-shadow(0 0 12px rgba(255, 77, 94, 0.32));
+}
+
+.emblem-rise::after {
+  position: absolute;
+  right: -8px;
+  top: -10px;
+  width: 14px;
+  height: 14px;
+  border-top: 4px solid #ff7a86;
+  border-right: 4px solid #ff7a86;
+  content: '';
+  transform: rotate(0deg);
+}
+
+.membership-compact-visual strong {
+  text-align: center;
+  color: #ffd7c8;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
 }
 
 .membership-pricing-grid {
@@ -268,15 +405,37 @@
 }
 
 @media (max-width: 1080px) {
-  .membership-heading-row,
   .membership-pricing-grid,
   .membership-checkout-layout,
-  .membership-guide-grid,
-  .membership-benefit-grid {
+  .membership-guide-grid {
     grid-template-columns: 1fr;
   }
 
   .membership-main-cta {
+    width: fit-content;
+  }
+
+  .membership-compact-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .membership-compact-visual {
+    order: -1;
+    padding-top: 4px;
+  }
+}
+
+@media (max-width: 640px) {
+  .membership-compact-shell {
+    padding: 22px;
+    border-radius: 24px;
+  }
+
+  .membership-compact-benefit {
+    grid-template-columns: 1fr;
+  }
+
+  .membership-compact-benefit span {
     width: fit-content;
   }
 }
