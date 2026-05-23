@@ -5,7 +5,7 @@ export const collaboration = {
     '전자책 출간부터 오디오·영상 콘텐츠, 홈페이지 구축, 특허 기반 사업화까지 실제 실행 중심의 협업을 진행합니다.',
   cta: '협업 문의하기',
   image: {
-    src: '/images/collaboration-consulting.svg',
+    src: '/images/collaboration-consulting.png',
     alt: '캔히로직 협업 상담 이미지',
   },
   flow: [
