@@ -1,19 +1,53 @@
-import type { SyntheticEvent } from 'react';
-
 import { featuredAudioArchiveItem, upcomingAudioArchiveItems } from '../../data/audioArchive';
 import { Footer } from '../layout/Footer';
 import { Header } from '../layout/Header';
 import { BackToPreviousLink } from '../navigation/BackToPreviousLink';
 
-function getCoverPath(index: number, extension = 'jpg') {
-  return `/images/audiobooks/${String(index + 1).padStart(2, '0')}.${extension}`;
-}
+const coverFiles = [
+  '01.jpg',
+  '02.jpg',
+  '03.jpg',
+  '04.jpg',
+  '05.png',
+  '06.jpg',
+  '07.jpg',
+  '08.jpg',
+  '09.jpg',
+  '10.jpg',
+  '12.jpg',
+  '13.jpg',
+  '14.jpg',
+  '15.jpg',
+  '16.jpg',
+  '17.jpg',
+  '18.jpg',
+  '19.jpg',
+  '20.jpg',
+  '21.jpg',
+  '22.jpg',
+  '23.jpg',
+  '24.jpg',
+  '25.png',
+  '26.jpg',
+  '27.jpg',
+  '27.png',
+  '28.jpg',
+  '29.jpg',
+  '30.jpg',
+  '31.jpg',
+  '32.jpg',
+  '33.jpg',
+  '34.jpg',
+  '35.jpg',
+  '36.jpg',
+  '37.jpg',
+  '38.jpg',
+  '39.jpg',
+  '40.jpg',
+];
 
-function handleCoverError(event: SyntheticEvent<HTMLImageElement>, index: number) {
-  const image = event.currentTarget;
-  if (image.dataset.fallbackTried === 'true') return;
-  image.dataset.fallbackTried = 'true';
-  image.src = getCoverPath(index, 'png');
+function getCoverPath(index: number) {
+  return `/images/audiobooks/${coverFiles[index]}`;
 }
 
 export function PremiumAudiobookPage() {
@@ -39,7 +73,6 @@ export function PremiumAudiobookPage() {
           <div className="audio-feature-card" aria-labelledby="audiobook-feature-title">
             <div className="audio-feature-cover">
               <img src={featuredAudioArchiveItem.coverSrc} alt="대표 공개 낭독 콘텐츠 표지" />
-              <span>{featuredAudioArchiveItem.statusLabel}</span>
             </div>
             <div className="audio-feature-copy">
               <p className="eyebrow">Featured Public Reading</p>
@@ -68,23 +101,11 @@ export function PremiumAudiobookPage() {
             {upcomingAudioArchiveItems.map((item, index) => (
               <article className={`audio-archive-card audio-archive-card-${item.status}`} key={item.id}>
                 <div className="audio-archive-cover">
-                  <img
-                    src={item.coverSrc ?? getCoverPath(index)}
-                    alt={`${item.title} 표지`}
-                    onError={(event) => handleCoverError(event, index)}
-                  />
-                  <span className="audio-archive-status">{item.statusLabel}</span>
+                  <img src={getCoverPath(index)} alt={`${item.title} 표지`} />
                 </div>
                 <div className="audio-archive-card-copy">
                   <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                  {item.status === 'ready' && item.youtubeUrl ? (
-                    <a href={item.youtubeUrl} target="_blank" rel="noreferrer">
-                      재생하기 <span aria-hidden="true">→</span>
-                    </a>
-                  ) : (
-                    <span className="audio-archive-disabled-button">준비중</span>
-                  )}
+                  <span className="audio-archive-disabled-button">준비중</span>
                 </div>
               </article>
             ))}
