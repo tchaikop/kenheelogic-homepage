@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 
 import { Header } from '../layout/Header';
 import { Footer } from '../layout/Footer';
+import { BackToPreviousLink } from '../navigation/BackToPreviousLink';
 import { PremiumPreviewFrame } from '../premium/PremiumPreviewFrame';
 
 const patentNumber = '10-2026-0020536';
@@ -82,9 +83,7 @@ export function SpecificationPlatformConceptPage() {
       <main>
         <section className='section platform-concept-hero'>
           <div className='platform-concept-hero-actions'>
-            <a className='premium-ip-back-link' href='/'>
-              ← 홈으로 돌아가기
-            </a>
+            <BackToPreviousLink fallbackHref='/#ip-engine-core' className='premium-ip-back-link' />
             <a className='platform-hero-platform-link' href='/premium/platform-demo'>
               플랫폼으로 연결하기
               <span aria-hidden='true'>→</span>
@@ -99,7 +98,7 @@ export function SpecificationPlatformConceptPage() {
         </section>
 
         <section className='section platform-concept-premium-shell' aria-label='플랫폼 설계 개념'>
-          <PremiumPreviewFrame previewKey='specificationPlatform'>
+          <PremiumPreviewFrame previewKey='specificationPlatform' fallbackHref='/#ip-engine-core'>
             <section className='platform-concept-section platform-process-section'>
               <div className='section-heading compact-heading'>
                 <p className='eyebrow'>Architecture Flow</p>
