@@ -42,6 +42,7 @@ export function BoardPage() {
                     <th>작성일</th>
                     <th>조회</th>
                     <th>상태</th>
+                    <th>열람</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -50,13 +51,16 @@ export function BoardPage() {
                       <td className="board-no">{row.no}</td>
                       <td>{row.type}</td>
                       <td className="board-title-cell">
-                        <a href={'/board/' + row.id}>{row.title}</a>
+                        <a href={`/board/${row.id}`}>{row.title}</a>
                         <span>{row.summary}</span>
                       </td>
                       <td>{row.author}</td>
                       <td>{row.date}</td>
                       <td>{row.views}</td>
                       <td><em>{row.status}</em></td>
+                      <td>
+                        <a className="board-read-link" href={`/board/${row.id}`}>열람</a>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
