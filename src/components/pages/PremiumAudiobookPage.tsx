@@ -3,6 +3,9 @@ import { Footer } from '../layout/Footer';
 import { Header } from '../layout/Header';
 import { BackToPreviousLink } from '../navigation/BackToPreviousLink';
 
+const coveredAudioItems = upcomingAudioArchiveItems.filter((item) => item.coverSrc);
+const pendingAudioItems = upcomingAudioArchiveItems.filter((item) => !item.coverSrc);
+
 export function PremiumAudiobookPage() {
   return (
     <div className="page-shell premium-ip-page premium-audiobook-page" id="top">
@@ -18,7 +21,7 @@ export function PremiumAudiobookPage() {
           <div className="premium-ip-metrics" aria-label="오디오 아카이브 요약">
             <span><strong>01</strong> 공개 낭독 영상</span>
             <span><strong>YouTube</strong> 재생 연결</span>
-            <span><strong>Archive</strong> 도서별 순차 공개</span>
+            <span><strong>{upcomingAudioArchiveItems.length}</strong> 도서 오디오 예정</span>
           </div>
         </section>
 
@@ -45,24 +48,17 @@ export function PremiumAudiobookPage() {
 
           <div className="section-heading audio-library-heading">
             <p className="eyebrow">Audio Library Roadmap</p>
-            <h2>출간 도서 오디오 예정 목록</h2>
+            <h2>표지가 연결된 오디오 예정 도서</h2>
             <p>
-              아래 도서들은 순차적으로 요약 낭독·부분 낭독·오디오 브리핑으로 제작해 유튜브와 연결할 예정입니다. 완성된 콘텐츠는 상태를 ‘재생’으로 바꾸고 유튜브 링크를 연결하면 됩니다.
+              현재 홈페이지 자산에 표지가 연결된 도서만 카드로 노출합니다. 나머지 도서는 아래 ‘준비중 도서 목록’에 모아두고, 표지 파일이 연결되는 즉시 카드 영역으로 올라옵니다.
             </p>
           </div>
 
-          <div className="audio-archive-grid" aria-label="출간 도서 오디오 아카이브 목록">
-            {upcomingAudioArchiveItems.map((item) => (
+          <div className="audio-archive-grid" aria-label="표지가 연결된 출간 도서 오디오 아카이브 목록">
+            {coveredAudioItems.map((item) => (
               <article className={`audio-archive-card audio-archive-card-${item.status}`} key={item.id}>
                 <div className="audio-archive-cover">
-                  {item.coverSrc ? (
-                    <img src={item.coverSrc} alt={`${item.title} 표지`} />
-                  ) : (
-                    <div className="audio-archive-cover-placeholder" aria-hidden="true">
-                      <span>KenheeLogic Audio</span>
-                      <strong>{item.title}</strong>
-                    </div>
-                  )}
+                  <img src={item.coverSrc} alt={`${item.title} 표지`} />
                   <span className="audio-archive-status">{item.statusLabel}</span>
                 </div>
                 <div className="audio-archive-card-copy">
@@ -78,6 +74,19 @@ export function PremiumAudiobookPage() {
                 </div>
               </article>
             ))}
+          </div>
+
+          <div className="audio-pending-panel" aria-label="오디오 제작 예정 도서 목록">
+            <div>
+              <p className="eyebrow">Coming Soon</p>
+              <h2>오디오 제작 예정 도서 {pendingAudioItems.length}권</h2>
+              <p>표지 파일 연결 전까지는 카드로 도배하지 않고, 제작 예정 목록으로 정리합니다.</p>
+            </div>
+            <div className="audio-pending-chip-grid">
+              {pendingAudioItems.map((item) => (
+                <span key={item.id}>{item.title}</span>
+              ))}
+            </div>
           </div>
         </section>
       </main>
