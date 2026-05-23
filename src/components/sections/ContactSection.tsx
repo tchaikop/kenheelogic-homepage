@@ -3,7 +3,7 @@ import { contactInfo } from '../../data/contact';
 export function ContactSection() {
   return (
     <section className="section contact-section" id={contactInfo.sectionId} aria-labelledby="contact-title">
-      <h2 id="contact-title">{contactInfo.title}</h2>
+      <p className="eyebrow" id="contact-title">{contactInfo.eyebrow}</p>
       <div className="contact-card">
         <a href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a>
       </div>
