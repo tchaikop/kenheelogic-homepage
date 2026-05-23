@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
 import { premiumPreviewCopy, type PremiumPreviewKey } from '../../data/premiumPreview';
+import { BackToPreviousLink } from '../navigation/BackToPreviousLink';
 
 function isDeployPreviewReviewMode() {
   if (typeof window === 'undefined') {
@@ -17,10 +18,12 @@ export function PremiumPreviewFrame({
   previewKey,
   children,
   clearPreview = false,
+  fallbackHref = '/',
 }: {
   previewKey: PremiumPreviewKey;
   children: ReactNode;
   clearPreview?: boolean;
+  fallbackHref?: string;
 }) {
   const copy = premiumPreviewCopy[previewKey];
   const reviewMode = isDeployPreviewReviewMode();
@@ -30,9 +33,7 @@ export function PremiumPreviewFrame({
       {!reviewMode && (
         <div className='premium-preview-floating-notice' role='note' aria-label={copy.status}>
           <h2>프리미엄 회원 전용 공간</h2>
-          <a href='/' className='premium-preview-home-link'>
-            홈으로 돌아가기
-          </a>
+          <BackToPreviousLink fallbackHref={fallbackHref} className='premium-preview-home-link' />
         </div>
       )}
       <div className='premium-preview-content' aria-hidden={!reviewMode}>
