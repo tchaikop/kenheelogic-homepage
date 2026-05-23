@@ -1,15 +1,19 @@
-import type { CSSProperties } from 'react';
+import type { SyntheticEvent } from 'react';
 
 import { featuredAudioArchiveItem, upcomingAudioArchiveItems } from '../../data/audioArchive';
 import { Footer } from '../layout/Footer';
 import { Header } from '../layout/Header';
 import { BackToPreviousLink } from '../navigation/BackToPreviousLink';
 
-function getSpriteStyle(index: number) {
-  return {
-    '--cover-col': String(index % 7),
-    '--cover-row': String(Math.floor(index / 7)),
-  } as CSSProperties;
+function getCoverPath(index: number, extension = 'jpg') {
+  return `/images/audiobooks/${String(index + 1).padStart(2, '0')}.${extension}`;
+}
+
+function handleCoverError(event: SyntheticEvent<HTMLImageElement>, index: number) {
+  const image = event.currentTarget;
+  if (image.dataset.fallbackTried === 'true') return;
+  image.dataset.fallbackTried = 'true';
+  image.src = getCoverPath(index, 'png');
 }
 
 export function PremiumAudiobookPage() {
@@ -56,7 +60,7 @@ export function PremiumAudiobookPage() {
             <p className="eyebrow">Audio Library Roadmap</p>
             <h2>출간 도서 오디오 예정 목록</h2>
             <p>
-              아래 도서들은 순차적으로 요약 낭독·부분 낭독·오디오 브리핑으로 제작해 유튜브와 연결할 예정입니다.
+              아래 도서들은 순차적으로 요약 낭독·부분 낭독·오디오 브리핑으로 제작해 유튜브와 연결할 예정입니다. 완성된 콘텐츠는 상태를 ‘재생’으로 바꾸고 유튜브 링크를 연결하면 됩니다.
             </p>
           </div>
 
@@ -64,13 +68,11 @@ export function PremiumAudiobookPage() {
             {upcomingAudioArchiveItems.map((item, index) => (
               <article className={`audio-archive-card audio-archive-card-${item.status}`} key={item.id}>
                 <div className="audio-archive-cover">
-                  {item.coverSrc ? (
-                    <img src={item.coverSrc} alt={`${item.title} 표지`} />
-                  ) : (
-                    <div className="audio-archive-cover-sprite" style={getSpriteStyle(index)} aria-hidden="true">
-                      <img src="/images/audiobooks/covers.svg" alt="" />
-                    </div>
-                  )}
+                  <img
+                    src={item.coverSrc ?? getCoverPath(index)}
+                    alt={`${item.title} 표지`}
+                    onError={(event) => handleCoverError(event, index)}
+                  />
                   <span className="audio-archive-status">{item.statusLabel}</span>
                 </div>
                 <div className="audio-archive-card-copy">
