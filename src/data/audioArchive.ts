@@ -20,7 +20,7 @@ export const audioArchiveItems: AudioArchiveItem[] = [
     coverFileName: '결정된+운명표지 (2).jpg',
     youtubeUrl: 'https://www.youtube.com/watch?v=LmSFicoTz0I&t=4s',
   },
-  { id: 'audio-01', title: '1권 오디오 브리핑', status: 'preparing', statusLabel: '준비중', description: '오디오 브리핑 제작 예정', coverFileName: '1권표지.jpg' },
+  { id: 'audio-01', title: '1권 오디오 브리핑', status: 'preparing', statusLabel: '준비중', description: '오디오 브리핑 제작 예정', coverSrc: '/images/audiobooks/audio-01.webp', coverFileName: '1권표지.jpg' },
   { id: 'audio-02', title: '2026년 11월, 주식시장 대폭락', status: 'preparing', statusLabel: '준비중', description: '오디오 브리핑 제작 예정', coverSrc: '/images/books/cho-2026-market-crash.jpg', coverFileName: '2026년11월 주식시장 대폭락.jpg' },
   { id: 'audio-03', title: '2권 오디오 브리핑', status: 'preparing', statusLabel: '준비중', description: '오디오 브리핑 제작 예정', coverFileName: '2권  표지.jpg' },
   { id: 'audio-04', title: '3권 오디오 브리핑', status: 'preparing', statusLabel: '준비중', description: '오디오 브리핑 제작 예정', coverFileName: '3권표지.jpg' },
