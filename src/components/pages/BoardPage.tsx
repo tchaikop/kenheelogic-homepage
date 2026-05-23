@@ -1,6 +1,7 @@
-import { boardIntro, boardPosts } from '../../data/board';
+import { boardIntro, boardPolicy, boardPosts } from '../../data/board';
 import { Footer } from '../layout/Footer';
 import { Header } from '../layout/Header';
+import { BackToPreviousLink } from '../navigation/BackToPreviousLink';
 
 export function BoardPage() {
   return (
@@ -8,25 +9,37 @@ export function BoardPage() {
       <Header />
       <main>
         <section className="section premium-ip-hero board-hero">
-          <a className="premium-ip-back-link" href="/">
-            ← 홈으로 돌아가기
-          </a>
+          <BackToPreviousLink fallbackHref="/#board" className="premium-ip-back-link" />
           <p className="eyebrow">{boardIntro.eyebrow}</p>
           <h1>{boardIntro.title}</h1>
           <p className="premium-ip-lead">{boardIntro.description}</p>
           <div className="board-action-row">
-            <button className="board-write-button" type="button" disabled>
+            <a className="board-write-button" href="/login">
               로그인 후 글쓰기
-            </button>
-            <span>회원 제안 · 협업 문의 · 관리자 답변</span>
+            </a>
+            <span>공지 · 회원 제안 · 관리자 개별 답변</span>
+          </div>
+        </section>
+
+        <section className="section" aria-labelledby="board-policy-title">
+          <div className="section-heading">
+            <p className="eyebrow">Board Policy</p>
+            <h2 id="board-policy-title">게시판 운영 방식</h2>
+          </div>
+          <div className="board-policy-grid">
+            {boardPolicy.map((policy, index) => (
+              <article className="board-policy-card" key={policy}>
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <p>{policy}</p>
+              </article>
+            ))}
           </div>
         </section>
 
         <section className="section" aria-labelledby="board-list-title">
           <div className="section-heading">
-            <p className="eyebrow">Board Preview</p>
-            <h2 id="board-list-title">게시판 운영 예시</h2>
-            <p>현재는 시연용 구조입니다. 정식 운영 시 회원 계정, 비공개 글, 관리자 답변, 공개 답변 전환 기능을 연결합니다.</p>
+            <p className="eyebrow">Notice</p>
+            <h2 id="board-list-title">관리자 공지</h2>
           </div>
 
           <div className="board-list">
@@ -38,14 +51,19 @@ export function BoardPage() {
                 </div>
                 <h3>{post.title}</h3>
                 <p>{post.summary}</p>
-                <small>{post.date}</small>
+                <div className="board-post-meta">
+                  <small>{post.author}</small>
+                  <small>{post.date}</small>
+                  <small>{post.visibility}</small>
+                  <small>{post.replyVisibility}</small>
+                </div>
               </article>
             ))}
           </div>
 
-          <a className="premium-ip-bottom-link" href="/">
-            홈으로 돌아가기 →
-          </a>
+          <BackToPreviousLink fallbackHref="/#board" className="premium-ip-bottom-link">
+            이전 화면으로 돌아가기 →
+          </BackToPreviousLink>
         </section>
       </main>
       <Footer />
