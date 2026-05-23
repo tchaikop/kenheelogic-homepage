@@ -7,19 +7,56 @@
 }
 
 .board-write-button {
-  border: 1px solid rgba(228, 189, 106, 0.52);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(228, 189, 106, 0.58);
   border-radius: 999px;
   padding: 13px 18px;
   background: linear-gradient(135deg, rgba(66, 215, 255, 0.18), rgba(228, 189, 106, 0.22));
   color: #fff0bd;
-  cursor: not-allowed;
   font-weight: 950;
-  opacity: 0.86;
+  box-shadow: 0 0 24px rgba(228, 189, 106, 0.14);
 }
 
 .board-action-row span {
   color: #b8c9da;
   font-weight: 850;
+}
+
+.board-policy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.board-policy-card {
+  display: grid;
+  gap: 14px;
+  border: 1px solid rgba(228, 189, 106, 0.24);
+  border-radius: 22px;
+  padding: 20px;
+  background:
+    linear-gradient(145deg, rgba(228, 189, 106, 0.08), rgba(255, 255, 255, 0.018)),
+    rgba(7, 13, 24, 0.84);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.24);
+}
+
+.board-policy-card span {
+  display: inline-grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(228, 189, 106, 0.54);
+  border-radius: 14px;
+  color: #fff0bd;
+  font-weight: 950;
+}
+
+.board-policy-card p {
+  margin: 0;
+  color: #c7d7e5;
+  line-height: 1.68;
 }
 
 .board-list {
@@ -62,7 +99,24 @@
   line-height: 1.72;
 }
 
-.board-post-card small {
+.board-post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.board-post-meta small {
+  border: 1px solid rgba(66, 215, 255, 0.18);
+  border-radius: 999px;
+  padding: 7px 10px;
+  background: rgba(66, 215, 255, 0.07);
   color: #c9f6ff;
   font-weight: 900;
+}
+
+@media (max-width: 920px) {
+  .board-policy-grid {
+    grid-template-columns: 1fr;
+  }
 }
