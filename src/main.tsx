@@ -21,6 +21,7 @@ import './styles/platform-preview.css';
 import './styles/audiobook.css';
 import './styles/audio-cover-sprite.css';
 import './styles/membership.css';
+import './styles/membership-package-fixes.css';
 import './styles/collaboration.css';
 import './styles/company-card-links.css';
 import './styles/representative.css';
