@@ -3,6 +3,8 @@ import { Footer } from '../layout/Footer';
 import { Header } from '../layout/Header';
 import { BackToPreviousLink } from '../navigation/BackToPreviousLink';
 
+const firstAudiobookYoutubeUrl = 'https://www.youtube.com/watch?v=gWMVgMEgsWk';
+
 const coverFiles = [
   '01.jpg',
   '02.jpg',
@@ -93,16 +95,25 @@ export function PremiumAudiobookPage() {
           </div>
 
           <div className="audio-archive-grid" aria-label="출간 도서 오디오 아카이브 목록">
-            {coverFiles.map((fileName, index) => (
-              <article className="audio-archive-card audio-archive-card-preparing" key={fileName}>
-                <div className="audio-archive-cover">
-                  <img src={getCoverPath(index)} alt="오디오 예정 도서 표지" />
-                </div>
-                <div className="audio-archive-card-copy compact">
-                  <span className="audio-archive-disabled-button">준비중</span>
-                </div>
-              </article>
-            ))}
+            {coverFiles.map((fileName, index) => {
+              const isPlayable = index === 0;
+              return (
+                <article className={isPlayable ? 'audio-archive-card audio-archive-card-ready' : 'audio-archive-card audio-archive-card-preparing'} key={fileName}>
+                  <div className="audio-archive-cover">
+                    <img src={getCoverPath(index)} alt={isPlayable ? '노화의 종말 AI 리부트 오디오북 표지' : '오디오 예정 도서 표지'} />
+                  </div>
+                  <div className="audio-archive-card-copy compact">
+                    {isPlayable ? (
+                      <a className="audio-archive-play-button" href={firstAudiobookYoutubeUrl} target="_blank" rel="noreferrer">
+                        재생하기
+                      </a>
+                    ) : (
+                      <span className="audio-archive-disabled-button">준비중</span>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </section>
       </main>
