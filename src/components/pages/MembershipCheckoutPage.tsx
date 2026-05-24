@@ -3,8 +3,8 @@ import { Footer } from '../layout/Footer';
 import { Header } from '../layout/Header';
 import { BackToPreviousLink } from '../navigation/BackToPreviousLink';
 
-const packageInquiryMailto =
-  'mailto:kenheelogic@gmail.com?subject=AI%20%EA%B3%A8%EB%AA%A9%ED%8A%B9%ED%97%88%20%ED%8C%A8%ED%82%A4%EC%A7%80%20%EC%83%81%EB%8B%B4%20%EB%AC%B8%EC%9D%98';
+const packageInquiryGmailUrl =
+  'https://mail.google.com/mail/?view=cm&fs=1&to=kenheelogic@gmail.com&su=AI%20%EA%B3%A8%EB%AA%A9%ED%8A%B9%ED%97%88%20%ED%8C%A8%ED%82%A4%EC%A7%80%20%EC%83%81%EB%8B%B4%20%EB%AC%B8%EC%9D%98';
 
 export function MembershipCheckoutPage() {
   return (
@@ -41,7 +41,7 @@ export function MembershipCheckoutPage() {
                     <li key={feature}>{feature}</li>
                   ))}
                 </ul>
-                <a className="membership-inquiry-button" href={packageInquiryMailto}>
+                <a className="membership-inquiry-button" href={packageInquiryGmailUrl} target="_blank" rel="noreferrer">
                   상담 문의하기
                 </a>
               </article>
