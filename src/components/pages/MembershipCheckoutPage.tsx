@@ -3,6 +3,9 @@ import { Footer } from '../layout/Footer';
 import { Header } from '../layout/Header';
 import { BackToPreviousLink } from '../navigation/BackToPreviousLink';
 
+const packageInquiryMailto =
+  'mailto:kenheelogic@gmail.com?subject=AI%20%EA%B3%A8%EB%AA%A9%ED%8A%B9%ED%97%88%20%ED%8C%A8%ED%82%A4%EC%A7%80%20%EC%83%81%EB%8B%B4%20%EB%AC%B8%EC%9D%98';
+
 export function MembershipCheckoutPage() {
   return (
     <div className="page-shell premium-ip-page membership-checkout-page" id="top">
@@ -17,13 +20,10 @@ export function MembershipCheckoutPage() {
           </p>
         </section>
 
-        <section className="section" aria-labelledby="checkout-plan-title">
+        <section className="section membership-package-section" aria-labelledby="checkout-plan-title">
           <div className="section-heading checkout-heading">
             <p className="eyebrow">Choose Your Package</p>
             <h2 id="checkout-plan-title">패키지 선택</h2>
-            <p>
-              현재는 결제 연결 전 안내 화면입니다. 상담 후 진행 범위, 외부 비용, 출원 방식, 매각 제안자료 구성 범위를 확정합니다.
-            </p>
           </div>
 
           <div className="membership-pricing-grid checkout-pricing-grid">
@@ -41,9 +41,9 @@ export function MembershipCheckoutPage() {
                     <li key={feature}>{feature}</li>
                   ))}
                 </ul>
-                <button className="membership-disabled-button" type="button" disabled>
-                  상담 준비 중
-                </button>
+                <a className="membership-inquiry-button" href={packageInquiryMailto}>
+                  상담 문의하기
+                </a>
               </article>
             ))}
           </div>
