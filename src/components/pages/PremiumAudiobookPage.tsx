@@ -3,53 +3,60 @@ import { Footer } from '../layout/Footer';
 import { Header } from '../layout/Header';
 import { BackToPreviousLink } from '../navigation/BackToPreviousLink';
 
-const firstAudiobookYoutubeUrl = 'https://www.youtube.com/watch?v=gWMVgMEgsWk';
-
-const coverFiles = [
-  '01.jpg',
-  '02.jpg',
-  '03.jpg',
-  '04.jpg',
-  '05.png',
-  '06.jpg',
-  '07.jpg',
-  '08.jpg',
-  '09.jpg',
-  '10.jpg',
-  '12.jpg',
-  '13.jpg',
-  '14.jpg',
-  '15.jpg',
-  '16.jpg',
-  '17.jpg',
-  '18.jpg',
-  '19.jpg',
-  '20.jpg',
-  '21.jpg',
-  '22.jpg',
-  '23.jpg',
-  '24.jpg',
-  '25.png',
-  '26.jpg',
-  '27.jpg',
-  '27.png',
-  '28.jpg',
-  '29.jpg',
-  '30.jpg',
-  '31.jpg',
-  '32.jpg',
-  '33.jpg',
-  '34.jpg',
-  '35.jpg',
-  '36.jpg',
-  '37.jpg',
-  '38.jpg',
-  '39.jpg',
-  '40.jpg',
+const audiobookItems = [
+  {
+    fileName: 'patent-before-registration-sale.jpg',
+    title: '특허, 등록 전에 팔아라',
+    youtubeUrl: 'https://www.youtube.com/watch?v=NuiIdcDkapk',
+  },
+  {
+    fileName: '01.jpg',
+    title: '노화의 종말 AI 리부트',
+    youtubeUrl: 'https://www.youtube.com/watch?v=gWMVgMEgsWk',
+  },
+  { fileName: '02.jpg' },
+  { fileName: '03.jpg' },
+  { fileName: '04.jpg' },
+  { fileName: '05.png' },
+  { fileName: '06.jpg' },
+  { fileName: '07.jpg' },
+  { fileName: '08.jpg' },
+  { fileName: '09.jpg' },
+  { fileName: '10.jpg' },
+  { fileName: '12.jpg' },
+  { fileName: '13.jpg' },
+  { fileName: '14.jpg' },
+  { fileName: '15.jpg' },
+  { fileName: '16.jpg' },
+  { fileName: '17.jpg' },
+  { fileName: '18.jpg' },
+  { fileName: '19.jpg' },
+  { fileName: '20.jpg' },
+  { fileName: '21.jpg' },
+  { fileName: '22.jpg' },
+  { fileName: '23.jpg' },
+  { fileName: '24.jpg' },
+  { fileName: '25.png' },
+  { fileName: '26.jpg' },
+  { fileName: '27.jpg' },
+  { fileName: '27.png' },
+  { fileName: '28.jpg' },
+  { fileName: '29.jpg' },
+  { fileName: '30.jpg' },
+  { fileName: '31.jpg' },
+  { fileName: '32.jpg' },
+  { fileName: '33.jpg' },
+  { fileName: '34.jpg' },
+  { fileName: '35.jpg' },
+  { fileName: '36.jpg' },
+  { fileName: '37.jpg' },
+  { fileName: '38.jpg' },
+  { fileName: '39.jpg' },
+  { fileName: '40.jpg' },
 ];
 
-function getCoverPath(index: number) {
-  return `/images/audiobooks/${coverFiles[index]}`;
+function getCoverPath(fileName: string) {
+  return `/images/audiobooks/${fileName}`;
 }
 
 export function PremiumAudiobookPage() {
@@ -95,16 +102,16 @@ export function PremiumAudiobookPage() {
           </div>
 
           <div className="audio-archive-grid" aria-label="출간 도서 오디오 아카이브 목록">
-            {coverFiles.map((fileName, index) => {
-              const isPlayable = index === 0;
+            {audiobookItems.map((item) => {
+              const isPlayable = Boolean(item.youtubeUrl);
               return (
-                <article className={isPlayable ? 'audio-archive-card audio-archive-card-ready' : 'audio-archive-card audio-archive-card-preparing'} key={fileName}>
+                <article className={isPlayable ? 'audio-archive-card audio-archive-card-ready' : 'audio-archive-card audio-archive-card-preparing'} key={item.fileName}>
                   <div className="audio-archive-cover">
-                    <img src={getCoverPath(index)} alt={isPlayable ? '노화의 종말 AI 리부트 오디오북 표지' : '오디오 예정 도서 표지'} />
+                    <img src={getCoverPath(item.fileName)} alt={item.title ? `${item.title} 오디오북 표지` : '오디오 예정 도서 표지'} />
                   </div>
                   <div className="audio-archive-card-copy compact">
                     {isPlayable ? (
-                      <a className="audio-archive-play-button" href={firstAudiobookYoutubeUrl} target="_blank" rel="noreferrer">
+                      <a className="audio-archive-play-button" href={item.youtubeUrl} target="_blank" rel="noreferrer">
                         재생하기
                       </a>
                     ) : (
