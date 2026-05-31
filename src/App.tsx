@@ -16,7 +16,6 @@ import { CompanyIntroSection } from './components/sections/CompanyIntroSection';
 import { ContactSection } from './components/sections/ContactSection';
 import { HeroSection } from './components/sections/HeroSection';
 import { IPEngineSection } from './components/sections/IPEngineSection';
-import { IpStrategyPlatformBanner } from './components/sections/IpStrategyPlatformBanner';
 import { MembershipPreviewSection } from './components/sections/MembershipPreviewSection';
 import { RepresentativeSection } from './components/sections/RepresentativeSection';
 import { InternalPlatformLinkNormalizer } from './components/utility/InternalPlatformLinkNormalizer';
@@ -75,9 +74,7 @@ function App() {
 
   return (
     <PageShell>
-      <InternalPlatformLinkNormalizer />
       <HeroSection />
-      <IpStrategyPlatformBanner />
       <CompanyIntroSection />
       <BookArchiveSection />
       <AudioBriefingSection />
