@@ -1,0 +1,89 @@
+.ip-strategy-entry-section {
+  width: min(var(--max-width), calc(100% - 48px));
+  margin: clamp(20px, 2.6vw, 36px) auto clamp(38px, 5vw, 68px);
+  padding: 0;
+}
+
+.ip-strategy-entry-banner {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  overflow: hidden;
+  border: 2px solid rgba(245, 196, 87, 0.92);
+  border-radius: 24px;
+  padding: clamp(18px, 2.2vw, 26px) clamp(20px, 3vw, 42px);
+  background:
+    linear-gradient(90deg, rgba(80, 8, 8, 0.96), rgba(155, 22, 18, 0.86) 48%, rgba(72, 8, 8, 0.96)),
+    radial-gradient(circle at 12% 50%, rgba(255, 216, 112, 0.28), transparent 18rem);
+  color: #fff8dc;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.42),
+    0 0 32px rgba(245, 196, 87, 0.26),
+    inset 0 0 22px rgba(245, 196, 87, 0.12);
+  isolation: isolate;
+}
+
+.ip-strategy-entry-banner::before {
+  position: absolute;
+  inset: -80% -20%;
+  z-index: -1;
+  content: '';
+  background: linear-gradient(115deg, transparent 34%, rgba(255, 255, 255, 0.28) 48%, transparent 62%);
+  transform: translateX(-62%);
+  animation: ip-strategy-shine 4.8s ease-in-out infinite;
+}
+
+.ip-strategy-entry-banner::after {
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(255, 235, 166, 0.32);
+  border-radius: 18px;
+  content: '';
+  pointer-events: none;
+}
+
+.ip-strategy-entry-kicker {
+  color: #ffe08a;
+  font-size: clamp(0.9rem, 1.05vw, 1.1rem);
+  font-weight: 1000;
+  letter-spacing: 0.16em;
+}
+
+.ip-strategy-entry-banner strong {
+  color: #fffdf3;
+  font-size: clamp(1.08rem, 1.45vw, 1.55rem);
+  line-height: 1.35;
+  letter-spacing: -0.035em;
+}
+
+.ip-strategy-entry-patents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.ip-strategy-entry-patents em {
+  border: 1px solid rgba(255, 226, 145, 0.42);
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: rgba(5, 10, 20, 0.24);
+  color: #fff1b8;
+  font-size: clamp(0.82rem, 0.95vw, 0.95rem);
+  font-style: normal;
+  font-weight: 950;
+}
+
+@keyframes ip-strategy-shine {
+  0%, 45% { transform: translateX(-62%); }
+  72%, 100% { transform: translateX(62%); }
+}
+
+@media (max-width: 720px) {
+  .ip-strategy-entry-section {
+    width: min(100% - 28px, var(--max-width));
+  }
+
+  .ip-strategy-entry-patents {
+    display: grid;
+  }
+}
