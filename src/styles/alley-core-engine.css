@@ -230,6 +230,49 @@
   letter-spacing: -0.08em;
 }
 
+.alley-bottom-return-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: min(var(--max-width), calc(100% - 48px));
+  margin: 0 auto clamp(46px, 5vw, 76px);
+  border: 1px solid rgba(66, 215, 255, 0.22);
+  border-radius: 28px;
+  padding: clamp(20px, 3vw, 30px);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(66, 215, 255, 0.13), transparent 18rem),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02)),
+    rgba(5, 10, 20, 0.86);
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.32), 0 0 28px rgba(66, 215, 255, 0.08);
+}
+
+.alley-bottom-return-box p {
+  margin: 0 0 6px;
+  color: #9ceeff;
+  font-size: 0.86rem;
+  font-weight: 1000;
+  letter-spacing: 0.08em;
+}
+
+.alley-bottom-return-box strong {
+  color: #f5fbff;
+  font-size: clamp(1rem, 1.25vw, 1.18rem);
+  line-height: 1.45;
+}
+
+.alley-bottom-return-box button {
+  flex: 0 0 auto;
+  border: 1px solid rgba(228, 189, 106, 0.52);
+  border-radius: 999px;
+  padding: 12px 16px;
+  background: rgba(228, 189, 106, 0.11);
+  color: #fff0bd;
+  cursor: pointer;
+  font-weight: 1000;
+  box-shadow: 0 0 24px rgba(228, 189, 106, 0.12);
+}
+
 @media (max-width: 720px) {
   .alley-strategy-hero h1 {
     font-size: clamp(2.4rem, 15vw, 3.9rem);
@@ -245,5 +288,14 @@
   #ai-alley-simulation,
   #application-engine {
     transform: none;
+  }
+
+  .alley-bottom-return-box {
+    display: grid;
+    width: min(100% - 28px, var(--max-width));
+  }
+
+  .alley-bottom-return-box button {
+    width: fit-content;
   }
 }
