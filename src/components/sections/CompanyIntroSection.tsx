@@ -1,4 +1,5 @@
 import { companyIntro } from '../../data/companyIntro';
+import { IpStrategyPlatformBanner } from './IpStrategyPlatformBanner';
 
 export function CompanyIntroSection() {
   return (
@@ -7,6 +8,7 @@ export function CompanyIntroSection() {
         <p className="eyebrow">{companyIntro.eyebrow}</p>
         <h2 id="company-title">{companyIntro.title}</h2>
         <p>{companyIntro.description}</p>
+        <IpStrategyPlatformBanner />
       </div>
 
       <div className="company-card-grid" aria-label="캔히로직 주요 운영 영역">

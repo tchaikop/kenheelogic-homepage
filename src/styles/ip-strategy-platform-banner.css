@@ -1,0 +1,129 @@
+.company-intro-heading .ip-strategy-entry-banner {
+  margin-top: 24px;
+}
+
+.ip-strategy-entry-banner {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  overflow: hidden;
+  max-width: 980px;
+  border: 1px solid rgba(66, 215, 255, 0.24);
+  border-radius: 24px;
+  padding: clamp(16px, 2vw, 22px) clamp(18px, 2.5vw, 30px);
+  background:
+    radial-gradient(circle at 12% 20%, rgba(66, 215, 255, 0.18), transparent 16rem),
+    radial-gradient(circle at 92% 92%, rgba(228, 189, 106, 0.14), transparent 14rem),
+    linear-gradient(145deg, rgba(10, 25, 40, 0.92), rgba(9, 14, 28, 0.92));
+  color: #f5fbff;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.32),
+    0 0 28px rgba(66, 215, 255, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  isolation: isolate;
+}
+
+.ip-strategy-entry-banner::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  background: linear-gradient(110deg, transparent 0 42%, rgba(66, 215, 255, 0.12) 48%, transparent 58%);
+  opacity: 0.74;
+  transform: translateX(-60%);
+  animation: ip-strategy-shine 6.4s ease-in-out infinite;
+}
+
+.ip-strategy-entry-banner::after {
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(228, 189, 106, 0.14);
+  border-radius: 18px;
+  content: '';
+  pointer-events: none;
+}
+
+.ip-strategy-entry-kicker {
+  color: #9ceeff;
+  font-size: clamp(0.72rem, 0.9vw, 0.9rem);
+  font-weight: 1000;
+  letter-spacing: 0.16em;
+}
+
+.ip-strategy-entry-banner strong {
+  color: #f5fbff;
+  font-size: clamp(1.02rem, 1.28vw, 1.28rem);
+  line-height: 1.36;
+  letter-spacing: -0.035em;
+}
+
+.ip-strategy-entry-bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ip-strategy-entry-patents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ip-strategy-entry-patents em {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid rgba(255, 91, 121, 0.58);
+  border-radius: 16px;
+  padding: 9px 12px;
+  background: linear-gradient(135deg, rgba(84, 15, 29, 0.72), rgba(27, 13, 26, 0.82));
+  color: #fff7e8;
+  font-size: clamp(0.9rem, 1vw, 1rem);
+  font-style: normal;
+  font-weight: 1000;
+  box-shadow: 0 0 24px rgba(255, 91, 121, 0.16);
+}
+
+.ip-strategy-entry-patents em span {
+  display: inline-flex;
+  border-radius: 999px;
+  padding: 4px 6px;
+  background: rgba(228, 189, 106, 0.16);
+  color: #ffe08a;
+  font-size: 0.66rem;
+  letter-spacing: -0.02em;
+}
+
+.ip-strategy-entry-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(66, 215, 255, 0.36);
+  border-radius: 999px;
+  padding: 10px 13px;
+  background: rgba(66, 215, 255, 0.1);
+  color: #c9f6ff;
+  font-size: 0.86rem;
+  font-weight: 1000;
+  box-shadow: 0 0 22px rgba(66, 215, 255, 0.12);
+}
+
+@keyframes ip-strategy-shine {
+  0%, 52% { transform: translateX(-60%); }
+  78%, 100% { transform: translateX(60%); }
+}
+
+@media (max-width: 720px) {
+  .ip-strategy-entry-bottom,
+  .ip-strategy-entry-patents {
+    display: grid;
+  }
+
+  .ip-strategy-entry-cta {
+    width: fit-content;
+  }
+}

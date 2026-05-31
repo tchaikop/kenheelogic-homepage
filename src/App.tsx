@@ -18,15 +18,21 @@ import { HeroSection } from './components/sections/HeroSection';
 import { IPEngineSection } from './components/sections/IPEngineSection';
 import { MembershipPreviewSection } from './components/sections/MembershipPreviewSection';
 import { RepresentativeSection } from './components/sections/RepresentativeSection';
+import { InternalPlatformLinkNormalizer } from './components/utility/InternalPlatformLinkNormalizer';
 import { FloatingChatWidget } from './components/widgets/FloatingChatWidget';
 
 function App() {
-  if (window.location.pathname === '/premium/platform-demo') {
+  if (window.location.pathname === '/premium/platform-demo' || window.location.pathname === '/premium/ip-strategy-platform') {
     return <PlatformDemoPreviewPage />;
   }
 
   if (window.location.pathname === '/premium/specification-platform-concept') {
-    return <SpecificationPlatformConceptPage />;
+    return (
+      <>
+        <InternalPlatformLinkNormalizer />
+        <SpecificationPlatformConceptPage />
+      </>
+    );
   }
 
   if (window.location.pathname === '/premium/ip-portfolio') {
@@ -34,7 +40,12 @@ function App() {
   }
 
   if (window.location.pathname === '/premium/alley-patent-strategy') {
-    return <AlleyPatentStrategyPage />;
+    return (
+      <>
+        <InternalPlatformLinkNormalizer />
+        <AlleyPatentStrategyPage />
+      </>
+    );
   }
 
   if (window.location.pathname === '/premium/audiobook') {

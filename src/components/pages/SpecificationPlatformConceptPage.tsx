@@ -84,8 +84,8 @@ export function SpecificationPlatformConceptPage() {
         <section className='section platform-concept-hero'>
           <div className='platform-concept-hero-actions'>
             <BackToPreviousLink fallbackHref='/#ip-engine-core' className='premium-ip-back-link' />
-            <a className='platform-hero-platform-link' href='/premium/platform-demo'>
-              플랫폼으로 연결하기
+            <a className='platform-hero-platform-link' href='/premium/ip-strategy-platform'>
+              IP 전략 플랫폼으로 연결하기
               <span aria-hidden='true'>→</span>
             </a>
           </div>
@@ -182,11 +182,11 @@ export function SpecificationPlatformConceptPage() {
             <section className='platform-concept-section platform-concept-cta'>
               <div>
                 <p className='eyebrow'>Platform Access</p>
-                <h2>플랫폼으로 연결</h2>
-                <p>위 설계 구조는 실제 플랫폼 흐름과 직접 연결됩니다.</p>
+                <h2>IP 전략 플랫폼으로 연결</h2>
+                <p>위 설계 구조는 캔히로직 IP 전략 플랫폼 흐름과 직접 연결됩니다.</p>
               </div>
-              <a className='platform-concept-open-link' href='/premium/platform-demo'>
-                플랫폼 열기
+              <a className='platform-concept-open-link' href='/premium/ip-strategy-platform'>
+                IP 전략 플랫폼 열기
                 <span aria-hidden='true'>→</span>
               </a>
             </section>

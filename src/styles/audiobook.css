@@ -37,8 +37,7 @@
   transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 
-.audiobook-thumb-button:hover,
-.audiobook-thumb-button.is-playing {
+.audiobook-thumb-button:hover {
   transform: translateY(-7px);
   border-color: rgba(66, 215, 255, 0.44);
   box-shadow: 0 28px 84px rgba(0, 0, 0, 0.42), 0 0 34px rgba(66, 215, 255, 0.16);
@@ -46,14 +45,13 @@
 
 .audiobook-image {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   filter: saturate(0.98) brightness(0.9);
   transition: transform 220ms ease, filter 220ms ease;
 }
 
-.audiobook-thumb-button:hover .audiobook-image,
-.audiobook-thumb-button.is-playing .audiobook-image {
+.audiobook-thumb-button:hover .audiobook-image {
   transform: scale(1.04);
   filter: saturate(1.06) brightness(0.98);
 }
@@ -80,13 +78,6 @@
   font-weight: 950;
   box-shadow: 0 0 22px rgba(228, 189, 106, 0.14);
   backdrop-filter: blur(12px);
-}
-
-.audiobook-thumb-button.is-playing .audiobook-play-chip {
-  border-color: rgba(66, 215, 255, 0.62);
-  background: rgba(6, 12, 22, 0.86);
-  color: #c9f6ff;
-  box-shadow: 0 0 28px rgba(66, 215, 255, 0.18);
 }
 
 .audiobook-caption {
@@ -372,12 +363,14 @@
 }
 
 @media (max-width: 720px) {
+  #audio .card-grid,
   .audio-archive-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 520px) {
+  #audio .card-grid,
   .audio-archive-grid {
     grid-template-columns: 1fr;
   }
