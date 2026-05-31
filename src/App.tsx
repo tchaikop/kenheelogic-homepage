@@ -19,6 +19,7 @@ import { IPEngineSection } from './components/sections/IPEngineSection';
 import { IpStrategyPlatformBanner } from './components/sections/IpStrategyPlatformBanner';
 import { MembershipPreviewSection } from './components/sections/MembershipPreviewSection';
 import { RepresentativeSection } from './components/sections/RepresentativeSection';
+import { InternalPlatformLinkNormalizer } from './components/utility/InternalPlatformLinkNormalizer';
 import { FloatingChatWidget } from './components/widgets/FloatingChatWidget';
 
 function App() {
@@ -27,7 +28,12 @@ function App() {
   }
 
   if (window.location.pathname === '/premium/specification-platform-concept') {
-    return <SpecificationPlatformConceptPage />;
+    return (
+      <>
+        <InternalPlatformLinkNormalizer />
+        <SpecificationPlatformConceptPage />
+      </>
+    );
   }
 
   if (window.location.pathname === '/premium/ip-portfolio') {
@@ -35,7 +41,12 @@ function App() {
   }
 
   if (window.location.pathname === '/premium/alley-patent-strategy') {
-    return <AlleyPatentStrategyPage />;
+    return (
+      <>
+        <InternalPlatformLinkNormalizer />
+        <AlleyPatentStrategyPage />
+      </>
+    );
   }
 
   if (window.location.pathname === '/premium/audiobook') {
@@ -64,6 +75,7 @@ function App() {
 
   return (
     <PageShell>
+      <InternalPlatformLinkNormalizer />
       <HeroSection />
       <IpStrategyPlatformBanner />
       <CompanyIntroSection />
