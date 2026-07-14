@@ -24,6 +24,14 @@ export function GoldIpCommercializationPage() {
               loading="eager"
             />
           </div>
+
+          <div className="gold-case-bottom-return-box">
+            <div>
+              <p>가짜금 감별 기술 사업화 플랫폼을 확인했습니다.</p>
+              <strong>이전 화면으로 돌아가 캔히로직 홈페이지를 계속 볼 수 있습니다.</strong>
+            </div>
+            <BackToPreviousLink fallbackHref="/#company" className="gold-case-bottom-return-link" />
+          </div>
         </section>
       </main>
       <Footer />
