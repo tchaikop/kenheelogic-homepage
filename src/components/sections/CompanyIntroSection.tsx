@@ -1,4 +1,5 @@
 import { companyIntro } from '../../data/companyIntro';
+import { GoldCommercializationCaseCard } from './GoldCommercializationCaseCard';
 import { IpStrategyPlatformBanner } from './IpStrategyPlatformBanner';
 
 export function CompanyIntroSection() {
@@ -24,6 +25,8 @@ export function CompanyIntroSection() {
           </a>
         ))}
       </div>
+
+      <GoldCommercializationCaseCard />
     </section>
   );
 }
