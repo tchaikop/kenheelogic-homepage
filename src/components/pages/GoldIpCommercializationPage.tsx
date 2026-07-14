@@ -19,7 +19,7 @@ export function GoldIpCommercializationPage() {
 
           <div className="gold-case-live-frame">
             <iframe
-              src="https://kenheelogic-gold.tchaikop.chatgpt.site/"
+              src="/gold-case/"
               title="캔히로직 첫 사업화 사례"
               loading="eager"
             />
