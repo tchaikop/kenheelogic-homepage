@@ -1,0 +1,10 @@
+[[redirects]]
+  from = "/gold-case/*"
+  to = "https://kenheelogic-gold.tchaikop.chatgpt.site/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
