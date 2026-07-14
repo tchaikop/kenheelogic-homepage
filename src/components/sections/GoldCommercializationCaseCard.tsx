@@ -2,7 +2,7 @@ const goldCasePath = '/cases/gold-ip-commercialization';
 
 export function GoldCommercializationCaseCard() {
   return (
-    <a className="gold-case-card" href={goldCasePath} aria-label="캔히로직 첫 사업화 사례 보기">
+    <article className="gold-case-card" aria-label="캔히로직 첫 사업화 사례">
       <span className="gold-case-card__eyebrow">첫 사업화 사례</span>
       <div className="gold-case-card__body">
         <div className="gold-case-card__copy">
@@ -24,8 +24,10 @@ export function GoldCommercializationCaseCard() {
           <b>특허출원 10-2026-0017475</b>
           <b>특허출원 10-2026-0117897</b>
         </div>
-        <span className="gold-case-card__cta">사업화 사례 보기 →</span>
+        <a className="gold-case-card__cta" href={goldCasePath} aria-label="가짜금 감별 기술 사업화 플랫폼 보기">
+          플랫폼 보기 →
+        </a>
       </div>
-    </a>
+    </article>
   );
 }
