@@ -2,6 +2,7 @@ import { PageShell } from './components/layout/PageShell';
 import { AlleyPatentStrategyPage } from './components/pages/AlleyPatentStrategyPage';
 import { BoardPage } from './components/pages/BoardPage';
 import { BoardPostPage } from './components/pages/BoardPostPage';
+import { GoldIpCommercializationPage } from './components/pages/GoldIpCommercializationPage';
 import { LoginPage } from './components/pages/LoginPage';
 import { MembershipCheckoutPage } from './components/pages/MembershipCheckoutPage';
 import { PlatformDemoPreviewPage } from './components/pages/PlatformDemoPreviewPage';
@@ -22,6 +23,10 @@ import { InternalPlatformLinkNormalizer } from './components/utility/InternalPla
 import { FloatingChatWidget } from './components/widgets/FloatingChatWidget';
 
 function App() {
+  if (window.location.pathname === '/cases/gold-ip-commercialization') {
+    return <GoldIpCommercializationPage />;
+  }
+
   if (window.location.pathname === '/premium/platform-demo' || window.location.pathname === '/premium/ip-strategy-platform') {
     return <PlatformDemoPreviewPage />;
   }

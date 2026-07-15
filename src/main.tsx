@@ -25,6 +25,7 @@ import './styles/membership.css';
 import './styles/membership-package-fixes.css';
 import './styles/collaboration.css';
 import './styles/company-card-links.css';
+import './styles/gold-commercialization-case.css';
 import './styles/representative.css';
 import './styles/contact.css';
 import './styles/robot-chat.css';
