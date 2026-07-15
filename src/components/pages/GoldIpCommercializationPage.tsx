@@ -9,7 +9,9 @@ export function GoldIpCommercializationPage() {
         loading="eager"
         allow="fullscreen"
       />
-      <BackToPreviousLink fallbackHref="/#company" className="gold-case-floating-back-link" />
+      <BackToPreviousLink fallbackHref="/#company" className="gold-case-floating-back-link">
+        KenheeLogic 홈으로 돌아가기
+      </BackToPreviousLink>
     </main>
   );
 }
