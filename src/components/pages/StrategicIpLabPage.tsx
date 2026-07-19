@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { StrategicIpLabContent } from './StrategicIpLabContent';
 
 const LAB_SOURCE = 'https://tchaikop-strategic-ip-lab.tchaikop.chatgpt.site';
 const LAB_URL = 'https://kenheelogic.com/strategic-ip-lab';
@@ -65,22 +66,9 @@ export function StrategicIpLabPage() {
   }, []);
 
   return (
-    <main className='strategic-ip-lab-page'>
+    <>
       <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: JSON.stringify(labStructuredData) }} />
-      <header className='strategic-ip-lab-proxy-header'>
-        <a href='/' aria-label='캔히로직 본사로 돌아가기'>← 캔히로직 본사로 돌아가기</a>
-        <div>
-          <b>차이콥 전략 IP연구소</b>
-          <span>KENHEELOGIC · STRATEGIC IP INSTITUTE</span>
-        </div>
-        <span>kenheelogic.com/strategic-ip-lab</span>
-      </header>
-      <iframe
-        src={LAB_SOURCE}
-        title='차이콥 전략 IP연구소'
-        loading='eager'
-        allow='fullscreen; picture-in-picture'
-      />
-    </main>
+      <StrategicIpLabContent />
+    </>
   );
 }
