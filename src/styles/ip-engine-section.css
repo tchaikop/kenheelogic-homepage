@@ -22,3 +22,5 @@
   .strategic-lab-entry-visual:after{background:linear-gradient(90deg,rgba(237,246,251,.92) 0%,rgba(237,246,251,.36) 13%,transparent 24%),linear-gradient(180deg,transparent 64%,rgba(9,27,49,.62))}
   .strategic-lab-entry-visual img{object-position:72% center;filter:contrast(1.05) saturate(1.04)}
 }
+
+/* Netlify production deployment checkpoint: strategic lab final. */
