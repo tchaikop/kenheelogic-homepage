@@ -4,7 +4,7 @@ import { StrategicIpLabContent } from './StrategicIpLabContent';
 const LAB_URL = 'https://kenheelogic.com/strategic-ip-lab';
 const LAB_TITLE = '차이콥 전략 IP연구소 | 캔히로직 전략 IP 연구조직';
 const LAB_DESCRIPTION = '차이콥 전략 IP연구소는 산업문제 발굴, 특허망 분석, 권리화 설계와 사업화 방향을 연구하는 캔히로직 산하 디지털 전략 IP 연구조직입니다.';
-const LAB_IMAGE = 'https://kenheelogic.com/assets/strategic-ip-lab/lab-building.png';
+const LAB_IMAGE = 'https://kenheelogic.com/assets/strategic-ip-lab/lab-building.webp';
 
 const labStructuredData = {
   '@context': 'https://schema.org',
