@@ -15,3 +15,10 @@
 .strategic-lab-entry-visual span{position:absolute;z-index:1;right:24px;bottom:22px;color:#fff;font-size:.62rem;font-weight:1000;letter-spacing:.12em}
 @media(max-width:900px){.strategic-lab-entry{grid-template-columns:1fr}.strategic-lab-entry-visual{min-height:260px;order:-1}.strategic-lab-entry-visual:after{background:linear-gradient(180deg,transparent 55%,#edf6fb 100%)}.strategic-lab-entry-visual span{display:none}}
 @media(max-width:720px){.strategic-lab-entry{border-radius:22px}.strategic-lab-entry-copy{padding:26px 22px}.strategic-lab-entry h3{font-size:2.35rem}}
+
+/* Approved desktop research-lab banner visual treatment. */
+@media(min-width:901px){
+  .strategic-lab-entry{grid-template-columns:1fr 1fr}
+  .strategic-lab-entry-visual:after{background:linear-gradient(90deg,rgba(237,246,251,.92) 0%,rgba(237,246,251,.36) 13%,transparent 24%),linear-gradient(180deg,transparent 64%,rgba(9,27,49,.62))}
+  .strategic-lab-entry-visual img{object-position:72% center;filter:contrast(1.05) saturate(1.04)}
+}
