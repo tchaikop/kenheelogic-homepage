@@ -84,7 +84,7 @@ export function IPEngineSection() {
           </a>
         </div>
         <div className='strategic-lab-entry-visual' aria-hidden='true'>
-          <img src='/assets/strategic-ip-lab/lab-building.png' alt='' />
+          <img src='/assets/strategic-ip-lab/lab-building.webp' alt='' />
           <span>RESEARCH · STRATEGY · COMMERCIALIZATION</span>
         </div>
       </aside>
