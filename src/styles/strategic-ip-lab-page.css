@@ -45,3 +45,11 @@
 @media(max-width:900px){.external-frame iframe{height:2200px}@keyframes externalPageTour{0%,14%{transform:translateY(0)}55%,78%{transform:translateY(-760px)}100%{transform:translateY(0)}}}
 
 }
+
+/* Preserve the original full-bleed research-lab hero inside the HQ stylesheet. */
+.strategic-ip-lab-native .hero {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
