@@ -78,7 +78,7 @@ export function IPEngineSection() {
           <p>
             캔히로직의 IP 전략 체계와 미래 사업 방향을 연구하는 캔히로직 산하 디지털 전략 IP 연구조직입니다.
           </p>
-          <a href='https://tchaikop-strategic-ip-lab.tchaikop.chatgpt.site'>
+          <a href='/strategic-ip-lab'>
             차이콥 전략 IP연구소 방문하기
             <span aria-hidden='true'>→</span>
           </a>
