@@ -232,7 +232,7 @@ export function StrategicIpLabContent() {
       </header>
 
       <section className="hero" id="top" data-guide="hero">
-        <img className="hero-image" src="/assets/strategic-ip-lab/lab-building.png" alt="구름 위에 세워진 밝은 미래형 차이콥 전략 IP연구소" />
+        <img className="hero-image" src="/assets/strategic-ip-lab/lab-building.webp" alt="구름 위에 세워진 밝은 미래형 차이콥 전략 IP연구소" />
         <div className="hero-wash" />
         <div className="hero-copy">
           <p className="eyebrow">KENHEELOGIC · STRATEGIC IP INSTITUTE</p>
@@ -257,7 +257,7 @@ export function StrategicIpLabContent() {
       </section>
 
       <section className="people wrap" data-guide="people">
-        <div className="people-media"><img src="/assets/strategic-ip-lab/strategy-meeting.png" alt="조상철 연구소장과 김근희 대표가 밝은 연구실에서 특허망과 사업화 전략을 논의하는 모습"/></div>
+        <div className="people-media"><img src="/assets/strategic-ip-lab/strategy-meeting.webp" alt="조상철 연구소장과 김근희 대표가 밝은 연구실에서 특허망과 사업화 전략을 논의하는 모습"/></div>
         <div className="people-copy"><p className="eyebrow">TWO ROLES · ONE DIRECTION</p><h2>연구소가 설계하고,<br/>캔히로직이 실행합니다.</h2><p className="lead">디지털 공간에서 연구목표를 정하고, 현실의 출원·공모·MVP와 시장으로 내려갑니다.</p><div className="role"><b>조상철</b><span>연구소장 · 캔히로직 CTO</span><p>특허망 분석 · 발명구조 · 전략 IP 포트폴리오</p></div><div className="role gold"><b>김근희</b><span>캔히로직 대표</span><p>사업화 · 공모 · 시제품 · 투자 및 시장 실행</p></div></div>
       </section>
 
@@ -305,7 +305,7 @@ export function StrategicIpLabContent() {
 
       <section className="gold-section" id="gold" data-guide="gold"><div className="gold-glow"/><div className="wrap gold-layout"><div><p className="eyebrow">FIRST COMMERCIALIZATION TRACK</p><h2>첫 번째 결실,<br/><em>KENHEELOGIC GOLD</em></h2><p>한국 금 유통시장의 위조·함량미달 위험에서 출발한 현장형 금제품 1차 감별 프로젝트입니다. 금 순도를 확정하는 장치가 아니라 이상신호를 찾아 거래보류 판단을 돕는 비파괴 예비 선별 기술입니다.</p><div className="progress"><span className="done">문제 발견</span><span className="done">특허출원</span><span className="now">MVP 제작</span><span>현장 실증</span><span>투자·세계시장</span></div><a href={GOLD}>KENHEELOGIC GOLD 보기 ↗</a></div><figure className="gold-product"><div className="gold-product-tag"><b>PEN-TYPE</b><span>FIELD SCREENING DEVICE</span></div><img src={GOLD_DEVICE_IMAGE} alt="펜형 캔히로직 골드 감별기로 반지와 비정형 금제품을 현장에서 측정하는 공개 제품 이미지"/><figcaption><b>KENHEELOGIC GOLD</b><span>비정형 금거래품 현장형 1차 감별 시스템</span></figcaption></figure></div></section>
 
-      <section className="award wrap" data-guide="award"><div className="award-copy"><p className="eyebrow">FIRST EXTERNAL PROOF · 2026</p><h2>아이디어 심사<br/><em>1위</em></h2><div className="award-rule"/><p className="award-lead">「모두의 창업」 서울권역 일반·기술트랙에서 <b>CNT테크 배정기업 가운데 아이디어 심사 1위</b>를 기록했습니다.</p><div className="award-facts"><div><span>무엇이 1위인가</span><b>금 감별기 사업 아이디어의 심사 결과</b></div><div><span>어느 범위인가</span><b>서울권역 · CNT테크 배정기업</b></div><div><span>연구소의 공로</span><b>산업문제 발굴 → 특허출원 → MVP 사업화 구조 설계</b></div></div><p className="award-note">이는 대회 전체의 최종 우승을 뜻하는 표현이 아니라, 해당 배정기업군의 아이디어 심사 단계에서 받은 순위입니다. 연구소가 설계한 전략 IP가 외부 창업 심사에서 처음으로 경쟁력을 확인받은 성과입니다.</p><div className="award-actions"><button onClick={()=>setVideo(true)}>성과 영상 보기 ▶</button><a href={CNTTECH}>CNT테크 알아보기 ↗</a></div></div><div className="award-poster" onClick={()=>setVideo(true)} role="button" tabIndex={0}><img src="/assets/strategic-ip-lab/startup-poster.png" alt="특허전략이 창업의 과녁을 맞히는 모두의 창업 성과영상 썸네일"/><span>PLAY FILM</span><div className="award-stamp"><small>SEOUL · GENERAL & TECH TRACK</small><b>CNTTECH GROUP<br/>IDEA REVIEW · No.1</b></div></div></section>
+      <section className="award wrap" data-guide="award"><div className="award-copy"><p className="eyebrow">FIRST EXTERNAL PROOF · 2026</p><h2>아이디어 심사<br/><em>1위</em></h2><div className="award-rule"/><p className="award-lead">「모두의 창업」 서울권역 일반·기술트랙에서 <b>CNT테크 배정기업 가운데 아이디어 심사 1위</b>를 기록했습니다.</p><div className="award-facts"><div><span>무엇이 1위인가</span><b>금 감별기 사업 아이디어의 심사 결과</b></div><div><span>어느 범위인가</span><b>서울권역 · CNT테크 배정기업</b></div><div><span>연구소의 공로</span><b>산업문제 발굴 → 특허출원 → MVP 사업화 구조 설계</b></div></div><p className="award-note">이는 대회 전체의 최종 우승을 뜻하는 표현이 아니라, 해당 배정기업군의 아이디어 심사 단계에서 받은 순위입니다. 연구소가 설계한 전략 IP가 외부 창업 심사에서 처음으로 경쟁력을 확인받은 성과입니다.</p><div className="award-actions"><button onClick={()=>setVideo(true)}>성과 영상 보기 ▶</button><a href={CNTTECH}>CNT테크 알아보기 ↗</a></div></div><div className="award-poster" onClick={()=>setVideo(true)} role="button" tabIndex={0}><img src="/assets/strategic-ip-lab/startup-poster.webp" alt="특허전략이 창업의 과녁을 맞히는 모두의 창업 성과영상 썸네일"/><span>PLAY FILM</span><div className="award-stamp"><small>SEOUL · GENERAL & TECH TRACK</small><b>CNTTECH GROUP<br/>IDEA REVIEW · No.1</b></div></div></section>
 
       <section className="future wrap" data-guide="future"><div className="section-label"><span>FUTURE ROADMAP</span><b>06</b></div><h2>첫 성과를 넘어,<br/>다음 전략 IP를 설계합니다.</h2><div className="roadmap">{[["NOW","금 감별기","MVP · 실증 · 국내 권리화"],["NEXT","두 번째 사업화","출원자산 중 시장성과 실행성을 평가해 선정"],["FUTURE","글로벌 IP 파이프라인","연속 발굴 · 투자 · 기술이전 · 라이선스"]].map(x=><article role="button" tabIndex={0} onClick={()=>openCard(x[1],x[2],x[0],undefined,false,logicProfiles[x[1]].outputs.map((text,index)=>({heading:["현재 근거","실행 과정","다음 산출물"][index],text})))} key={x[0]}><span>{x[0]}</span><h3>{x[1]}</h3><p>{x[2]}</p><small>실행 구조 열어보기 ↗</small></article>)}</div><blockquote>“연구소에서 설계하고,<br/>캔히로직이 세상에서 실현합니다.”</blockquote><a className="hq-bottom" href={HQ}>캔히로직 본사 방문하기 ↗</a></section>
 
