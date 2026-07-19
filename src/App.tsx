@@ -10,6 +10,7 @@ import { PremiumAudiobookPage } from './components/pages/PremiumAudiobookPage';
 import { PremiumPatentPortfolioPage } from './components/pages/PremiumPatentPortfolioPage';
 import { SignupPage } from './components/pages/SignupPage';
 import { SpecificationPlatformConceptPage } from './components/pages/SpecificationPlatformConceptPage';
+import { StrategicIpLabPage } from './components/pages/StrategicIpLabPage';
 import { AudioBriefingSection } from './components/sections/AudioBriefingSection';
 import { BookArchiveSection } from './components/sections/BookArchiveSection';
 import { CollaborationSection } from './components/sections/CollaborationSection';
@@ -23,6 +24,10 @@ import { InternalPlatformLinkNormalizer } from './components/utility/InternalPla
 import { FloatingChatWidget } from './components/widgets/FloatingChatWidget';
 
 function App() {
+  if (window.location.pathname === '/strategic-ip-lab' || window.location.pathname === '/strategic-ip-lab/') {
+    return <StrategicIpLabPage />;
+  }
+
   if (window.location.pathname === '/cases/gold-ip-commercialization') {
     return <GoldIpCommercializationPage />;
   }
