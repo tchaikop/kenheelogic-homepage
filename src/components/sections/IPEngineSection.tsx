@@ -70,6 +70,24 @@ export function IPEngineSection() {
           </article>
         ))}
       </div>
+
+      <aside className='strategic-lab-entry' aria-labelledby='strategic-lab-entry-title'>
+        <div className='strategic-lab-entry-copy'>
+          <p className='strategic-lab-entry-kicker'>KENHEELOGIC STRATEGIC IP INSTITUTE</p>
+          <h3 id='strategic-lab-entry-title'>차이콥 전략 IP연구소</h3>
+          <p>
+            캔히로직의 IP 전략 체계와 미래 사업 방향을 연구하는 캔히로직 산하 디지털 전략 IP 연구조직입니다.
+          </p>
+          <a href='https://tchaikop-strategic-ip-lab.tchaikop.chatgpt.site'>
+            차이콥 전략 IP연구소 방문하기
+            <span aria-hidden='true'>→</span>
+          </a>
+        </div>
+        <div className='strategic-lab-entry-visual' aria-hidden='true'>
+          <img src='https://tchaikop-strategic-ip-lab.tchaikop.chatgpt.site/assets/lab-building.png' alt='' />
+          <span>RESEARCH · STRATEGY · COMMERCIALIZATION</span>
+        </div>
+      </aside>
     </section>
   );
 }
