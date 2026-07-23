@@ -157,20 +157,14 @@ function logout(req: Request) {
   });
 }
 
-export default async (req: Request, context: Context) => {
+export default async (req: Request, _context: Context) => {
   try {
-    switch (context.params.action) {
-      case 'kakao':
-        return startKakao(req);
-      case 'callback':
-        return finishKakao(req);
-      case 'session':
-        return getSession(req);
-      case 'logout':
-        return logout(req);
-      default:
-        return new Response('Not found', { status: 404 });
-    }
+    const path = new URL(req.url).pathname;
+    if (path === '/api/auth/kakao/start') return startKakao(req);
+    if (path === '/api/auth/callback/kakao') return finishKakao(req);
+    if (path === '/api/auth/session') return getSession(req);
+    if (path === '/api/auth/logout') return logout(req);
+    return new Response('Not found', { status: 404 });
   } catch (error) {
     console.error('Kakao auth error', error);
     return new Response('Authentication service is not available', { status: 500 });
@@ -179,7 +173,9 @@ export default async (req: Request, context: Context) => {
 
 export const config: Config = {
   path: [
-    '/api/auth/kakao/:action',
-    '/api/auth/:action',
+    '/api/auth/kakao/start',
+    '/api/auth/callback/kakao',
+    '/api/auth/session',
+    '/api/auth/logout',
   ],
 };
