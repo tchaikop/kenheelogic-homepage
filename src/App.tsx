@@ -9,6 +9,7 @@ import { PlatformDemoPreviewPage } from './components/pages/PlatformDemoPreviewP
 import { PremiumAudiobookPage } from './components/pages/PremiumAudiobookPage';
 import { PremiumPatentPortfolioPage } from './components/pages/PremiumPatentPortfolioPage';
 import { SignupPage } from './components/pages/SignupPage';
+import { ResetPasswordPage } from './components/pages/ResetPasswordPage';
 import { SpecificationPlatformConceptPage } from './components/pages/SpecificationPlatformConceptPage';
 import { StrategicIpLabPage } from './components/pages/StrategicIpLabPage';
 import { AudioBriefingSection } from './components/sections/AudioBriefingSection';
@@ -80,6 +81,10 @@ function App() {
 
   if (window.location.pathname === '/signup') {
     return <SignupPage />;
+  }
+
+  if (window.location.pathname === '/reset-password') {
+    return <ResetPasswordPage />;
   }
 
   return (
