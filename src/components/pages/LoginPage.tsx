@@ -47,8 +47,8 @@ export function LoginPage() {
               <button className="auth-social-button google" type="button" onClick={signInWithGoogle} disabled={busy}>
                 <span className="auth-provider-icon google-icon">G</span><span>Google 계정으로 로그인</span>
               </button>
-              <button className="auth-social-button kakao pending" type="button" onClick={() => setMessage('카카오 로그인은 개발자 앱 연결 후 활성화됩니다.')}>
-                <span className="auth-provider-icon kakao-icon" aria-hidden="true">●</span><span>카카오 로그인</span><small>연결 준비 중</small>
+              <button className="auth-social-button kakao" type="button" onClick={() => window.location.assign('/api/auth/kakao/start')} disabled={busy}>
+                <span className="auth-provider-icon kakao-icon" aria-hidden="true">●</span><span>카카오 로그인</span>
               </button>
               <button className="auth-social-button naver pending" type="button" onClick={() => setMessage('네이버 로그인은 개발자 앱 연결 후 활성화됩니다.')}>
                 <span className="auth-provider-icon naver-icon">N</span><span>네이버 로그인</span><small>연결 준비 중</small>
