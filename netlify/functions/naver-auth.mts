@@ -130,12 +130,13 @@ async function finishNaver(req: Request) {
 export default async (req: Request, _context: Context) => {
   try {
     const path = new URL(req.url).pathname;
-    if (path === '/api/auth/naver/start') return startNaver(req);
-    if (path === '/api/auth/callback/naver') return finishNaver(req);
+    if (path === '/api/auth/naver/start') return await startNaver(req);
+    if (path === '/api/auth/callback/naver') return await finishNaver(req);
     return new Response('Not found', { status: 404 });
   } catch (error) {
     console.error('Naver auth error', error);
-    return new Response('Authentication service is not available', { status: 500 });
+    const home = new URL(req.url).origin;
+    return Response.redirect(`${home}/login?social=error`, 302);
   }
 };
 
