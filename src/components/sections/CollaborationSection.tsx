@@ -13,7 +13,10 @@ export function CollaborationSection() {
         <div className="collaboration-hero-copy">
           <span className="collaboration-gold-line" aria-hidden="true" />
           <p className="section-description">{collaboration.description}</p>
-          <a className="collaboration-main-cta" href="#contact">
+          <a
+            className="collaboration-main-cta"
+            href="mailto:partner@kenheelogic.com?subject=%EC%BA%94%ED%9E%88%EB%A1%9C%EC%A7%81%20%ED%98%91%EC%97%85%20%EB%AC%B8%EC%9D%98"
+          >
             {collaboration.cta} →
           </a>
         </div>
