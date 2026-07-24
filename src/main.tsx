@@ -34,6 +34,7 @@ import './styles/robot-chat.css';
 import './styles/board.css';
 import './styles/board-extra.css';
 import './styles/auth.css';
+import './styles/home-color-refresh.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
