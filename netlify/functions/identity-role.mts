@@ -11,6 +11,18 @@ function configuredAdminEmails() {
   );
 }
 
+function hasGoogleIdentity(user: {
+  provider?: string;
+  appMetadata?: Record<string, unknown>;
+}) {
+  const provider = user.provider ?? user.appMetadata?.provider;
+  const providers = user.appMetadata?.providers;
+  return (
+    provider === 'google' ||
+    (Array.isArray(providers) && providers.some((item) => item === 'google'))
+  );
+}
+
 export default async () => {
   const user = await getUser();
   if (!user) {
@@ -20,17 +32,12 @@ export default async () => {
     );
   }
 
-  const identityUser = user as typeof user & {
-    provider?: string;
-    appMetadata?: { provider?: string };
-  };
-  const provider = identityUser.provider ?? identityUser.appMetadata?.provider ?? '';
   const email = user.email?.trim().toLowerCase() ?? '';
   const roles = (user.roles ?? []).filter((role) => role !== 'admin');
   const isAdmin =
-    provider === 'google' &&
     email.length > 0 &&
-    configuredAdminEmails().has(email);
+    configuredAdminEmails().has(email) &&
+    hasGoogleIdentity(user);
 
   if (isAdmin) roles.push('admin');
 
