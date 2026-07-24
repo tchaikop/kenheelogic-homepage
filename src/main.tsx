@@ -32,12 +32,11 @@ import './styles/representative.css';
 import './styles/contact.css';
 import './styles/robot-chat.css';
 import './styles/board.css';
+import './styles/board-extra.css';
 import './styles/auth.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <AuthProvider>
-      <App />
-    </AuthProvider>
+    <AuthProvider><App /></AuthProvider>
   </StrictMode>,
 );
