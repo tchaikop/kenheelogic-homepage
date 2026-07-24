@@ -13,8 +13,18 @@ import {
 } from '@netlify/identity';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
+type SocialUser = {
+  id: string;
+  name: string;
+  email?: string;
+  roles: string[];
+  provider: 'kakao' | 'naver';
+};
+
+type AppUser = User | SocialUser;
+
 type AuthContextValue = {
-  user: User | null;
+  user: AppUser | null;
   loading: boolean;
   isAdmin: boolean;
   isPremium: boolean;
@@ -34,6 +44,23 @@ function cleanAuthHash() {
   window.history.replaceState({}, document.title, `${window.location.pathname}${window.location.search}`);
 }
 
+function isSocialUser(user: AppUser | null): user is SocialUser {
+  return Boolean(user && 'provider' in user);
+}
+
+async function getSocialUser(): Promise<SocialUser | null> {
+  try {
+    const response = await fetch('/api/auth/session', {
+      headers: { Accept: 'application/json' },
+    });
+    if (!response.ok) return null;
+    const data = (await response.json()) as { user?: SocialUser | null };
+    return data.user ?? null;
+  } catch {
+    return null;
+  }
+}
+
 export function getAuthErrorMessage(error: unknown, fallback: string) {
   if (!(error instanceof AuthError)) return fallback;
   if (error.status === 401) return '이메일 또는 비밀번호를 다시 확인해 주세요.';
@@ -43,7 +70,7 @@ export function getAuthErrorMessage(error: unknown, fallback: string) {
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<AppUser | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -61,7 +88,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
 
         if (callback) cleanAuthHash();
-        const currentUser = callback?.user ?? (await getUser());
+        const identityUser = callback?.user ?? (await getUser());
+        const currentUser = identityUser ?? (await getSocialUser());
         if (active) setUser(currentUser);
       } finally {
         if (active) setLoading(false);
@@ -69,7 +97,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     })();
 
     const unsubscribe = onAuthChange((_event, currentUser) => {
-      if (active) setUser(currentUser);
+      if (active && currentUser) setUser(currentUser);
     });
 
     return () => {
@@ -101,6 +129,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       },
       signInWithGoogle: () => oauthLogin('google'),
       signOut: async () => {
+        if (isSocialUser(user)) {
+          window.location.assign('/api/auth/logout');
+          return;
+        }
         await logout();
         setUser(null);
       },
