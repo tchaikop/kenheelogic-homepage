@@ -2,6 +2,7 @@ import { PageShell } from './components/layout/PageShell';
 import { AlleyPatentStrategyPage } from './components/pages/AlleyPatentStrategyPage';
 import { BoardPage } from './components/pages/BoardPage';
 import { BoardPostPage } from './components/pages/BoardPostPage';
+import { BoardWritePage } from './components/pages/BoardWritePage';
 import { GoldIpCommercializationPage } from './components/pages/GoldIpCommercializationPage';
 import { LoginPage } from './components/pages/LoginPage';
 import { MembershipCheckoutPage } from './components/pages/MembershipCheckoutPage';
@@ -25,80 +26,27 @@ import { InternalPlatformLinkNormalizer } from './components/utility/InternalPla
 import { FloatingChatWidget } from './components/widgets/FloatingChatWidget';
 
 function App() {
-  if (window.location.pathname === '/strategic-ip-lab' || window.location.pathname === '/strategic-ip-lab/') {
-    return <StrategicIpLabPage />;
-  }
-
-  if (window.location.pathname === '/cases/gold-ip-commercialization') {
-    return <GoldIpCommercializationPage />;
-  }
-
-  if (window.location.pathname === '/premium/platform-demo' || window.location.pathname === '/premium/ip-strategy-platform') {
-    return <PlatformDemoPreviewPage />;
-  }
-
-  if (window.location.pathname === '/premium/specification-platform-concept') {
-    return (
-      <>
-        <InternalPlatformLinkNormalizer />
-        <SpecificationPlatformConceptPage />
-      </>
-    );
-  }
-
-  if (window.location.pathname === '/premium/ip-portfolio') {
-    return <PremiumPatentPortfolioPage />;
-  }
-
-  if (window.location.pathname === '/premium/alley-patent-strategy') {
-    return (
-      <>
-        <InternalPlatformLinkNormalizer />
-        <AlleyPatentStrategyPage />
-      </>
-    );
-  }
-
-  if (window.location.pathname === '/premium/audiobook') {
-    return <PremiumAudiobookPage />;
-  }
-
-  if (window.location.pathname === '/membership/checkout') {
-    return <MembershipCheckoutPage />;
-  }
-
-  if (window.location.pathname.startsWith('/board/')) {
-    return <BoardPostPage />;
-  }
-
-  if (window.location.pathname === '/board') {
-    return <BoardPage />;
-  }
-
-  if (window.location.pathname === '/login') {
-    return <LoginPage />;
-  }
-
-  if (window.location.pathname === '/signup') {
-    return <SignupPage />;
-  }
-
-  if (window.location.pathname === '/reset-password') {
-    return <ResetPasswordPage />;
-  }
+  const path = window.location.pathname;
+  if (path === '/strategic-ip-lab' || path === '/strategic-ip-lab/') return <StrategicIpLabPage />;
+  if (path === '/cases/gold-ip-commercialization') return <GoldIpCommercializationPage />;
+  if (path === '/premium/platform-demo' || path === '/premium/ip-strategy-platform') return <PlatformDemoPreviewPage />;
+  if (path === '/premium/specification-platform-concept') return <><InternalPlatformLinkNormalizer /><SpecificationPlatformConceptPage /></>;
+  if (path === '/premium/ip-portfolio') return <PremiumPatentPortfolioPage />;
+  if (path === '/premium/alley-patent-strategy') return <><InternalPlatformLinkNormalizer /><AlleyPatentStrategyPage /></>;
+  if (path === '/premium/audiobook') return <PremiumAudiobookPage />;
+  if (path === '/membership/checkout') return <MembershipCheckoutPage />;
+  if (path === '/board/new' || /^\/board\/[^/]+\/edit\/?$/.test(path)) return <BoardWritePage />;
+  if (/^\/board\/[^/]+\/?$/.test(path)) return <BoardPostPage />;
+  if (path === '/board' || path === '/board/') return <BoardPage />;
+  if (path === '/login') return <LoginPage />;
+  if (path === '/signup') return <SignupPage />;
+  if (path === '/reset-password') return <ResetPasswordPage />;
 
   return (
     <PageShell>
-      <HeroSection />
-      <CompanyIntroSection />
-      <BookArchiveSection />
-      <AudioBriefingSection />
-      <IPEngineSection />
-      <CollaborationSection />
-      <RepresentativeSection />
-      <MembershipPreviewSection />
-      <ContactSection />
-      <FloatingChatWidget />
+      <HeroSection /><CompanyIntroSection /><BookArchiveSection /><AudioBriefingSection />
+      <IPEngineSection /><CollaborationSection /><RepresentativeSection />
+      <MembershipPreviewSection /><ContactSection /><FloatingChatWidget />
     </PageShell>
   );
 }
