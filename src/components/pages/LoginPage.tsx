@@ -50,8 +50,8 @@ export function LoginPage() {
               <button className="auth-social-button kakao" type="button" onClick={() => window.location.assign('/api/auth/kakao/start')} disabled={busy}>
                 <span className="auth-provider-icon kakao-icon" aria-hidden="true">●</span><span>카카오 로그인</span>
               </button>
-              <button className="auth-social-button naver pending" type="button" onClick={() => setMessage('네이버 로그인은 개발자 앱 연결 후 활성화됩니다.')}>
-                <span className="auth-provider-icon naver-icon">N</span><span>네이버 로그인</span><small>연결 준비 중</small>
+              <button className="auth-social-button naver" type="button" onClick={() => window.location.assign('/api/auth/naver/start')} disabled={busy}>
+                <span className="auth-provider-icon naver-icon">N</span><span>네이버 로그인</span>
               </button>
               <button className="auth-social-button email" type="button" onClick={() => { setEmailOpen(!emailOpen); setRecoveryMode(false); setMessage(''); }}>
                 <span className="auth-provider-icon email-icon">@</span><span>이메일로 로그인</span>
