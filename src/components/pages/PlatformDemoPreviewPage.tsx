@@ -1,8 +1,11 @@
+import { useAuth } from '../../auth/AuthProvider';
 import { Footer } from '../layout/Footer';
 import { Header } from '../layout/Header';
 import { BackToPreviousLink } from '../navigation/BackToPreviousLink';
 
 export function PlatformDemoPreviewPage() {
+  const { canAccessPremium } = useAuth();
+
   return (
     <div className="page-shell premium-ip-page platform-demo-preview-page" id="top">
       <Header />
@@ -14,11 +17,15 @@ export function PlatformDemoPreviewPage() {
               title="캔히로직 IP 전략 플랫폼"
               loading="eager"
             />
-            <div className="platform-interaction-shield" aria-hidden="true" />
-            <div className="platform-center-lock" role="note">
-              <h1>프리미엄 전용</h1>
-              <BackToPreviousLink fallbackHref="/#ip-engine-core" className="platform-center-home-link" />
-            </div>
+            {!canAccessPremium && (
+              <>
+                <div className="platform-interaction-shield" aria-hidden="true" />
+                <div className="platform-center-lock" role="note">
+                  <h1>프리미엄 전용</h1>
+                  <BackToPreviousLink fallbackHref="/#ip-engine-core" className="platform-center-home-link" />
+                </div>
+              </>
+            )}
           </div>
         </section>
       </main>

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 
+import { useAuth } from '../../auth/AuthProvider';
 import { premiumPreviewCopy, type PremiumPreviewKey } from '../../data/premiumPreview';
 import { BackToPreviousLink } from '../navigation/BackToPreviousLink';
 
@@ -25,18 +26,20 @@ export function PremiumPreviewFrame({
   clearPreview?: boolean;
   fallbackHref?: string;
 }) {
+  const { canAccessPremium } = useAuth();
   const copy = premiumPreviewCopy[previewKey];
   const reviewMode = isDeployPreviewReviewMode();
+  const unrestricted = canAccessPremium || reviewMode;
 
   return (
-    <div className={`premium-preview-frame${clearPreview ? ' clear-preview' : ''}${reviewMode ? ' review-clear' : ''}`}>
-      {!reviewMode && (
+    <div className={`premium-preview-frame${clearPreview ? ' clear-preview' : ''}${unrestricted ? ' review-clear' : ''}`}>
+      {!unrestricted && (
         <div className='premium-preview-floating-notice' role='note' aria-label={copy.status}>
           <h2>프리미엄 회원 전용 공간</h2>
           <BackToPreviousLink fallbackHref={fallbackHref} className='premium-preview-home-link' />
         </div>
       )}
-      <div className='premium-preview-content' aria-hidden={!reviewMode}>
+      <div className='premium-preview-content' aria-hidden={!unrestricted}>
         {children}
       </div>
     </div>
