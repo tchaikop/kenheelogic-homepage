@@ -5,7 +5,7 @@ function configuredAdminEmails() {
   const value = Netlify.env.get('AUTH_ADMIN_GOOGLE_EMAILS') ?? '';
   return new Set(
     value
-      .split(',')
+      .split(/[\s,;]+/)
       .map((email) => email.trim().toLowerCase())
       .filter(Boolean),
   );
