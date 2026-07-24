@@ -10,6 +10,14 @@ function env(name: string) {
   return value;
 }
 
+function socialError(home: string, reason: string) {
+  const target = new URL('/login', home);
+  target.searchParams.set('social', 'error');
+  target.searchParams.set('provider', 'naver');
+  target.searchParams.set('reason', reason);
+  return Response.redirect(target, 302);
+}
+
 function encodeBase64Url(value: string | Uint8Array) {
   const bytes = typeof value === 'string' ? new TextEncoder().encode(value) : value;
   let binary = '';
@@ -77,7 +85,7 @@ async function finishNaver(req: Request) {
   const home = url.origin;
 
   if (!code || !state || state !== savedState) {
-    return Response.redirect(`${home}/login?social=error`, 302);
+    return socialError(home, 'state');
   }
 
   const tokenUrl = new URL('https://nid.naver.com/oauth2.0/token');
@@ -88,14 +96,27 @@ async function finishNaver(req: Request) {
   tokenUrl.searchParams.set('state', state);
 
   const tokenResponse = await fetch(tokenUrl, { method: 'POST' });
-  if (!tokenResponse.ok) return Response.redirect(`${home}/login?social=error`, 302);
-  const token = await tokenResponse.json() as { access_token?: string; error?: string };
-  if (!token.access_token || token.error) return Response.redirect(`${home}/login?social=error`, 302);
+  const token = await tokenResponse.json() as {
+    access_token?: string;
+    error?: string;
+    error_description?: string;
+  };
+  if (!tokenResponse.ok || !token.access_token || token.error) {
+    console.error('Naver token exchange failed', {
+      status: tokenResponse.status,
+      error: token.error,
+      description: token.error_description,
+    });
+    return socialError(home, 'token');
+  }
 
   const profileResponse = await fetch('https://openapi.naver.com/v1/nid/me', {
     headers: { Authorization: `Bearer ${token.access_token}` },
   });
-  if (!profileResponse.ok) return Response.redirect(`${home}/login?social=error`, 302);
+  if (!profileResponse.ok) {
+    console.error('Naver profile request failed', { status: profileResponse.status });
+    return socialError(home, 'profile');
+  }
 
   const profile = await profileResponse.json() as {
     resultcode: string;
@@ -103,7 +124,7 @@ async function finishNaver(req: Request) {
   };
   const member = profile.response;
   if (profile.resultcode !== '00' || !member?.id) {
-    return Response.redirect(`${home}/login?social=error`, 302);
+    return socialError(home, 'profile-data');
   }
 
   const now = Math.floor(Date.now() / 1000);
@@ -136,7 +157,9 @@ export default async (req: Request, _context: Context) => {
   } catch (error) {
     console.error('Naver auth error', error);
     const home = new URL(req.url).origin;
-    return Response.redirect(`${home}/login?social=error`, 302);
+    const message = error instanceof Error ? error.message : '';
+    const reason = message.includes('not configured') ? 'config' : 'unexpected';
+    return socialError(home, reason);
   }
 };
 
