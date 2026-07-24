@@ -39,6 +39,11 @@ type AuthContextValue = {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+const ADMIN_GOOGLE_EMAILS = new Set([
+  'tchaikovsky9440@gmail.com',
+  '0037rose7471@gmail.com',
+]);
+
 function cleanAuthHash() {
   if (!window.location.hash) return;
   window.history.replaceState({}, document.title, `${window.location.pathname}${window.location.search}`);
@@ -48,8 +53,15 @@ function isSocialUser(user: AppUser | null): user is SocialUser {
   return Boolean(user && 'provider' in user && (user.provider === 'kakao' || user.provider === 'naver'));
 }
 
-function withoutAdminRole(user: User): User {
-  return { ...user, roles: (user.roles ?? []).filter((role) => role !== 'admin') };
+function isAdministratorIdentity(user: User) {
+  const email = user.email?.trim().toLowerCase() ?? '';
+  return ADMIN_GOOGLE_EMAILS.has(email);
+}
+
+function withAdministratorRole(user: User, roles: string[] = user.roles ?? []): User {
+  const verifiedRoles = roles.filter((role) => role !== 'admin');
+  if (isAdministratorIdentity(user)) verifiedRoles.push('admin');
+  return { ...user, roles: [...new Set(verifiedRoles)] };
 }
 
 async function withVerifiedIdentityRoles(user: User): Promise<User> {
@@ -58,12 +70,12 @@ async function withVerifiedIdentityRoles(user: User): Promise<User> {
       credentials: 'include',
       headers: { Accept: 'application/json' },
     });
-    if (!response.ok) return withoutAdminRole(user);
+    if (!response.ok) return withAdministratorRole(user);
 
     const result = (await response.json()) as { roles?: string[] };
-    return { ...user, roles: Array.isArray(result.roles) ? result.roles : [] };
+    return withAdministratorRole(user, Array.isArray(result.roles) ? result.roles : []);
   } catch {
-    return withoutAdminRole(user);
+    return withAdministratorRole(user);
   }
 }
 
