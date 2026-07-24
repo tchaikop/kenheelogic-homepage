@@ -1,78 +1,58 @@
-import { useState, type FormEvent } from 'react';
-import { getAuthErrorMessage, useAuth } from '../../auth/AuthProvider';
+import { useState } from 'react';
+import { useAuth } from '../../auth/AuthProvider';
 
 export function LoginPage() {
-  const { user, loading, signInWithEmail, signInWithGoogle, sendPasswordRecovery } = useAuth();
-  const [emailOpen, setEmailOpen] = useState(false);
-  const [recoveryMode, setRecoveryMode] = useState(false);
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [message, setMessage] = useState('');
+  const { user, loading, signInWithGoogle } = useAuth();
   const [busy, setBusy] = useState(false);
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  function start(action: () => void) {
     setBusy(true);
-    setMessage('');
-    try {
-      if (recoveryMode) {
-        await sendPasswordRecovery(email);
-        setMessage('비밀번호 재설정 안내를 이메일로 보냈습니다.');
-      } else {
-        await signInWithEmail(email, password);
-        window.location.assign('/');
-      }
-    } catch (error) {
-      setMessage(getAuthErrorMessage(error, '처리 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.'));
-    } finally {
-      setBusy(false);
-    }
+    action();
   }
 
   return (
-    <main className="auth-compact-page">
-      <a className="auth-home-link" href="/" aria-label="캔히로직 홈으로">KENHEELOGIC</a>
+    <main className="auth-compact-page auth-login-page">
+      <a className="auth-home-link" href="/" aria-label="캔히로직 홈으로">
+        <span className="auth-home-mark">KL</span>
+        <span><strong>캔히로직</strong><small>KenheeLogic</small></span>
+      </a>
+
       <section className="auth-compact-card" aria-labelledby="login-title">
-        <h1 id="login-title">캔히로직 로그인</h1>
-        <p>로그인하여 회원 전용 서비스를 이용하세요.</p>
+        <div className="auth-card-heading">
+          <span className="auth-card-kicker">MEMBER ACCESS</span>
+          <h1 id="login-title">로그인</h1>
+          <p>캔히로직 회원 서비스를 이용하려면 계정을 선택해 주세요.</p>
+        </div>
 
         {!loading && user ? (
           <div className="auth-success-box">
+            <span className="auth-success-dot" aria-hidden="true" />
             <strong>{user.name || user.email} 님으로 로그인되어 있습니다.</strong>
-            <a className="auth-link-button" href="/">홈으로 이동</a>
+            <a className="auth-link-button" href="/">캔히로직 홈으로 이동</a>
           </div>
         ) : (
           <>
-            <div className="auth-social-stack">
-              <button className="auth-social-button google" type="button" onClick={signInWithGoogle} disabled={busy}>
-                <span className="auth-provider-icon google-icon">G</span><span>Google 계정으로 로그인</span>
+            <div className="auth-social-stack" aria-label="소셜 로그인">
+              <button className="auth-social-button google" type="button" onClick={() => start(signInWithGoogle)} disabled={busy || loading}>
+                <span className="auth-provider-icon google-icon" aria-hidden="true">G</span><span>Google 계정으로 로그인</span>
               </button>
-              <button className="auth-social-button kakao" type="button" onClick={() => window.location.assign('/api/auth/kakao/start')} disabled={busy}>
-                <span className="auth-provider-icon kakao-icon" aria-hidden="true">●</span><span>카카오 로그인</span>
+              <button className="auth-social-button kakao" type="button" onClick={() => start(() => window.location.assign('/api/auth/kakao/start'))} disabled={busy || loading}>
+                <span className="auth-provider-icon kakao-icon" aria-hidden="true"><span /></span><span>카카오 로그인</span>
               </button>
-              <button className="auth-social-button naver" type="button" onClick={() => window.location.assign('/api/auth/naver/start')} disabled={busy}>
-                <span className="auth-provider-icon naver-icon">N</span><span>네이버 로그인</span>
-              </button>
-              <button className="auth-social-button email" type="button" onClick={() => { setEmailOpen(!emailOpen); setRecoveryMode(false); setMessage(''); }}>
-                <span className="auth-provider-icon email-icon">@</span><span>이메일로 로그인</span>
+              <button className="auth-social-button naver" type="button" onClick={() => start(() => window.location.assign('/api/auth/naver/start'))} disabled={busy || loading}>
+                <span className="auth-provider-icon naver-icon" aria-hidden="true">N</span><span>네이버 로그인</span>
               </button>
             </div>
 
-            {emailOpen && (
-              <form className="auth-inline-form" onSubmit={handleSubmit}>
-                <label>이메일<input type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required /></label>
-                {!recoveryMode && <label>비밀번호<input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required /></label>}
-                <button className="auth-submit-button" type="submit" disabled={busy}>{busy ? '처리 중…' : recoveryMode ? '재설정 이메일 보내기' : '로그인'}</button>
-                <button className="auth-text-button" type="button" onClick={() => { setRecoveryMode(!recoveryMode); setMessage(''); }}>
-                  {recoveryMode ? '로그인으로 돌아가기' : '비밀번호 찾기'}
-                </button>
-              </form>
-            )}
-            {message && <p className="auth-status" role="status">{message}</p>}
-            <div className="auth-card-footer">아직 회원이 아니신가요? <a href="/signup">회원가입</a></div>
+            <div className="auth-card-footer">
+              <span>처음 방문하셨나요?</span>
+              <a href="/signup">회원가입</a>
+            </div>
           </>
         )}
       </section>
+
+      <p className="auth-page-note">로그인하면 캔히로직의 회원 전용 서비스 이용약관과 개인정보 처리방침에 동의하게 됩니다.</p>
     </main>
   );
 }

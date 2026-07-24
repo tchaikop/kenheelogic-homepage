@@ -1,68 +1,59 @@
-import { useState, type FormEvent } from 'react';
-import { getAuthErrorMessage, useAuth } from '../../auth/AuthProvider';
+import { useState } from 'react';
+import { useAuth } from '../../auth/AuthProvider';
 
 export function SignupPage() {
-  const { signUpWithEmail, signInWithGoogle } = useAuth();
-  const [emailOpen, setEmailOpen] = useState(false);
-  const [form, setForm] = useState({ name: '', email: '', password: '', confirmation: '' });
-  const [message, setMessage] = useState('');
+  const { user, loading, signInWithGoogle } = useAuth();
   const [busy, setBusy] = useState(false);
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (form.password !== form.confirmation) {
-      setMessage('비밀번호가 서로 일치하지 않습니다.');
-      return;
-    }
+  function start(action: () => void) {
     setBusy(true);
-    setMessage('');
-    try {
-      await signUpWithEmail(form.name, form.email, form.password);
-      setMessage('가입 확인 이메일을 보냈습니다. 이메일의 링크를 눌러 가입을 완료해 주세요.');
-    } catch (error) {
-      setMessage(getAuthErrorMessage(error, '회원가입 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.'));
-    } finally {
-      setBusy(false);
-    }
+    action();
   }
 
-  const update = (key: keyof typeof form, value: string) => setForm((current) => ({ ...current, [key]: value }));
-
   return (
-    <main className="auth-compact-page">
-      <a className="auth-home-link" href="/" aria-label="캔히로직 홈으로">KENHEELOGIC</a>
-      <section className="auth-compact-card" aria-labelledby="signup-title">
-        <h1 id="signup-title">캔히로직 회원가입</h1>
-        <p>원하는 가입 방법을 선택하세요.</p>
+    <main className="auth-compact-page auth-signup-page">
+      <a className="auth-home-link" href="/" aria-label="캔히로직 홈으로">
+        <span className="auth-home-mark">KL</span>
+        <span><strong>캔히로직</strong><small>KenheeLogic</small></span>
+      </a>
 
-        <div className="auth-social-stack">
-          <button className="auth-social-button google" type="button" onClick={signInWithGoogle} disabled={busy}>
-            <span className="auth-provider-icon google-icon">G</span><span>Google 계정으로 가입</span>
-          </button>
-          <button className="auth-social-button kakao" type="button" onClick={() => window.location.assign('/api/auth/kakao/start')} disabled={busy}>
-            <span className="auth-provider-icon kakao-icon" aria-hidden="true">●</span><span>카카오로 가입</span>
-          </button>
-          <button className="auth-social-button naver" type="button" onClick={() => window.location.assign('/api/auth/naver/start')} disabled={busy}>
-            <span className="auth-provider-icon naver-icon">N</span><span>네이버로 가입</span>
-          </button>
-          <button className="auth-social-button email" type="button" onClick={() => { setEmailOpen(!emailOpen); setMessage(''); }}>
-            <span className="auth-provider-icon email-icon">@</span><span>이메일로 가입</span>
-          </button>
+      <section className="auth-compact-card" aria-labelledby="signup-title">
+        <div className="auth-card-heading">
+          <span className="auth-card-kicker">JOIN KENHEELOGIC</span>
+          <h1 id="signup-title">회원가입</h1>
+          <p>별도 비밀번호 없이 자주 사용하는 계정으로 간편하게 시작하세요.</p>
         </div>
 
-        {emailOpen && (
-          <form className="auth-inline-form" onSubmit={handleSubmit}>
-            <label>이름<input value={form.name} onChange={(e) => update('name', e.target.value)} autoComplete="name" required /></label>
-            <label>이메일<input type="email" value={form.email} onChange={(e) => update('email', e.target.value)} autoComplete="email" required /></label>
-            <label>비밀번호<input type="password" value={form.password} onChange={(e) => update('password', e.target.value)} autoComplete="new-password" minLength={8} required /></label>
-            <label>비밀번호 확인<input type="password" value={form.confirmation} onChange={(e) => update('confirmation', e.target.value)} autoComplete="new-password" minLength={8} required /></label>
-            <label className="auth-consent"><input type="checkbox" required /><span>회원가입과 개인정보 처리 안내를 확인했습니다.</span></label>
-            <button className="auth-submit-button" type="submit" disabled={busy}>{busy ? '처리 중…' : '회원가입'}</button>
-          </form>
+        {!loading && user ? (
+          <div className="auth-success-box">
+            <span className="auth-success-dot" aria-hidden="true" />
+            <strong>{user.name || user.email} 님의 회원 계정이 연결되어 있습니다.</strong>
+            <a className="auth-link-button" href="/">캔히로직 홈으로 이동</a>
+          </div>
+        ) : (
+          <>
+            <div className="auth-social-stack" aria-label="소셜 회원가입">
+              <button className="auth-social-button google" type="button" onClick={() => start(signInWithGoogle)} disabled={busy || loading}>
+                <span className="auth-provider-icon google-icon" aria-hidden="true">G</span><span>Google 계정으로 가입</span>
+              </button>
+              <button className="auth-social-button kakao" type="button" onClick={() => start(() => window.location.assign('/api/auth/kakao/start'))} disabled={busy || loading}>
+                <span className="auth-provider-icon kakao-icon" aria-hidden="true"><span /></span><span>카카오로 가입</span>
+              </button>
+              <button className="auth-social-button naver" type="button" onClick={() => start(() => window.location.assign('/api/auth/naver/start'))} disabled={busy || loading}>
+                <span className="auth-provider-icon naver-icon" aria-hidden="true">N</span><span>네이버로 가입</span>
+              </button>
+            </div>
+
+            <p className="auth-consent-copy">계정을 선택하면 회원가입 및 개인정보 처리 안내에 동의하고 가입이 진행됩니다.</p>
+            <div className="auth-card-footer">
+              <span>이미 회원이신가요?</span>
+              <a href="/login">로그인</a>
+            </div>
+          </>
         )}
-        {message && <p className="auth-status" role="status">{message}</p>}
-        <div className="auth-card-footer">이미 회원이신가요? <a href="/login">로그인</a></div>
       </section>
+
+      <p className="auth-page-note">가입한 회원은 일반회원으로 시작하며, 프리미엄 권한은 관리자의 확인 후 별도로 부여됩니다.</p>
     </main>
   );
 }
