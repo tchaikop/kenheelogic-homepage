@@ -60,6 +60,7 @@ function callbackUrl(req: Request) {
 }
 
 async function startNaver(req: Request) {
+  env('AUTH_SESSION_SECRET');
   const state = crypto.randomUUID();
   const target = new URL('https://nid.naver.com/oauth2.0/authorize');
   target.searchParams.set('response_type', 'code');
