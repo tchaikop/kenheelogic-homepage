@@ -45,12 +45,32 @@ function cleanAuthHash() {
 }
 
 function isSocialUser(user: AppUser | null): user is SocialUser {
-  return Boolean(user && 'provider' in user);
+  return Boolean(user && 'provider' in user && (user.provider === 'kakao' || user.provider === 'naver'));
+}
+
+function withoutAdminRole(user: User): User {
+  return { ...user, roles: (user.roles ?? []).filter((role) => role !== 'admin') };
+}
+
+async function withVerifiedIdentityRoles(user: User): Promise<User> {
+  try {
+    const response = await fetch('/api/auth/identity-role', {
+      credentials: 'include',
+      headers: { Accept: 'application/json' },
+    });
+    if (!response.ok) return withoutAdminRole(user);
+
+    const result = (await response.json()) as { roles?: string[] };
+    return { ...user, roles: Array.isArray(result.roles) ? result.roles : [] };
+  } catch {
+    return withoutAdminRole(user);
+  }
 }
 
 async function getSocialUser(): Promise<SocialUser | null> {
   try {
     const response = await fetch('/api/auth/session', {
+      credentials: 'include',
       headers: { Accept: 'application/json' },
     });
     if (!response.ok) return null;
@@ -89,7 +109,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
         if (callback) cleanAuthHash();
         const identityUser = callback?.user ?? (await getUser());
-        const currentUser = identityUser ?? (await getSocialUser());
+        const currentUser = identityUser
+          ? await withVerifiedIdentityRoles(identityUser)
+          : await getSocialUser();
         if (active) setUser(currentUser);
       } finally {
         if (active) setLoading(false);
@@ -97,7 +119,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     })();
 
     const unsubscribe = onAuthChange((_event, currentUser) => {
-      if (active && currentUser) setUser(currentUser);
+      if (!active) return;
+      if (!currentUser) {
+        setUser(null);
+        return;
+      }
+      void withVerifiedIdentityRoles(currentUser).then((verifiedUser) => {
+        if (active) setUser(verifiedUser);
+      });
     });
 
     return () => {
@@ -119,12 +148,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       canAccessPremium: isAdmin || isPremium,
       signInWithEmail: async (email, password) => {
         const currentUser = await login(email.trim(), password);
-        setUser(currentUser);
-        return currentUser;
+        const verifiedUser = await withVerifiedIdentityRoles(currentUser);
+        setUser(verifiedUser);
+        return verifiedUser;
       },
       signUpWithEmail: async (name, email, password) => {
         const currentUser = await signup(email.trim(), password, { full_name: name.trim() });
-        setUser(currentUser.confirmedAt ? currentUser : null);
+        setUser(currentUser.confirmedAt ? await withVerifiedIdentityRoles(currentUser) : null);
         return currentUser;
       },
       signInWithGoogle: () => oauthLogin('google'),
@@ -141,8 +171,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       },
       setNewPassword: async (password) => {
         const currentUser = await updateUser({ password });
-        setUser(currentUser);
-        return currentUser;
+        const verifiedUser = await withVerifiedIdentityRoles(currentUser);
+        setUser(verifiedUser);
+        return verifiedUser;
       },
     }),
     [isAdmin, isPremium, loading, user],
