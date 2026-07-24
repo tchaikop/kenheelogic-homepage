@@ -1,5 +1,8 @@
 import { collaboration } from '../../data/collaboration';
 
+const collaborationMailUrl =
+  'https://mail.google.com/mail/?view=cm&fs=1&to=kenheelogic%40gmail.com&su=%EC%BA%94%ED%9E%88%EB%A1%9C%EC%A7%81%20%ED%98%91%EC%97%85%20%EB%AC%B8%EC%9D%98';
+
 export function CollaborationSection() {
   return (
     <section className="section collaboration-journey-section" id={collaboration.sectionId} aria-labelledby="collaboration-title">
@@ -15,7 +18,9 @@ export function CollaborationSection() {
           <p className="section-description">{collaboration.description}</p>
           <a
             className="collaboration-main-cta"
-            href="mailto:partner@kenheelogic.com?subject=%EC%BA%94%ED%9E%88%EB%A1%9C%EC%A7%81%20%ED%98%91%EC%97%85%20%EB%AC%B8%EC%9D%98"
+            href={collaborationMailUrl}
+            target="_blank"
+            rel="noopener noreferrer"
           >
             {collaboration.cta} →
           </a>
