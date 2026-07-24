@@ -158,7 +158,10 @@ export default async (req: Request, _context: Context) => {
     console.error('Naver auth error', error);
     const home = new URL(req.url).origin;
     const message = error instanceof Error ? error.message : '';
-    const reason = message.includes('not configured') ? 'config' : 'unexpected';
+    let reason = 'unexpected';
+    if (message.includes('AUTH_NAVER_ID')) reason = 'config-naver-id';
+    if (message.includes('AUTH_NAVER_SECRET')) reason = 'config-naver-secret';
+    if (message.includes('AUTH_SESSION_SECRET')) reason = 'config-session-secret';
     return socialError(home, reason);
   }
 };
