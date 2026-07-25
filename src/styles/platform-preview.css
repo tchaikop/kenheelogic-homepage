@@ -73,6 +73,13 @@
   letter-spacing: -0.055em;
 }
 
+.platform-center-lock p {
+  margin: 12px 0 0;
+  color: rgba(255, 247, 232, 0.82);
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
+
 .platform-center-home-link {
   display: inline-flex;
   align-items: center;
@@ -86,6 +93,141 @@
   font-size: 0.92rem;
   font-weight: 950;
   box-shadow: 0 0 28px rgba(255, 142, 60, 0.18);
+}
+
+/* Public, crawlable knowledge layer for the official KenheeLogic sub-platform route. */
+.platform-public-knowledge {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto clamp(64px, 8vw, 112px);
+  border: 1px solid rgba(21, 139, 142, 0.25);
+  border-top: 4px solid #15979a;
+  border-radius: 28px;
+  padding: clamp(28px, 5vw, 64px);
+  background:
+    radial-gradient(circle at 92% 4%, rgba(21, 171, 164, 0.13), transparent 25rem),
+    linear-gradient(145deg, #ffffff, #eef8f7);
+  color: #334955;
+  box-shadow: 0 26px 70px rgba(19, 67, 76, 0.14);
+}
+
+.platform-public-eyebrow {
+  margin: 0;
+  color: #087f83;
+  font-size: 0.76rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+}
+
+.platform-public-knowledge h1 {
+  max-width: 920px;
+  margin: 12px 0 0;
+  color: #102331;
+  font-size: clamp(2rem, 4.5vw, 4.2rem);
+  line-height: 1.04;
+  letter-spacing: -0.06em;
+}
+
+.platform-public-lead {
+  max-width: 960px;
+  margin: 24px 0 0;
+  color: #405965;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.9;
+}
+
+.platform-public-knowledge h2 {
+  margin: 42px 0 18px;
+  color: #142a38;
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  letter-spacing: -0.035em;
+}
+
+.platform-access-note {
+  margin-top: 28px;
+  border: 1px solid rgba(204, 133, 32, 0.32);
+  border-left: 5px solid #d38a22;
+  border-radius: 16px;
+  padding: 20px 22px;
+  background: linear-gradient(145deg, #fffdf5, #fff6df);
+  box-shadow: 0 12px 30px rgba(133, 87, 20, 0.09);
+}
+
+.platform-access-note strong {
+  color: #8a5511;
+  font-size: 1.03rem;
+}
+
+.platform-access-note p,
+.platform-public-grid p,
+.platform-faq-grid p {
+  margin: 8px 0 0;
+  color: #526873;
+  line-height: 1.75;
+}
+
+.platform-public-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.platform-public-grid > div {
+  position: relative;
+  overflow: hidden;
+  min-height: 154px;
+  border: 1px solid rgba(38, 143, 148, 0.27);
+  border-left: 5px solid #15979a;
+  border-radius: 16px;
+  padding: 22px;
+  background: linear-gradient(145deg, #ffffff, #eaf7f6);
+  box-shadow: 0 14px 32px rgba(19, 76, 83, 0.10);
+}
+
+.platform-public-grid > div:nth-child(2) { border-left-color: #277fa4; }
+.platform-public-grid > div:nth-child(3) { border-left-color: #596fb8; }
+.platform-public-grid > div:nth-child(4) { border-left-color: #d65d50; }
+
+.platform-public-grid b {
+  color: #16313e;
+  font-size: 1.02rem;
+}
+
+.platform-faq-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.platform-faq-grid details {
+  border: 1px solid rgba(39, 115, 126, 0.22);
+  border-radius: 14px;
+  padding: 0 18px;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 8px 22px rgba(30, 55, 65, 0.06);
+}
+
+.platform-faq-grid summary {
+  cursor: pointer;
+  padding: 17px 0;
+  color: #17313e;
+  font-weight: 900;
+}
+
+.platform-faq-grid details[open] {
+  border-color: rgba(21, 151, 154, 0.48);
+  box-shadow: 0 14px 30px rgba(21, 111, 118, 0.10);
+}
+
+.platform-faq-grid details[open] p {
+  padding-bottom: 18px;
+}
+
+.platform-legal-note {
+  margin: 34px 0 0;
+  border-top: 1px solid rgba(38, 101, 111, 0.14);
+  padding-top: 20px;
+  color: #6a7b84;
+  font-size: 0.84rem;
+  line-height: 1.7;
 }
 
 @media (max-width: 960px) {
@@ -105,5 +247,14 @@
     bottom: 18px;
     width: min(320px, calc(100vw - 28px));
     transform: translateX(50%);
+  }
+
+  .platform-public-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .platform-public-knowledge {
+    width: min(100% - 20px, 1180px);
+    border-radius: 20px;
   }
 }
