@@ -5,7 +5,7 @@ export const siteInfo = {
   description: 'KenheeLogic 공식 홈페이지입니다.',
   navigation: [
     { label: '회사 소개', href: '/#company' },
-    { label: '특허 자동화', href: '/#ip-roadmap' },
+    { label: '특허 자동화', href: '/#ip-engine-core' },
     { label: '출간 현황', href: '/#books' },
     { label: '오디오북', href: '/#audio' },
     { label: '멤버십', href: '/#membership' },
