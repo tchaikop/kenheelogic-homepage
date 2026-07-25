@@ -5,6 +5,7 @@
  */
 
 /* Shared full-width color bands without changing section dimensions. */
+.hero.hero-final-video,
 .company-intro-section,
 #books,
 .accent-section,
@@ -14,6 +15,13 @@
 .membership-compact-section,
 .contact-section {
   isolation: isolate;
+}
+
+/* 00. Hero — same warm editorial ivory as the following company section. */
+.hero.hero-final-video {
+  background: #f7f4ec;
+  box-shadow: 0 0 0 100vmax #f7f4ec;
+  clip-path: inset(0 -100vmax);
 }
 
 /* 01. Company — warm editorial ivory. */
