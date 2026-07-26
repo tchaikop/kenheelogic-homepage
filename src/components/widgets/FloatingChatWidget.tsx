@@ -1,4 +1,5 @@
 import { FormEvent, useState } from 'react';
+import { useAuth } from '../../auth/AuthProvider';
 import { chatWidget } from '../../data/chatWidget';
 
 function BabyRobotIcon() {
@@ -21,13 +22,57 @@ function BabyRobotIcon() {
 }
 
 export function FloatingChatWidget() {
+  const { user, isAdmin, isPremium } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const [message, setMessage] = useState('');
   const [notice, setNotice] = useState('');
+  const [isSending, setIsSending] = useState(false);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setNotice(chatWidget.authRequiredMessage);
+
+    if (!user) {
+      setNotice(chatWidget.authRequiredMessage);
+      return;
+    }
+
+    const trimmedMessage = message.trim();
+    if (!trimmedMessage) {
+      setNotice('문의 내용을 입력해 주세요.');
+      return;
+    }
+
+    const memberRole = isAdmin ? '관리자' : isPremium ? '프리미엄회원' : '일반회원';
+    const memberEmail = user.email ?? '이메일 미제공 회원';
+
+    setIsSending(true);
+    setNotice('');
+
+    try {
+      const body = new URLSearchParams({
+        'form-name': 'member-contact',
+        subject: '[캔히로직 상담 문의] 로봇 문의 접수',
+        member: memberEmail,
+        role: memberRole,
+        message: trimmedMessage,
+        page: window.location.href,
+      });
+
+      const response = await fetch('/__forms.html', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString(),
+      });
+
+      if (!response.ok) throw new Error('Form submission failed');
+
+      setMessage('');
+      setNotice(chatWidget.successMessage);
+    } catch {
+      setNotice(chatWidget.errorMessage);
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -37,21 +82,41 @@ export function FloatingChatWidget() {
           <div className="chat-header">
             <div>
               <strong>{chatWidget.title}</strong>
-              <p>{chatWidget.description}</p>
+              <p>{user ? chatWidget.description : chatWidget.authRequiredMessage}</p>
             </div>
             <button type="button" onClick={() => setIsOpen(false)} aria-label="문의 위젯 닫기">
               ×
             </button>
           </div>
-          <form onSubmit={handleSubmit}>
+          <form
+            name="member-contact"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            onSubmit={handleSubmit}
+          >
+            <input type="hidden" name="form-name" value="member-contact" />
+            <input type="hidden" name="subject" value="[캔히로직 상담 문의] 로봇 문의 접수" />
+            <input type="hidden" name="member" value={user?.email ?? ''} />
+            <input type="hidden" name="role" value={isAdmin ? '관리자' : isPremium ? '프리미엄회원' : '일반회원'} />
+            <input type="hidden" name="page" value={typeof window === 'undefined' ? '' : window.location.href} />
+            <p hidden>
+              <label>
+                입력하지 마세요.
+                <input name="bot-field" />
+              </label>
+            </p>
             <textarea
+              name="message"
               value={message}
               onChange={(event) => setMessage(event.target.value)}
               rows={3}
               placeholder={chatWidget.inputHint}
+              disabled={!user || isSending}
+              required
             />
-            <button className="button primary" type="submit">
-              {chatWidget.submitLabel}
+            <button className="button primary" type="submit" disabled={!user || isSending}>
+              {isSending ? chatWidget.sendingLabel : chatWidget.submitLabel}
             </button>
           </form>
           {notice ? <p className="chat-notice" role="status">{notice}</p> : null}

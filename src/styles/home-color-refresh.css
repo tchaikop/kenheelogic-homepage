@@ -1,0 +1,137 @@
+/*
+ * Home landing color refresh
+ * Scope: home section backgrounds and the minimum text/border contrast needed
+ * to keep the existing layout, components, interactions, and typography intact.
+ */
+
+/* Shared full-width color bands without changing section dimensions. */
+.hero.hero-final-video,
+.company-intro-section,
+#books,
+.accent-section,
+.ip-engine-section,
+.collaboration-journey-section,
+.representative-section,
+.membership-compact-section,
+.contact-section {
+  isolation: isolate;
+}
+
+/* 00. Hero — same warm editorial ivory as the following company section.. */
+.hero.hero-final-video {
+  background: #f7f4ec;
+  box-shadow: 0 0 0 100vmax #f7f4ec;
+  clip-path: inset(0 -100vmax);
+}
+
+/* 01. Company — warm editorial ivory. */
+.company-intro-section {
+  background: #f7f4ec;
+  box-shadow: 0 0 0 100vmax #f7f4ec;
+  clip-path: inset(0 -100vmax);
+  color: #142033;
+}
+
+.company-intro-section::before {
+  border-color: rgba(31, 89, 122, 0.12);
+  background:
+    radial-gradient(circle, rgba(66, 161, 200, 0.12), transparent 58%),
+    conic-gradient(from 160deg, transparent, rgba(66, 161, 200, 0.18), transparent, rgba(207, 174, 98, 0.18), transparent);
+}
+
+.company-intro-section .section-heading > p:not(.eyebrow) {
+  color: #5e6a78;
+}
+
+/* 02. Publishing — clean soft white. Existing dark book cards stay untouched. */
+#books {
+  background: #fbfbf8;
+  box-shadow: 0 0 0 100vmax #fbfbf8;
+  clip-path: inset(0 -100vmax);
+  color: #142033;
+}
+
+#books .section-heading > p:not(.eyebrow) {
+  color: #5e6a78;
+}
+
+/* 03. Audio — pale blue-grey for a calm media transition. */
+.accent-section {
+  border-color: rgba(57, 101, 130, 0.16);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(66, 161, 200, 0.12), transparent 24rem),
+    radial-gradient(circle at 100% 20%, rgba(139, 92, 246, 0.08), transparent 24rem),
+    #eaf0f5;
+  box-shadow: 0 0 0 100vmax #eaf0f5;
+  clip-path: inset(0 -100vmax);
+  color: #142033;
+}
+
+.accent-section::before {
+  opacity: 0.18;
+}
+
+.accent-section .section-heading > p:not(.eyebrow) {
+  color: #5e6a78;
+}
+
+/* 04. IP engine — a light technical field framing the original dark engine. */
+.ip-engine-section {
+  box-shadow:
+    0 0 0 100vmax #eaf0f5,
+    0 30px 100px rgba(32, 52, 72, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  clip-path: inset(-48px -100vmax);
+}
+
+/* 05. Collaboration — warm sand outside, existing authoritative module inside. */
+.collaboration-journey-section {
+  box-shadow:
+    0 0 0 100vmax #f1e8d8,
+    0 30px 110px rgba(43, 35, 24, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  clip-path: inset(-48px -100vmax);
+}
+
+/* 06. Representative — open ivory reading space. */
+.representative-section {
+  background: #f7f4ec;
+  box-shadow: 0 0 0 100vmax #f7f4ec;
+  clip-path: inset(0 -100vmax);
+  color: #142033;
+}
+
+.representative-copy {
+  border-left-color: rgba(138, 108, 48, 0.28);
+}
+
+.representative-copy .section-description {
+  color: #5e6a78;
+}
+
+.representative-name {
+  color: #8a6421;
+}
+
+/* 07. Membership — restrained cool field; premium card remains visually distinct. */
+.membership-compact-section {
+  background: #eaf0f5;
+  box-shadow: 0 0 0 100vmax #eaf0f5;
+  clip-path: inset(0 -100vmax);
+}
+
+/* 08. Contact — return to the original dark brand world for a firm ending. */
+.contact-section {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(66, 215, 255, 0.1), transparent 22rem),
+    #07111f;
+  box-shadow: 0 0 0 100vmax #07111f;
+  clip-path: inset(0 -100vmax);
+}
+
+@media (max-width: 820px) {
+  .ip-engine-section,
+  .collaboration-journey-section {
+    clip-path: inset(-28px -100vmax);
+  }
+}
