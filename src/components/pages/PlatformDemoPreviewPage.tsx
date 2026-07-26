@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useAuth } from '../../auth/AuthProvider';
 import { Footer } from '../layout/Footer';
 import { Header } from '../layout/Header';
@@ -116,6 +116,25 @@ function setMeta(selector: string, attribute: 'content' | 'href', value: string)
 
 export function PlatformDemoPreviewPage() {
   const { canAccessPremium } = useAuth();
+  const platformFrameRef = useRef<HTMLIFrameElement | null>(null);
+  const platformEmbedUrl = useMemo(
+    () => window.location.hostname.includes('deploy-preview')
+      ? 'https://deploy-preview-1--kenheelogic-ip-platform.netlify.app/'
+      : 'https://kenheelogic-ip-platform.netlify.app/',
+    [],
+  );
+  const platformEmbedOrigin = useMemo(() => new URL(platformEmbedUrl).origin, [platformEmbedUrl]);
+
+  const sendPlatformAccess = () => {
+    platformFrameRef.current?.contentWindow?.postMessage(
+      { type: 'kenheelogic:premium-access', canAccessPremium },
+      platformEmbedOrigin,
+    );
+  };
+
+  useEffect(() => {
+    sendPlatformAccess();
+  }, [canAccessPremium, platformEmbedOrigin]);
 
   useEffect(() => {
     document.title = PLATFORM_TITLE;
@@ -143,9 +162,11 @@ export function PlatformDemoPreviewPage() {
           <div className={`platform-premium-layout ${canAccessPremium ? 'is-authorized' : 'is-preview-only'}`}>
             <div className="platform-live-preview">
               <iframe
-                src="https://kenheelogic-ip-platform.netlify.app/"
+                ref={platformFrameRef}
+                src={platformEmbedUrl}
                 title="캔히로직 IP 전략 플랫폼"
                 loading="eager"
+                onLoad={sendPlatformAccess}
               />
               {!canAccessPremium && <div className="platform-interaction-shield" aria-hidden="true" />}
             </div>
