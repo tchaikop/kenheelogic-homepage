@@ -140,21 +140,22 @@ export function PlatformDemoPreviewPage() {
       <Header />
       <main>
         <section className="platform-demo-stage-section" aria-label="캔히로직 IP 전략 플랫폼 화면">
-          <div className="platform-live-preview">
-            <iframe
-              src="https://kenheelogic-ip-platform.netlify.app/"
-              title="캔히로직 IP 전략 플랫폼"
-              loading="eager"
-            />
+          <div className={`platform-premium-layout ${canAccessPremium ? 'is-authorized' : 'is-preview-only'}`}>
+            <div className="platform-live-preview">
+              <iframe
+                src="https://kenheelogic-ip-platform.netlify.app/"
+                title="캔히로직 IP 전략 플랫폼"
+                loading="eager"
+              />
+              {!canAccessPremium && <div className="platform-interaction-shield" aria-hidden="true" />}
+            </div>
             {!canAccessPremium && (
-              <>
-                <div className="platform-interaction-shield" aria-hidden="true" />
-                <div className="platform-center-lock" role="note">
-                  <h1>프리미엄 전용</h1>
-                  <p>자동안내로 플랫폼의 원리를 확인할 수 있습니다. 실제 기능의 조작은 프리미엄 회원에게 제공됩니다.</p>
-                  <BackToPreviousLink fallbackHref="/#ip-engine-core" className="platform-center-home-link" />
-                </div>
-              </>
+              <aside className="platform-premium-access-card" aria-label="프리미엄 회원 전용 안내">
+                <span>KENHEELOGIC PREMIUM</span>
+                <h1>프리미엄 회원<br />전용 공간</h1>
+                <p>자동 시연은 계속 재생됩니다. 실제 특허 분석과 자료 생성 기능은 프리미엄 권한에서 작동합니다.</p>
+                <BackToPreviousLink fallbackHref="/#ip-engine-core" className="platform-center-home-link" />
+              </aside>
             )}
           </div>
         </section>
