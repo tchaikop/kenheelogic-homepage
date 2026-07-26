@@ -258,3 +258,85 @@
     border-radius: 20px;
   }
 }
+
+
+/* Premium platform: the public demo remains locked inside the left frame.
+   Authorization continues to come only from the existing KenheeLogic account system. */
+.platform-premium-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+  align-items: start;
+  gap: clamp(18px, 2.3vw, 34px);
+}
+
+.platform-premium-layout.is-authorized {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.platform-premium-layout .platform-live-preview {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.platform-premium-access-card {
+  position: sticky;
+  top: clamp(118px, 16vh, 190px);
+  overflow: hidden;
+  border: 2px solid rgba(255, 142, 60, 0.72);
+  border-radius: 24px;
+  padding: clamp(22px, 2.4vw, 30px);
+  background:
+    radial-gradient(circle at 92% 4%, rgba(255, 166, 77, 0.18), transparent 14rem),
+    linear-gradient(145deg, #351207, #6b2d0d);
+  box-shadow: 0 26px 70px rgba(54, 20, 6, 0.28), 0 0 34px rgba(255, 142, 60, 0.18);
+  text-align: center;
+}
+
+.platform-premium-access-card::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  background: linear-gradient(115deg, rgba(255,255,255,0.08), transparent 45%);
+}
+
+.platform-premium-access-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.platform-premium-access-card > span {
+  display: block;
+  color: #ffba72;
+  font-size: .66rem;
+  font-weight: 950;
+  letter-spacing: .16em;
+}
+
+.platform-premium-access-card h1 {
+  margin: 12px 0 0;
+  color: #fff7e8;
+  font-size: clamp(1.5rem, 2.2vw, 2.05rem);
+  line-height: 1.12;
+  letter-spacing: -.055em;
+}
+
+.platform-premium-access-card p {
+  margin: 14px 0 0;
+  color: rgba(255, 247, 232, .78);
+  font-size: .84rem;
+  line-height: 1.68;
+}
+
+@media (max-width: 1120px) {
+  .platform-premium-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .platform-premium-access-card {
+    position: relative;
+    top: auto;
+    width: min(520px, 100%);
+    margin: 0 auto;
+  }
+}
