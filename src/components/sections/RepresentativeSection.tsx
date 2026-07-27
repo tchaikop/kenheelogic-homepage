@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react';
 import { representativeGreeting } from '../../data/greeting';
 
+const KIM_GEUNHEE_ARCHIVE_URL = 'https://kim-geunhee-archive.kenheekim.chatgpt.site/';
+
 export function RepresentativeSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isSoundOn, setIsSoundOn] = useState(false);
@@ -47,6 +49,15 @@ export function RepresentativeSection() {
         {representativeGreeting.message.map((paragraph) => (
           <p className="section-description" key={paragraph}>{paragraph}</p>
         ))}
+        <a
+          className="representative-archive-link"
+          href={KIM_GEUNHEE_ARCHIVE_URL}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <span>김근희 대표는 누구인가</span>
+          <span aria-hidden="true">↗</span>
+        </a>
       </div>
     </section>
   );
