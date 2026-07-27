@@ -45,8 +45,8 @@ function App() {
   return (
     <PageShell>
       <HeroSection /><CompanyIntroSection /><BookArchiveSection /><AudioBriefingSection />
-      <IPEngineSection /><CollaborationSection /><RepresentativeSection />
-      <MembershipPreviewSection /><ContactSection /><FloatingChatWidget />
+      <IPEngineSection /><CollaborationSection /><MembershipPreviewSection />
+      <RepresentativeSection /><ContactSection /><FloatingChatWidget />
     </PageShell>
   );
 }
