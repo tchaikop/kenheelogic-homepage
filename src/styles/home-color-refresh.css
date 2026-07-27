@@ -186,3 +186,18 @@
   background: #edc66d;
   color: #172033;
 }
+
+
+/* Header backdrop — cover the legacy dark page background at both sides. */
+.site-header {
+  position: relative;
+  isolation: isolate;
+}
+
+.site-header::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 -100vw;
+  background: #f7f4ec;
+}
