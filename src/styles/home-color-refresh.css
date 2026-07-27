@@ -135,3 +135,54 @@
     clip-path: inset(-28px -100vmax);
   }
 }
+
+
+/* Header — warm landing background, non-sticky navigation, stronger account actions. */
+.site-header {
+  position: static;
+  border-color: rgba(138, 100, 33, 0.18);
+  background: #f7f4ec;
+  box-shadow: 0 15px 40px rgba(63, 51, 30, 0.12);
+  backdrop-filter: none;
+}
+
+.site-header .brand,
+.site-header .site-nav a {
+  color: #344054;
+}
+
+.site-header .brand small {
+  color: #738092;
+}
+
+.site-header .site-nav a:hover {
+  color: #8a6421;
+  text-shadow: none;
+}
+
+.site-header .auth-nav > a,
+.site-header .auth-logout-button {
+  border: 2px solid #183b5c;
+  background: #fff;
+  color: #183b5c;
+  box-shadow: 0 8px 20px rgba(24, 59, 92, 0.1);
+}
+
+.site-header .auth-nav .auth-nav-primary {
+  border-color: #d4a94e;
+  background: #d4a94e;
+  color: #172033;
+  box-shadow: 0 10px 25px rgba(171, 126, 33, 0.25);
+}
+
+.site-header .auth-nav > a:hover,
+.site-header .auth-logout-button:hover {
+  background: #183b5c;
+  color: #fff;
+}
+
+.site-header .auth-nav .auth-nav-primary:hover {
+  border-color: #edc66d;
+  background: #edc66d;
+  color: #172033;
+}
