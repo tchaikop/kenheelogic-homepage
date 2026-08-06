@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { representativeGreeting } from '../../data/greeting';
 
-const KIM_GEUNHEE_ARCHIVE_URL = 'https://kim-geunhee-archive.kenheekim.chatgpt.site/';
+const KIM_GEUNHEE_ARCHIVE_URL = '/about/kim-geunhee/';
 
 export function RepresentativeSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
