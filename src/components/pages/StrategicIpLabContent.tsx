@@ -9,7 +9,7 @@ const CNTTECH = "https://cntt.co.kr/";
 const YOUTUBE = "https://www.youtube.com/embed/Uu2ScnhCSFY?autoplay=1";
 const HQ_LINKS = {
   strategy: `${HQ}/premium/alley-patent-strategy`,
-  network: `${HQ}/premium/ip-strategy-platform`,
+  network: `${HQ}/platform/ip-strategy`,
   portfolio: `${HQ}/premium/ip-portfolio`,
   specification: `${HQ}/premium/specification-platform-concept`,
   gold: `${HQ}/cases/gold-ip-commercialization`,

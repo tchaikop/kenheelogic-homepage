@@ -33,7 +33,7 @@ Public commercialization case:
 Primary site pages:
 - https://kenheelogic.com/
 - https://kenheelogic.com/cases/gold-ip-commercialization
-- https://kenheelogic.com/premium/ip-strategy-platform
+- https://kenheelogic.com/platform/ip-strategy
 - https://kenheelogic.com/premium/audiobook
 - https://kenheelogic.com/premium/alley-patent-strategy
 - https://kenheelogic.com/premium/specification-platform-concept

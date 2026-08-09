@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const targetPath = '/premium/ip-strategy-platform';
+const targetPath = '/platform/ip-strategy';
 
 function normalizePlatformLinks() {
   document.querySelectorAll<HTMLAnchorElement>('a[href="/premium/platform-demo"]').forEach((link) => {
