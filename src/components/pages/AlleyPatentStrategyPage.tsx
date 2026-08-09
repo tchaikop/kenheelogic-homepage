@@ -68,7 +68,7 @@ const executionHubCards = [
     label: 'Platform',
     title: '특허 자동화 플랫폼',
     description: '7단계 수익화 엔진에서 도출한 기술골목을 명세서 초안과 출원 자료로 바꾸는 실행 도구입니다.',
-    href: '/premium/platform-demo',
+    href: '/platform/ip-strategy',
     cta: '플랫폼 시연 보기',
   },
   {

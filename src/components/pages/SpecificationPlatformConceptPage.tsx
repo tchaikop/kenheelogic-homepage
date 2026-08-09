@@ -84,7 +84,7 @@ export function SpecificationPlatformConceptPage() {
         <section className='section platform-concept-hero'>
           <div className='platform-concept-hero-actions'>
             <BackToPreviousLink fallbackHref='/#ip-engine-core' className='premium-ip-back-link' />
-            <a className='platform-hero-platform-link' href='/premium/ip-strategy-platform'>
+            <a className='platform-hero-platform-link' href='/platform/ip-strategy'>
               IP 전략 플랫폼으로 연결하기
               <span aria-hidden='true'>→</span>
             </a>
@@ -185,7 +185,7 @@ export function SpecificationPlatformConceptPage() {
                 <h2>IP 전략 플랫폼으로 연결</h2>
                 <p>위 설계 구조는 캔히로직 IP 전략 플랫폼 흐름과 직접 연결됩니다.</p>
               </div>
-              <a className='platform-concept-open-link' href='/premium/ip-strategy-platform'>
+              <a className='platform-concept-open-link' href='/platform/ip-strategy'>
                 IP 전략 플랫폼 열기
                 <span aria-hidden='true'>→</span>
               </a>

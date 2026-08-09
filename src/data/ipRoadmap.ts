@@ -19,6 +19,6 @@ export const ipRoadmap = {
     description:
       '현재 페이지는 캔히로직이 추진 중인 특허 자동화 플랫폼의 초기 시연용 데모입니다. 정식 서비스 구조와 기능은 순차적으로 갱신될 예정입니다.',
     buttonText: '시연 페이지 열기',
-    url: '/premium/platform-demo',
+    url: '/platform/ip-strategy',
   },
 };

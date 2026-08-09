@@ -29,7 +29,7 @@ function App() {
   const path = window.location.pathname;
   if (path === '/strategic-ip-lab' || path === '/strategic-ip-lab/') return <StrategicIpLabPage />;
   if (path === '/cases/gold-ip-commercialization') return <GoldIpCommercializationPage />;
-  if (path === '/premium/platform-demo' || path === '/premium/ip-strategy-platform') return <PlatformDemoPreviewPage />;
+  if (path === '/platform/ip-strategy' || path === '/platform/ip-strategy/') return <PlatformDemoPreviewPage />;
   if (path === '/premium/specification-platform-concept') return <><InternalPlatformLinkNormalizer /><SpecificationPlatformConceptPage /></>;
   if (path === '/premium/ip-portfolio') return <PremiumPatentPortfolioPage />;
   if (path === '/premium/alley-patent-strategy') return <><InternalPlatformLinkNormalizer /><AlleyPatentStrategyPage /></>;

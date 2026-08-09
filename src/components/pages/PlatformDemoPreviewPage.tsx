@@ -1,29 +1,33 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect } from 'react';
 
-const PRODUCTION_PLATFORM_URL = 'https://kenheelogic-ip-platform.netlify.app/';
-const PREVIEW_PLATFORM_URL = 'https://deploy-preview-1--kenheelogic-ip-platform.netlify.app/';
+const PLATFORM_URL = 'https://kenheelogic-ip-platform.netlify.app/';
 
-/**
- * The IP strategy platform is an independent application and must never be
- * rendered inside the KenheeLogic homepage. During a Netlify deploy preview we
- * open the platform's approved preview; production uses its own production URL.
- */
 export function PlatformDemoPreviewPage() {
-  const destination = useMemo(
-    () => window.location.hostname.includes('deploy-preview')
-      ? PREVIEW_PLATFORM_URL
-      : PRODUCTION_PLATFORM_URL,
-    [],
-  );
-
   useEffect(() => {
-    window.location.replace(destination);
-  }, [destination]);
+    const previousTitle = document.title;
+    const previousOverflow = document.body.style.overflow;
+    document.title = '캔히로직 IP 전략 플랫폼';
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.title = previousTitle;
+      document.body.style.overflow = previousOverflow;
+    };
+  }, []);
 
   return (
-    <main className="page-shell" aria-live="polite">
-      <p>캔히로직 IP 전략 플랫폼으로 이동하고 있습니다.</p>
-      <a href={destination}>자동으로 이동하지 않으면 여기를 눌러주세요.</a>
+    <main className="platform-subplatform-shell">
+      <header className="platform-subplatform-bar">
+        <a href="/" aria-label="캔히로직 홈페이지로 돌아가기">← 캔히로직</a>
+        <strong>KENHEELOGIC IP STRATEGY PLATFORM</strong>
+        <span>하위 플랫폼</span>
+      </header>
+      <iframe
+        src={PLATFORM_URL}
+        title="캔히로직 IP 전략 플랫폼"
+        loading="eager"
+        referrerPolicy="strict-origin-when-cross-origin"
+      />
     </main>
   );
 }
