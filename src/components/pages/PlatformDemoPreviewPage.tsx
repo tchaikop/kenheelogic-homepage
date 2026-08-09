@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const PLATFORM_URL = 'https://kenheelogic-ip-platform.netlify.app/';
+import { embeddedPlatforms, embeddedPlatformSandbox } from '../../config/embeddedPlatforms';
 
 export function PlatformDemoPreviewPage() {
   useEffect(() => {
@@ -23,10 +23,11 @@ export function PlatformDemoPreviewPage() {
         <span>하위 플랫폼</span>
       </header>
       <iframe
-        src={PLATFORM_URL}
+        src={embeddedPlatforms.ipStrategy}
         title="캔히로직 IP 전략 플랫폼"
         loading="eager"
         referrerPolicy="strict-origin-when-cross-origin"
+        sandbox={embeddedPlatformSandbox}
       />
     </main>
   );
