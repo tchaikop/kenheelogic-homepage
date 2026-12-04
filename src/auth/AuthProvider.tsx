@@ -1,27 +1,22 @@
 import {
-  AuthError,
-  getUser,
-  handleAuthCallback,
-  login,
-  logout,
-  oauthLogin,
-  onAuthChange,
-  requestPasswordRecovery,
-  signup,
-  updateUser,
-  type User,
-} from '@netlify/identity';
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 
-type SocialUser = {
+export type AppUser = {
   id: string;
+  username: string;
   name: string;
-  email?: string;
+  email: string;
   roles: string[];
-  provider: 'kakao' | 'naver';
+  user_metadata?: {
+    full_name?: string;
+  };
 };
-
-type AppUser = User | SocialUser;
 
 type AuthContextValue = {
   user: AppUser | null;
@@ -29,76 +24,77 @@ type AuthContextValue = {
   isAdmin: boolean;
   isPremium: boolean;
   canAccessPremium: boolean;
-  signInWithEmail: (email: string, password: string) => Promise<User>;
-  signUpWithEmail: (name: string, email: string, password: string) => Promise<User>;
-  signInWithGoogle: () => never;
+  signInWithEmail: (
+    usernameOrEmail: string,
+    password: string,
+  ) => Promise<AppUser>;
+  signUpWithEmail: (
+    name: string,
+    email: string,
+    password: string,
+    extra?: { username?: string; code?: string },
+  ) => Promise<AppUser>;
+  signInWithGoogle: () => void;
+  signInWithKakao: () => void;
+  signInWithNaver: () => void;
   signOut: () => Promise<void>;
   sendPasswordRecovery: (email: string) => Promise<void>;
-  setNewPassword: (password: string) => Promise<User>;
+  setNewPassword: (
+    password: string,
+    extra?: { email?: string; code?: string },
+  ) => Promise<AppUser>;
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-const ADMIN_GOOGLE_EMAILS = new Set([
-  'tchaikovsky9440@gmail.com',
-  '0037rose7471@gmail.com',
-]);
-
-function cleanAuthHash() {
-  if (!window.location.hash) return;
-  window.history.replaceState({}, document.title, `${window.location.pathname}${window.location.search}`);
-}
-
-function isSocialUser(user: AppUser | null): user is SocialUser {
-  return Boolean(user && 'provider' in user && (user.provider === 'kakao' || user.provider === 'naver'));
-}
-
-function isAdministratorIdentity(user: User) {
-  const email = user.email?.trim().toLowerCase() ?? '';
-  return ADMIN_GOOGLE_EMAILS.has(email);
-}
-
-function withAdministratorRole(user: User, roles: string[] = user.roles ?? []): User {
-  const verifiedRoles = roles.filter((role) => role !== 'admin');
-  if (isAdministratorIdentity(user)) verifiedRoles.push('admin');
-  return { ...user, roles: [...new Set(verifiedRoles)] };
-}
-
-async function withVerifiedIdentityRoles(user: User): Promise<User> {
-  try {
-    const response = await fetch('/api/auth/identity-role', {
-      credentials: 'include',
-      headers: { Accept: 'application/json' },
-    });
-    if (!response.ok) return withAdministratorRole(user);
-
-    const result = (await response.json()) as { roles?: string[] };
-    return withAdministratorRole(user, Array.isArray(result.roles) ? result.roles : []);
-  } catch {
-    return withAdministratorRole(user);
-  }
-}
-
-async function getSocialUser(): Promise<SocialUser | null> {
-  try {
-    const response = await fetch('/api/auth/session', {
-      credentials: 'include',
-      headers: { Accept: 'application/json' },
-    });
-    if (!response.ok) return null;
-    const data = (await response.json()) as { user?: SocialUser | null };
-    return data.user ?? null;
-  } catch {
-    return null;
+export class BackendAuthError extends Error {
+  status: number;
+  constructor(status: number, message: string) {
+    super(message);
+    this.status = status;
   }
 }
 
 export function getAuthErrorMessage(error: unknown, fallback: string) {
-  if (!(error instanceof AuthError)) return fallback;
-  if (error.status === 401) return '이메일 또는 비밀번호를 다시 확인해 주세요.';
-  if (error.status === 403) return '현재 가입 또는 로그인이 허용되지 않습니다.';
-  if (error.status === 422) return '입력한 회원정보를 확인해 주세요. 비밀번호는 8자 이상을 권장합니다.';
-  return error.message || fallback;
+  if (error instanceof BackendAuthError) {
+    return error.message || fallback;
+  }
+  if (error instanceof Error && error.message) {
+    return error.message;
+  }
+  return fallback;
+}
+
+function mapServerUser(data: Record<string, unknown>): AppUser {
+  const username = String(data.username ?? "");
+  const nickname = String(data.nickname ?? username);
+  const email = String(data.email ?? "");
+  const rawRole = String(data.role ?? "USER").toUpperCase();
+  const roles = rawRole === "ADMIN" ? ["admin", "user"] : ["user"];
+
+  return {
+    id: String(data.id ?? username),
+    username,
+    name: nickname,
+    email,
+    roles,
+    user_metadata: { full_name: nickname },
+  };
+}
+
+async function fetchCurrentUser(): Promise<AppUser | null> {
+  try {
+    const response = await fetch("/api/auth/me", {
+      credentials: "include",
+      headers: { Accept: "application/json" },
+    });
+    if (!response.ok) return null;
+    const data = (await response.json()) as Record<string, unknown>;
+    if (!data.authenticated) return null;
+    return mapServerUser(data);
+  } catch {
+    return null;
+  }
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -107,49 +103,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true;
-
     void (async () => {
       try {
-        const callback = await handleAuthCallback();
-        if (callback?.type === 'recovery') {
-          cleanAuthHash();
-          if (window.location.pathname !== '/reset-password') {
-            window.location.assign('/reset-password');
-            return;
-          }
-        }
-
-        if (callback) cleanAuthHash();
-        const identityUser = callback?.user ?? (await getUser());
-        const currentUser = identityUser
-          ? await withVerifiedIdentityRoles(identityUser)
-          : await getSocialUser();
+        const currentUser = await fetchCurrentUser();
         if (active) setUser(currentUser);
       } finally {
         if (active) setLoading(false);
       }
     })();
-
-    const unsubscribe = onAuthChange((_event, currentUser) => {
-      if (!active) return;
-      if (!currentUser) {
-        setUser(null);
-        return;
-      }
-      void withVerifiedIdentityRoles(currentUser).then((verifiedUser) => {
-        if (active) setUser(verifiedUser);
-      });
-    });
-
     return () => {
       active = false;
-      unsubscribe();
     };
   }, []);
 
   const roles = user?.roles ?? [];
-  const isAdmin = roles.includes('admin');
-  const isPremium = roles.includes('premium');
+  const isAdmin = roles.includes("admin");
+  const isPremium = roles.includes("premium");
 
   const value = useMemo<AuthContextValue>(
     () => ({
@@ -158,34 +127,135 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isAdmin,
       isPremium,
       canAccessPremium: isAdmin || isPremium,
-      signInWithEmail: async (email, password) => {
-        const currentUser = await login(email.trim(), password);
-        const verifiedUser = await withVerifiedIdentityRoles(currentUser);
-        setUser(verifiedUser);
-        return verifiedUser;
-      },
-      signUpWithEmail: async (name, email, password) => {
-        const currentUser = await signup(email.trim(), password, { full_name: name.trim() });
-        setUser(currentUser.confirmedAt ? await withVerifiedIdentityRoles(currentUser) : null);
-        return currentUser;
-      },
-      signInWithGoogle: () => oauthLogin('google'),
-      signOut: async () => {
-        if (isSocialUser(user)) {
-          window.location.assign('/api/auth/logout');
-          return;
+      signInWithEmail: async (usernameOrEmail, password) => {
+        const response = await fetch("/api/auth/login", {
+          method: "POST",
+          credentials: "include",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({ username: usernameOrEmail.trim(), password }),
+        });
+        const data = (await response.json().catch(() => ({}))) as Record<
+          string,
+          unknown
+        >;
+        if (!response.ok) {
+          throw new BackendAuthError(
+            response.status,
+            String(
+              data.message ?? "아이디 또는 비밀번호를 다시 확인해 주세요.",
+            ),
+          );
         }
-        await logout();
+        const me = (await fetchCurrentUser()) ?? mapServerUser(data);
+        setUser(me);
+        return me;
+      },
+      signUpWithEmail: async (name, email, password, extra) => {
+        const response = await fetch("/api/auth/signup", {
+          method: "POST",
+          credentials: "include",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            username: (extra?.username ?? email.split("@")[0]).trim(),
+            nickname: name.trim(),
+            email: email.trim(),
+            password,
+            code: (extra?.code ?? "").trim(),
+          }),
+        });
+        const data = (await response.json().catch(() => ({}))) as Record<
+          string,
+          unknown
+        >;
+        if (!response.ok) {
+          throw new BackendAuthError(
+            response.status,
+            String(data.message ?? "회원가입 처리 중 오류가 발생했습니다."),
+          );
+        }
+        return mapServerUser({
+          username: extra?.username ?? email,
+          nickname: name,
+          email,
+          role: "USER",
+        });
+      },
+      signInWithGoogle: () => {
+        window.location.assign("/oauth2/authorization/google");
+      },
+      signInWithKakao: () => {
+        window.location.assign("/oauth2/authorization/kakao");
+      },
+      signInWithNaver: () => {
+        window.location.assign("/oauth2/authorization/naver");
+      },
+      signOut: async () => {
+        await fetch("/api/auth/logout", {
+          method: "POST",
+          credentials: "include",
+        }).catch(() => undefined);
         setUser(null);
       },
       sendPasswordRecovery: async (email) => {
-        await requestPasswordRecovery(email.trim());
+        const response = await fetch("/api/auth/send-code", {
+          method: "POST",
+          credentials: "include",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({ email: email.trim(), type: "RESET" }),
+        });
+        const data = (await response.json().catch(() => ({}))) as Record<
+          string,
+          unknown
+        >;
+        if (!response.ok) {
+          throw new BackendAuthError(
+            response.status,
+            String(data.message ?? "인증번호 발송에 실패했습니다."),
+          );
+        }
       },
-      setNewPassword: async (password) => {
-        const currentUser = await updateUser({ password });
-        const verifiedUser = await withVerifiedIdentityRoles(currentUser);
-        setUser(verifiedUser);
-        return verifiedUser;
+      setNewPassword: async (password, extra) => {
+        const response = await fetch("/api/auth/reset-password", {
+          method: "POST",
+          credentials: "include",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            email: (extra?.email ?? "").trim(),
+            code: (extra?.code ?? "").trim(),
+            newPassword: password,
+          }),
+        });
+        const data = (await response.json().catch(() => ({}))) as Record<
+          string,
+          unknown
+        >;
+        if (!response.ok) {
+          throw new BackendAuthError(
+            response.status,
+            String(data.message ?? "비밀번호 변경에 실패했습니다."),
+          );
+        }
+        return (
+          user ?? {
+            id: "",
+            username: extra?.email ?? "",
+            name: extra?.email ?? "",
+            email: extra?.email ?? "",
+            roles: ["user"],
+          }
+        );
       },
     }),
     [isAdmin, isPremium, loading, user],
@@ -196,6 +266,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 export function useAuth() {
   const context = useContext(AuthContext);
-  if (!context) throw new Error('useAuth must be used inside AuthProvider');
+  if (!context) throw new Error("useAuth must be used inside AuthProvider");
   return context;
 }

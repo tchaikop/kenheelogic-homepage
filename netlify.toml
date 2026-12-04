@@ -20,6 +20,24 @@
   status = 301
 
 [[redirects]]
+  from = "/api/*"
+  to = "https://kenheelogic-backend.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/oauth2/*"
+  to = "https://kenheelogic-backend.onrender.com/oauth2/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/login/oauth2/*"
+  to = "https://kenheelogic-backend.onrender.com/login/oauth2/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
