@@ -45,6 +45,7 @@ type AuthContextValue = {
   ) => Promise<AppUser>;
 };
 
+const STORAGE_KEY = "kenheelogic_auth_user";
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export class BackendAuthError extends Error {
@@ -82,6 +83,28 @@ function mapServerUser(data: Record<string, unknown>): AppUser {
   };
 }
 
+function saveStoredUser(appUser: AppUser | null) {
+  try {
+    if (appUser) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appUser));
+    } else {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function loadStoredUser(): AppUser | null {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw) as AppUser;
+  } catch {
+    return null;
+  }
+}
+
 async function fetchCurrentUser(): Promise<AppUser | null> {
   try {
     const response = await fetch("/api/auth/me", {
@@ -98,15 +121,44 @@ async function fetchCurrentUser(): Promise<AppUser | null> {
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<AppUser | null>(null);
+  const [user, setUser] = useState<AppUser | null>(() => loadStoredUser());
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let active = true;
     void (async () => {
       try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("oauthSuccess") === "true") {
+          const oauthUser = mapServerUser({
+            username: params.get("username") ?? "",
+            nickname: params.get("nickname") ?? "회원",
+            email: params.get("email") ?? "",
+            role: params.get("role") ?? "USER",
+          });
+          saveStoredUser(oauthUser);
+          if (active) setUser(oauthUser);
+
+          params.delete("oauthSuccess");
+          params.delete("username");
+          params.delete("nickname");
+          params.delete("email");
+          params.delete("role");
+          const cleanQuery = params.toString();
+          const cleanUrl =
+            window.location.pathname + (cleanQuery ? `?${cleanQuery}` : "");
+          window.history.replaceState({}, "", cleanUrl);
+          return;
+        }
+
         const currentUser = await fetchCurrentUser();
-        if (active) setUser(currentUser);
+        if (currentUser) {
+          saveStoredUser(currentUser);
+          if (active) setUser(currentUser);
+        } else {
+          const cached = loadStoredUser();
+          if (active) setUser(cached);
+        }
       } finally {
         if (active) setLoading(false);
       }
@@ -150,6 +202,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           );
         }
         const me = (await fetchCurrentUser()) ?? mapServerUser(data);
+        saveStoredUser(me);
         setUser(me);
         return me;
       },
@@ -200,6 +253,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           method: "POST",
           credentials: "include",
         }).catch(() => undefined);
+        saveStoredUser(null);
         setUser(null);
       },
       sendPasswordRecovery: async (email) => {
