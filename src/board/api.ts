@@ -41,12 +41,25 @@ export type BoardPageResponse = {
   size: number;
 };
 
+function getStoredUsername(): string {
+  try {
+    const raw = localStorage.getItem("kenheelogic_auth_user");
+    if (!raw) return "";
+    const parsed = JSON.parse(raw) as { username?: string };
+    return parsed.username ?? "";
+  } catch {
+    return "";
+  }
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const storedUsername = getStoredUsername();
   const response = await fetch(path, {
     credentials: "include",
     headers: {
       "Content-Type": "application/json",
       Accept: "application/json",
+      ...(storedUsername ? { "X-Auth-Username": storedUsername } : {}),
       ...(init?.headers ?? {}),
     },
     ...init,
